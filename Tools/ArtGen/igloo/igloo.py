@@ -189,6 +189,7 @@ WINDOW_GLASS = {
     True: ("#FFC447", "#FFDD80", "#FFF7DB"),
     False: ("#2C4762", "#375A7C", "#8FB2D0"),
     "heal": ("#5FD9A0", "#A8F2CC", "#F2FFF8"),   # mint glow while a doctor heals inside
+    "poison": ("#9CCB2E", "#CDEB5C", "#F3FBD2"), # sickly lime glow while a poisoner works inside
 }
 
 def window_glass(lit=True):

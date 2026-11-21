@@ -57,3 +57,30 @@ for name, svg in (("HealPlus", heal.plus_svg(PARTICLE)), ("HealSparkle", heal.sp
     subprocess.run(["magick", "-background", "none", os.path.join(OUT, name + ".svg"), os.path.join(OUT, name + ".png")], check=True)
 apex = g.proj(g.dome(0.0, 90.0))
 print("dome apex frac %.6f %.6f" % (apex[0] / W, 1 - apex[1] / W), "particle px", PARTICLE)
+# poison (night action: a poisoner inside): the sick lime pane, cropped like the lamp-off pane, and the
+# bubbles rising from the dome with their pop (PARTICLE px squares, centre pivot)
+import preview_poison as poison
+open(os.path.join(OUT, "window_poison.svg"), "w").write(g.window_overlay(lit="poison"))
+subprocess.run(["magick", "-background", "none", os.path.join(OUT, "window_poison.svg"), os.path.join(OUT, "window_poison_full.png")], check=True)
+Image.open(os.path.join(OUT, "window_poison_full.png")).crop(box).save(os.path.join(OUT, "IglooWindowPoison.png"))
+for name, svg in (("PoisonBubble", poison.bubble_svg(PARTICLE)), ("PoisonPop", poison.pop_svg(PARTICLE))):
+    open(os.path.join(OUT, name + ".svg"), "w").write(svg)
+    subprocess.run(["magick", "-background", "none", os.path.join(OUT, name + ".svg"), os.path.join(OUT, name + ".png")], check=True)
+# steal (night action: a thief inside): the flashlight spot (unlit, centre pivot, canvas scale; it wanders
+# about the window centre and stays inside the window hole) and the fish with "-1" (centre pivot)
+import preview_steal as steal
+steal.spot_image().save(os.path.join(OUT, "TorchSpot.png"))
+FISH = 320
+open(os.path.join(OUT, "StealFish.svg"), "w").write(steal.fish_minus_svg())
+subprocess.run(["magick", "-background", "none", "-density", str(96 * FISH / 300), os.path.join(OUT, "StealFish.svg"), os.path.join(OUT, "StealFish.png")], check=True)
+spot = steal.spot_image().getchannel("A")
+hole = Image.open(os.path.join(OUT, "IglooWindowDark.png")).getchannel("A")
+worst = 0.0
+for k in range(400):
+    off = steal.torch_offset(k / 400 * 3.0)
+    cx, cy = wc[0] + off[0] - box[0], wc[1] + off[1] - box[1]
+    lay = Image.new("L", hole.size)
+    lay.paste(spot, (int(round(cx - spot.width / 2)), int(round(cy - spot.height / 2))))
+    worst = max(worst, sum(a * (255 - h) for a, h in zip(lay.getdata(), hole.getdata())) / 255 / 255)
+print("torch spot", spot.size, "light outside the window hole (alpha px, worst)", round(worst, 1),
+      "fish", Image.open(os.path.join(OUT, "StealFish.png")).size)
