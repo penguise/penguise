@@ -26,7 +26,7 @@ public static class GameLayoutChecks
                 layout.Rebuild();
                 var root = layout.transform.Find("Layout");
                 Require(layout.transform.childCount == 1, "No stale generated layouts");
-                Require(root.childCount == count * 4, "One igloo, doorway mask, heal particle group and character per player");
+                Require(root.childCount == count * 4, "One igloo, doorway mask, action particle group and character per player");
                 var iglooSpacings = new float[count];
 
                 for (int i = 1; i <= count; i++)
@@ -102,6 +102,8 @@ public static class GameLayoutChecks
                 CheckIdle(root, count);
                 CheckAction(layout, root, count);
                 CheckHeal(layout, root, count);
+                CheckSteal(layout, root, count);
+                CheckPoison(layout, root, count);
                 CheckKnockOut(layout, root, count);
                 CheckFishing(layout, root, count);
             }
@@ -435,7 +437,7 @@ public static class GameLayoutChecks
             Require(pane.sortingOrder > dark.sortingOrder && Vector2.Distance(pane.bounds.center, dark.bounds.center) < 0.002f
                 && Vector2.Distance(light.transform.position, igloo.Find("Window Light").position) < 0.002f,
                 $"Igloo {i + 1}/{count} mint pane and light sit on the window");
-            Require(root.Find("Heal Particles " + (i + 1)).childCount > 0, $"Igloo {i + 1}/{count} has heal particles");
+            Require(root.Find("Action Particles " + (i + 1)).childCount > 0, $"Igloo {i + 1}/{count} has action particles");
         }
         foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
         {
@@ -447,7 +449,7 @@ public static class GameLayoutChecks
         int slot = 1, target = (count / 2 + 1) % count;
         PenguinRunner runner = layout.Runners[slot];
         var visited = root.Find("Igloo " + (target + 1));
-        var particles = root.Find("Heal Particles " + (target + 1));
+        var particles = root.Find("Action Particles " + (target + 1));
         var healLight = visited.Find("Heal Light").GetComponent<UnityEngine.Rendering.Universal.Light2D>();
         Bounds art = visited.GetComponent<SpriteRenderer>().bounds;   // the whole 1254 px canvas
         float apexY = art.min.y + 0.79797f * art.size.y;              // top of the dome
@@ -504,6 +506,157 @@ public static class GameLayoutChecks
             for (int frame = 0; frame < 5000 && runner.Current != PenguinRunner.State.Idle; frame++)
                 runner.Tick(1f / 50f);
             Require(runner.Current == PenguinRunner.State.Idle, "The healer runs back out to its slot");
+        }
+        finally
+        {
+            layout.TimeOfDay = hour;
+        }
+    }
+
+    // The thief's cue: the lamp is turned down almost to nothing, a flashlight spot wanders inside the window
+    // (its light follows it), the igloo only creaks, and the fish with "-1" rises above the dome.
+    private static void CheckSteal(GameLayout layout, Transform root, int count)
+    {
+        foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
+        {
+            IglooAction.SampleSteal(stay - 0.02f, stay, out float lamp, out float torch, out _, out float tilt, out float lift);
+            Require(lamp == 1f && torch == 0f && tilt == 0f && lift == 0f, $"The theft ends at rest for a {stay:F0} s stay");
+        }
+        float minLamp = 2f, maxTorch = 0f, maxTilt = 0f, maxScale = 0f, worstSpot = 0f, highest = float.NegativeInfinity;
+        bool spotShown = false, lightLit = false, lightFollows = true, fish = false, glint = false, otherCue = false;
+        CheckVisitCue(layout, root, count, IglooAction.Kind.Steal, (acted, visited, particles) =>
+        {
+            float ppu = visited.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit;
+            var spot = visited.Find("Torch Spot").GetComponent<SpriteRenderer>();
+            var light = visited.Find("Torch Light").GetComponent<UnityEngine.Rendering.Universal.Light2D>();
+            Vector2 offset = (acted.TorchPoint - (Vector2)visited.Find("Window Light").localPosition) * ppu;
+            minLamp = Mathf.Min(minLamp, acted.Lamp);
+            maxTorch = Mathf.Max(maxTorch, acted.Torch);
+            maxTilt = Mathf.Max(maxTilt, Mathf.Abs(Mathf.DeltaAngle(0f, visited.localEulerAngles.z)));
+            maxScale = Mathf.Max(maxScale, Mathf.Abs(visited.localScale.x - 1f), Mathf.Abs(visited.localScale.y - 1f));
+            worstSpot = Mathf.Max(worstSpot, (offset.x / 16f) * (offset.x / 16f) + (offset.y / 26f) * (offset.y / 26f));
+            spotShown |= spot.enabled && spot.color.a > 0.9f;
+            lightLit |= light.enabled && light.intensity > 0.8f;
+            lightFollows &= Vector2.Distance(light.transform.localPosition, acted.TorchPoint) < 1e-4f
+                && Vector2.Distance(spot.transform.localPosition, acted.TorchPoint) < 1e-4f;
+            otherCue |= acted.Glow > 0f || acted.Toxic > 0f;
+            foreach (SpriteRenderer particle in particles.GetComponentsInChildren<SpriteRenderer>())
+                if (particle.enabled)
+                {
+                    glint |= particle.sprite.name == "HealSparkle";
+                    if (particle.sprite.name == "StealFish")
+                    {
+                        fish = true;
+                        highest = Mathf.Max(highest, particle.bounds.center.y);
+                    }
+                }
+        }, out float apexY);
+        Require(minLamp < 0.1f, $"The thief turns the lamp down ({minLamp:F2})");
+        Require(maxTorch > 0.9f && spotShown && lightLit && lightFollows,
+            "The flashlight spot shows in the window and its light follows it at night");
+        Require(worstSpot <= 1.001f, $"The spot stays within its reach in the window ({worstSpot:F3})");
+        Require(maxTilt > 0.2f && maxTilt < 1f && maxScale < 1e-4f, $"The igloo only creaks (tilt {maxTilt:F2} deg)");
+        Require(fish && glint && highest > apexY, "A glint, then the fish with -1 rises above the dome");
+        Require(!otherCue, "The theft shows no heal or poison glow");
+    }
+
+    // The poisoner's cue: the lamp dims, the window glows lime with its light, the igloo sways, and purple
+    // bubbles rise above the dome and pop.
+    private static void CheckPoison(GameLayout layout, Transform root, int count)
+    {
+        foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
+        {
+            IglooAction.SamplePoison(stay - 0.02f, stay, out float lamp, out float toxic, out float tilt, out float squash);
+            Require(lamp == 1f && toxic == 0f && Mathf.Abs(tilt) < 1e-4f && Mathf.Abs(squash) < 1e-4f,
+                $"The poisoning ends at rest for a {stay:F0} s stay");
+        }
+        float minLamp = 2f, maxToxic = 0f, maxTilt = 0f, highest = float.NegativeInfinity;
+        int maxParticles = 0;
+        bool paneShown = false, lightLit = false, bubble = false, pop = false, otherCue = false;
+        CheckVisitCue(layout, root, count, IglooAction.Kind.Poison, (acted, visited, particles) =>
+        {
+            var pane = visited.Find("Window Poison").GetComponent<SpriteRenderer>();
+            var light = visited.Find("Poison Light").GetComponent<UnityEngine.Rendering.Universal.Light2D>();
+            minLamp = Mathf.Min(minLamp, acted.Lamp);
+            maxToxic = Mathf.Max(maxToxic, acted.Toxic);
+            maxTilt = Mathf.Max(maxTilt, Mathf.Abs(Mathf.DeltaAngle(0f, visited.localEulerAngles.z)));
+            paneShown |= pane.enabled && pane.color.a > 0.9f;
+            lightLit |= light.enabled && light.intensity > 1f;
+            otherCue |= acted.Glow > 0f || acted.Torch > 0f;
+            maxParticles = Mathf.Max(maxParticles, acted.VisibleParticles);
+            foreach (SpriteRenderer particle in particles.GetComponentsInChildren<SpriteRenderer>())
+                if (particle.enabled)
+                {
+                    bubble |= particle.sprite.name == "PoisonBubble";
+                    pop |= particle.sprite.name == "PoisonPop";
+                    highest = Mathf.Max(highest, particle.bounds.max.y);
+                }
+        }, out float apexY);
+        Require(minLamp > 0.25f && minLamp < 0.35f, $"The lamp dims (to {minLamp:F2}) but never goes out");
+        Require(maxToxic > 0.9f && paneShown && lightLit, "The window glows lime and the lime light comes on at night");
+        Require(maxTilt > 1.5f && maxTilt < 2.3f, $"The igloo sways slowly (up to {maxTilt:F2} deg)");
+        Require(bubble && pop && maxParticles >= 3 && highest > apexY,
+            $"Bubbles rise above the dome and pop ({maxParticles} at once)");
+        Require(!otherCue, "The poisoning shows no heal glow or flashlight");
+    }
+
+    // Visits the igloo across from slot 1 at night with `action` and calls `watch` (the action, the visited
+    // igloo, its particle group) on every frame the action plays. When the visitor comes out the igloo must
+    // be back at rest with every cue off; then the visitor runs back to its slot (later checks expect it there).
+    private static void CheckVisitCue(GameLayout layout, Transform root, int count, IglooAction.Kind action,
+        System.Action<IglooAction, Transform, Transform> watch, out float apexY)
+    {
+        int slot = 1, target = (count / 2 + 1) % count;
+        PenguinRunner runner = layout.Runners[slot];
+        var visited = root.Find("Igloo " + (target + 1));
+        var particles = root.Find("Action Particles " + (target + 1));
+        Bounds art = visited.GetComponent<SpriteRenderer>().bounds;   // the whole 1254 px canvas
+        apexY = art.min.y + 0.79797f * art.size.y;                    // top of the dome
+        Vector3 rest = visited.localPosition;
+        float hour = layout.TimeOfDay;
+        try
+        {
+            layout.TimeOfDay = 0f;
+            Require(layout.Visit(slot, target, action), $"{action} visit starts");
+            float step = 1f / 50f, guestTime = 0f;
+            bool played = false;
+            for (int frame = 0; frame < 5000 && runner.IsVisiting; frame++)
+            {
+                runner.Tick(step);
+                foreach (IglooAction item in layout.Actions)
+                    item.Tick(step);
+                layout.TimeOfDay = 0f;   // applies the lights for this frame
+                for (int i = 0; i < count; i++)
+                    Require(i == target || !layout.Actions[i].Playing, $"Only the visited igloo acts ({action})");
+                IglooAction acted = layout.Actions[target];
+                if (runner.Current == PenguinRunner.State.Guest)
+                {
+                    guestTime += step;
+                    if (acted.Playing && acted.Current == action)
+                    {
+                        played = true;
+                        watch(acted, visited, particles);
+                    }
+                }
+                else if (guestTime > 0f)
+                {
+                    bool off = true;
+                    foreach (string pane in new[] { "Window Dark", "Window Heal", "Window Poison", "Torch Spot" })
+                        off &= !visited.Find(pane).GetComponent<SpriteRenderer>().enabled;
+                    foreach (string light in new[] { "Heal Light", "Poison Light", "Torch Light" })
+                        off &= !visited.Find(light).GetComponent<UnityEngine.Rendering.Universal.Light2D>().enabled;
+                    Require(off && !acted.Playing && visited.localPosition == rest && visited.localRotation == Quaternion.identity
+                        && visited.localScale == Vector3.one && acted.Lamp == 1f && acted.Glow == 0f && acted.Toxic == 0f
+                        && acted.Torch == 0f && acted.VisibleParticles == 0,
+                        $"The visited igloo is back at rest when the visitor comes out ({action})");
+                }
+            }
+            Require(played, $"The visited igloo plays {action}");
+            Require(runner.Current == PenguinRunner.State.Inside, $"The visitor ends in its own igloo ({action})");
+            layout.RunOutOfIgloo(slot);
+            for (int frame = 0; frame < 5000 && runner.Current != PenguinRunner.State.Idle; frame++)
+                runner.Tick(1f / 50f);
+            Require(runner.Current == PenguinRunner.State.Idle, $"The visitor runs back out to its slot ({action})");
         }
         finally
         {

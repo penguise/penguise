@@ -1398,6 +1398,11 @@ MonoBehaviour:
   windowHeal: {fileID: 21300000, guid: 5caf054902e348e43acf6ec1803f8d57, type: 3}
   healPlus: {fileID: 21300000, guid: 9030fb3685ca52f4281e4142e93a0383, type: 3}
   healSparkle: {fileID: 21300000, guid: 0c53e9c8bef209f4f9fa5fdfacda91b2, type: 3}
+  windowPoison: {fileID: 21300000, guid: 3901362fdcbe6934ebafa9a141f07536, type: 3}
+  poisonBubble: {fileID: 21300000, guid: 92a9e76ae3841bf4f8e35d90b9a64d9c, type: 3}
+  poisonPop: {fileID: 21300000, guid: 5e8017be6ef5a9444b719943e63584fd, type: 3}
+  torchSpot: {fileID: 21300000, guid: 9284fe81ff136e149890ca2efb6abe8c, type: 3}
+  stealFish: {fileID: 21300000, guid: fef4d0f73cf44b14fa32d21de3db1079, type: 3}
   effectMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   spriteMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   nameFont: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}

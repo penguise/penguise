@@ -37,6 +37,9 @@ public sealed class GameLayout : MonoBehaviour
     // Heal action: mint window pane (same crop and pivot as windowDark) and the particles rising from the
     // dome (HealPlus/HealSparkle, centre pivot, igloo scale), drawn unlit with effectMaterial.
     [SerializeField, HideInInspector] private Sprite windowHeal, healPlus, healSparkle;
+    // Poison action: lime window pane (same crop as windowDark) and the rising bubble and its pop. Steal
+    // action: the flashlight spot (unlit, in the window) and the fish with "-1". All centre pivot, igloo scale.
+    [SerializeField, HideInInspector] private Sprite windowPoison, poisonBubble, poisonPop, torchSpot, stealFish;
     [SerializeField, HideInInspector] private Material effectMaterial;
     [SerializeField, HideInInspector] private Material spriteMaterial;
     [SerializeField, HideInInspector] private Font nameFont;
@@ -425,11 +428,19 @@ public sealed class GameLayout : MonoBehaviour
     // Mint light at the window while a heal glows (scaled by IglooAction.Glow).
     private const float HealLightIntensity = 1.5f;
     private static readonly Color HealLightColor = new Color(0.45f, 1f, 0.7f);
+    // Lime light at the window while a poisoning glows (scaled by IglooAction.Toxic).
+    private const float PoisonLightIntensity = 1.3f;
+    private static readonly Color PoisonLightColor = new Color(0.62f, 1f, 0.2f);
+    // The thief's flashlight: a small light following the spot in the window (scaled by IglooAction.Torch).
+    private const float TorchLightIntensity = 0.8f, TorchLightRadius = 0.5f;
+    private static readonly Color TorchLightColor = new Color(1f, 0.95f, 0.72f);
     private static readonly Color DayBackground = new Color(0.863f, 0.929f, 0.957f);
     private static readonly Color DayNameColor = new Color32(32, 55, 73, 255);
     private static readonly Color NightNameColor = new Color32(236, 241, 250, 255);
     private readonly List<Light2D> windowLights = new List<Light2D>();
     private readonly List<Light2D> healLights = new List<Light2D>();
+    private readonly List<Light2D> poisonLights = new List<Light2D>();
+    private readonly List<Light2D> torchLights = new List<Light2D>();
     private readonly List<TextMesh> nameLabels = new List<TextMesh>();
 
     private bool transitioning;
@@ -916,6 +927,7 @@ public sealed class GameLayout : MonoBehaviour
     {
         if (igloo == null || doorFront == null || doorBack == null || character == null || outfit == null
             || doorway == null || windowDark == null || windowHeal == null || healPlus == null || healSparkle == null
+            || windowPoison == null || poisonBubble == null || poisonPop == null || torchSpot == null || stealFish == null
             || effectMaterial == null || runFrames == null || runFrames.Length != PenguinRunner.RunFrames
             || runOutfitFrames == null || runOutfitFrames.Length != PenguinRunner.RunFrames
             || idleFrames == null || idleFrames.Length != PenguinIdle.TotalFrames
@@ -945,6 +957,8 @@ public sealed class GameLayout : MonoBehaviour
         rosterDirty = false;
         windowLights.Clear();
         healLights.Clear();
+        poisonLights.Clear();
+        torchLights.Clear();
         nameLabels.Clear();
         doors.Clear();
         actions.Clear();
@@ -1018,6 +1032,17 @@ public sealed class GameLayout : MonoBehaviour
             healLight.color = HealLightColor;
             healLight.enabled = false;
             healLights.Add(healLight);
+            var poisonLight = Instantiate(window, iglooRenderer.transform, false);
+            poisonLight.name = "Poison Light";
+            poisonLight.color = PoisonLightColor;
+            poisonLight.enabled = false;
+            poisonLights.Add(poisonLight);
+            var torchLight = Instantiate(window, iglooRenderer.transform, false);
+            torchLight.name = "Torch Light";
+            torchLight.color = TorchLightColor;
+            torchLight.pointLightOuterRadius = TorchLightRadius * WindowLightRadius * generated.lossyScale.x;
+            torchLight.enabled = false;
+            torchLights.Add(torchLight);
             var pane = new GameObject("Window Dark").AddComponent<SpriteRenderer>();
             pane.transform.SetParent(iglooRenderer.transform, false);
             pane.transform.localPosition = IglooPoint(IglooWindowDark);
@@ -1032,11 +1057,28 @@ public sealed class GameLayout : MonoBehaviour
             healPane.sprite = windowHeal;
             healPane.sharedMaterial = spriteMaterial;
             healPane.sortingOrder = 2;
-            // Particles stay out of the igloo's sorting group and its hop: unlit, above igloos and penguins.
-            var particles = new GameObject("Heal Particles " + (i + 1)).transform;
+            var poisonPane = new GameObject("Window Poison").AddComponent<SpriteRenderer>();
+            poisonPane.transform.SetParent(iglooRenderer.transform, false);
+            poisonPane.transform.localPosition = IglooPoint(IglooWindowDark);
+            poisonPane.sprite = windowPoison;
+            poisonPane.sharedMaterial = spriteMaterial;
+            poisonPane.sortingOrder = 3;
+            // The flashlight spot glows (unlit) and wanders inside the window hole, about the window centre.
+            var spot = new GameObject("Torch Spot").AddComponent<SpriteRenderer>();
+            spot.transform.SetParent(iglooRenderer.transform, false);
+            spot.transform.localPosition = IglooPoint(IglooWindow);
+            spot.sprite = torchSpot;
+            spot.sharedMaterial = effectMaterial;
+            spot.sortingOrder = 4;
+            // Particles stay out of the igloo's sorting group and its motion: unlit, above igloos and penguins.
+            var particles = new GameObject("Action Particles " + (i + 1)).transform;
             particles.SetParent(generated, false);
-            action.SetupHeal(healPane, particles, iglooPosition, IglooPoint(IglooApex), IglooPoint(IglooWindow),
-                healPlus, healSparkle, effectMaterial, NameOrder - 1);
+            action.SetupEffects(new IglooAction.EffectArt
+            {
+                HealPane = healPane, PoisonPane = poisonPane, TorchSpot = spot,
+                Plus = healPlus, Sparkle = healSparkle, Fish = stealFish, Bubble = poisonBubble, Pop = poisonPop,
+                Material = effectMaterial, SortingOrder = NameOrder - 1,
+            }, particles, iglooPosition, IglooPoint(IglooApex), IglooPoint(IglooWindow));
             actions.Add(action);
             // Penguin pivot is its feet; the penguin stays untinted and its outfit carries the player color.
             Vector2 foot = FootPosition(angles[i], characterGap);
@@ -1163,17 +1205,28 @@ public sealed class GameLayout : MonoBehaviour
             float lamp = i < actions.Count && actions[i] != null ? actions[i].Lamp : 1f;
             window.intensity = WindowLightIntensity * darkness * lamp;
             window.enabled = darkness * lamp > 0.001f;
-            Light2D heal = i < healLights.Count ? healLights[i] : null;
-            if (heal == null)
+            IglooAction action = i < actions.Count ? actions[i] : null;
+            if (action == null)
                 continue;
-            float glow = i < actions.Count && actions[i] != null ? actions[i].Glow : 0f;
-            heal.intensity = HealLightIntensity * darkness * glow;
-            heal.enabled = darkness * glow > 0.001f;
+            SetLight(i < healLights.Count ? healLights[i] : null, HealLightIntensity * darkness * action.Glow);
+            SetLight(i < poisonLights.Count ? poisonLights[i] : null, PoisonLightIntensity * darkness * action.Toxic);
+            Light2D torch = i < torchLights.Count ? torchLights[i] : null;
+            if (torch != null)
+                torch.transform.localPosition = action.TorchPoint;
+            SetLight(torch, WindowLightIntensity * TorchLightIntensity * darkness * action.Torch);
         }
         Color nameColor = Color.Lerp(DayNameColor, NightNameColor, darkness);
         foreach (TextMesh label in nameLabels)
             if (label != null)
                 label.color = nameColor;
+    }
+
+    private static void SetLight(Light2D light, float intensity)
+    {
+        if (light == null)
+            return;
+        light.intensity = intensity;
+        light.enabled = intensity > 0.001f;
     }
 
     private SpriteRenderer MakeSprite(string objectName, Sprite sprite, Vector2 position,
