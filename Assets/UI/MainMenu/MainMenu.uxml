@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="Help" src="../Common/Help.uxml"/>
     <ui:Template name="RoomDialog" src="project://database/Assets/UI/MainMenu/RoomDialog.uxml?fileID=9197481963319205126&amp;guid=871bf8ca72621b047b10b1b37f07bf51&amp;type=3#RoomDialog"/>
     <Style src="../Common/Theme.uss"/>
     <Style src="project://database/Assets/UI/MainMenu/MainMenu.uss?fileID=7433441132597879392&amp;guid=26c1dbc2509d6a4498dd38ead07b6b9d&amp;type=3#MainMenu"/>
@@ -28,6 +29,7 @@
             </ui:Label>
             <ui:VisualElement name="language-options" class="language-options"/>
         </ui:VisualElement>
+        <ui:Instance template="Help" name="help-root" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
         <ui:VisualElement name="room-dialog-overlay" class="room-dialog-overlay room-dialog-hidden">
             <ui:Instance template="RoomDialog" name="room-dialog-instance" class="room-dialog-instance"/>
         </ui:VisualElement>

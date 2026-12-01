@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="Help" src="../Common/Help.uxml"/>
     <Style src="../Common/Theme.uss"/>
     <Style src="project://database/Assets/UI/Lobby/Lobby.uss?fileID=7433441132597879392&amp;guid=553f1a9ae471bd547a61c9062e3af855&amp;type=3#Lobby"/>
     <ui:VisualElement name="lobby-root" class="lobby-root">
@@ -40,5 +41,6 @@
             </ui:VisualElement>
             <SnowCap class="pg-snow-cap"/>
         </ui:VisualElement>
+        <ui:Instance template="Help" name="help-root" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

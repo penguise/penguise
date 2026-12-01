@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 552853628}
   - component: {fileID: 552853627}
   - component: {fileID: 552853629}
+  - component: {fileID: 552853630}
   m_Layer: 5
   m_Name: LobbyUI
   m_TagString: Untagged
@@ -314,6 +315,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41ea510f7bd8e3e44b1211dfaa89605e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
+--- !u!114 &552853630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552853626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37caf721b32e4403a157dd35f1dd7761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HelpController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

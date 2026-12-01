@@ -268,6 +268,7 @@ GameObject:
   - component: {fileID: 596471658}
   - component: {fileID: 596471660}
   - component: {fileID: 596471661}
+  - component: {fileID: 596471662}
   m_Layer: 5
   m_Name: MainMenuUI
   m_TagString: Untagged
@@ -373,6 +374,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomDialogController
   sessionManager: {fileID: 1984650342}
+--- !u!114 &596471662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596471657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37caf721b32e4403a157dd35f1dd7761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HelpController
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
