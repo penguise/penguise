@@ -47,6 +47,9 @@ public sealed class SurfaceTint
     // Call every frame: elements added since (chat messages) pick up the current tint too.
     public void Apply(float hour)
     {
+        // Two frames: a change made after this frame's UI update resolves only in the next one.
+        if (Time.frameCount - holdFrame <= 1)
+            return;
         Color value = DayNightCycle.InterfaceTint(hour);
         if (value.r > 0.999f && value.g > 0.999f && value.b > 0.999f)
         {
@@ -62,6 +65,26 @@ public sealed class SurfaceTint
         foreach (var root in roots)
             Visit(root);
     }
+
+    // Call after changing a subtree's USS classes (its colors change): drops the remembered original colors
+    // there and skips tinting for two frames, until the new colors are resolved and read again.
+    public void Forget(VisualElement root)
+    {
+        if (root == null)
+            return;
+        Reset(root);
+        Drop(root);
+        holdFrame = Time.frameCount;
+    }
+
+    private static void Drop(VisualElement element)
+    {
+        Originals.Remove(element);
+        for (int i = 0; i < element.hierarchy.childCount; i++)
+            Drop(element.hierarchy[i]);
+    }
+
+    private int holdFrame = -10;
 
     private static Color Quantize(Color c) =>
         new Color(Mathf.Round(c.r * 255f) / 255f, Mathf.Round(c.g * 255f) / 255f, Mathf.Round(c.b * 255f) / 255f, 1f);

@@ -3,19 +3,6 @@
     <Style src="Help.uss"/>
     <ui:VisualElement name="help" class="help" picking-mode="Ignore">
         <ui:Button name="help-open" class="pg-key help-open" text="?"/>
-        <!-- Own role only: opened from the player card, closed by any click. -->
-        <ui:VisualElement name="role-popup" class="help-catcher help-hidden">
-            <ui:VisualElement name="role-card" class="pg-slab role-card">
-                <ui:VisualElement class="role-card-head" picking-mode="Ignore">
-                    <ui:VisualElement name="role-card-badge" class="role-card-badge" picking-mode="Ignore"/>
-                    <ui:Label name="role-card-name" class="pg-sign role-chip role-card-name"/>
-                    <ui:Label name="role-card-side" class="role-side"/>
-                </ui:VisualElement>
-                <ui:Label name="role-card-goal" class="help-text role-card-goal"/>
-                <ui:Label name="role-card-text" class="help-text role-card-text"/>
-                <ui:Label name="role-card-form" class="help-text role-card-text help-hidden"/>
-            </ui:VisualElement>
-        </ui:VisualElement>
         <!-- Every rule, in tabs. -->
         <ui:VisualElement name="help-overlay" class="help-catcher help-overlay help-hidden">
             <ui:VisualElement name="help-dialog" class="pg-slab help-dialog">

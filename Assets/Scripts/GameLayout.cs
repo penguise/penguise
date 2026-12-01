@@ -550,6 +550,8 @@ public sealed class GameLayout : MonoBehaviour
 
     // Set while a screen UI window (help, role card) is open: clicks then never reach the world.
     public static bool WorldInputBlocked { get; set; }
+    // Set while the role dialog (RoleDialogController) is open; blocks world clicks like WorldInputBlocked.
+    public static bool RoleDialogOpen { get; set; }
 
     // Set by the screen UI (GameHudController): true when a screen point (bottom-left origin) is over a UI
     // control, such as the Skip key, so a click there never also picks the igloo underneath.
@@ -563,7 +565,7 @@ public sealed class GameLayout : MonoBehaviour
         if (!Application.isPlaying || layoutCamera == null || generated == null || !choosingTarget && !voting)
             return;
         var pointer = UnityEngine.InputSystem.Pointer.current;
-        if (WorldInputBlocked || pointer == null || !pointer.press.wasPressedThisFrame)
+        if (WorldInputBlocked || RoleDialogOpen || pointer == null || !pointer.press.wasPressedThisFrame)
             return;
         Vector2 screen = pointer.position.ReadValue();
         if (ScreenPointOverUI != null && ScreenPointOverUI(screen))
@@ -917,6 +919,16 @@ public sealed class GameLayout : MonoBehaviour
     private readonly List<Light2D> poisonLights = new List<Light2D>();
     private readonly List<Light2D> torchLights = new List<Light2D>();
     private readonly List<TextMesh> nameLabels = new List<TextMesh>();
+    private readonly List<LobbyColor> slotColors = new List<LobbyColor>();
+
+    // A slot's player name and outfit color as drawn (roster, else the mock "Player n" in LobbyColor order).
+    public string SlotName(int slot) => slot >= 0 && slot < nameLabels.Count && nameLabels[slot] != null
+        ? nameLabels[slot].text : "Player " + (slot + 1);
+    public LobbyColor SlotColor(int slot) => slot >= 0 && slot < slotColors.Count ? slotColors[slot] : (LobbyColor)0;
+
+    // The standing penguin and its white outfit (same canvas and pivot), for screen UI portraits.
+    public Sprite CharacterArt => character;
+    public Sprite OutfitArt => outfit;
 
     private bool transitioning;
     private float transitionFrom, transitionSpan, transitionDuration, transitionElapsed;
@@ -1680,6 +1692,7 @@ public sealed class GameLayout : MonoBehaviour
         poisonLights.Clear();
         torchLights.Clear();
         nameLabels.Clear();
+        slotColors.Clear();
         doors.Clear();
         iglooMarks.Clear();
         voteBadges.Clear();
@@ -1866,6 +1879,7 @@ public sealed class GameLayout : MonoBehaviour
 
             // Mock layouts use the lobby's default order (first free color per join).
             LobbyColor color = players != null ? players[i].Color : (LobbyColor)i;
+            slotColors.Add(color);
             var clothes = new GameObject("Outfit").AddComponent<SpriteRenderer>();
             clothes.transform.SetParent(penguin.transform, false);
             clothes.sprite = outfit;

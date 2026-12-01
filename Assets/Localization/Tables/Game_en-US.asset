@@ -402,6 +402,22 @@ MonoBehaviour:
     m_Localized: Skip
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187730
+    m_Localized: Your role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187731
+    m_Localized: Voted out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187732
+    m_Localized: Fainted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187733
+    m_Localized: Got it
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

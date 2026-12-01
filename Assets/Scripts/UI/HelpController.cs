@@ -5,12 +5,11 @@ using UnityEngine.UIElements;
 
 // How to play (Common/Help.uxml, instanced in MainMenu, Lobby and Game): the round "?" key in the
 // bottom-right corner opens every rule in tabs (overview, night, day, fish, roles, winning: each page
-// opens with a lead sentence, then short "you" rules led by a bold keyword). On the Game screen only
-// (where the HUD's player card "hud-self" exists), clicking the player card opens the local player's
-// own role card (side, goal, night ability; a Fool sees its believed role). The match keeps running
-// underneath; world clicks are blocked while either is open (GameLayout.WorldInputBlocked). Closed by
-// X, a click outside the window, or Escape. With a GameLayout in the scene both windows follow the
-// day-night cycle like the chat (SurfaceTint: surfaces only, text stays readable).
+// opens with a lead sentence, then short "you" rules led by a bold keyword). The match keeps running
+// underneath; world clicks are blocked while it is open (GameLayout.WorldInputBlocked). Closed by X, a
+// click outside the window, or Escape. With a GameLayout in the scene it follows the day-night cycle like
+// the chat (SurfaceTint: surfaces only, text stays readable). The own role opens from the HUD's player
+// card in the role dialog (RoleDialogController).
 [RequireComponent(typeof(PanelRenderer))]
 public sealed class HelpController : MonoBehaviour
 {
@@ -25,20 +24,10 @@ public sealed class HelpController : MonoBehaviour
     private PanelRenderer panel;
     private VisualElement overlay;
     private VisualElement dialog;
-    private VisualElement rolePopup;
-    private VisualElement roleCard;
-    private VisualElement roleBadgeSlot;
-    private Label roleName;
-    private Label roleSide;
-    private Label roleGoal;
-    private Label roleText;
-    private Label roleForm;
     private VisualElement tabs;
     private ScrollView body;
-    private VisualElement playerCard;
     private Button open;
     private Button close;
-    private GameHudController hud;
     private GameLayout layout;
     private bool layoutSearched;
     private bool isOpen;
@@ -63,23 +52,13 @@ public sealed class HelpController : MonoBehaviour
         Unregister();
         overlay = root.Q<VisualElement>("help-overlay");
         dialog = root.Q<VisualElement>("help-dialog");
-        rolePopup = root.Q<VisualElement>("role-popup");
-        roleCard = root.Q<VisualElement>("role-card");
-        roleBadgeSlot = root.Q<VisualElement>("role-card-badge");
-        roleName = root.Q<Label>("role-card-name");
-        roleSide = root.Q<Label>("role-card-side");
-        roleGoal = root.Q<Label>("role-card-goal");
-        roleText = root.Q<Label>("role-card-text");
-        roleForm = root.Q<Label>("role-card-form");
         tabs = root.Q<VisualElement>("help-tabs");
         body = root.Q<ScrollView>("help-body");
-        playerCard = root.Q<VisualElement>("hud-self"); // Game only
         open = root.Q<Button>("help-open");
         close = root.Q<Button>("help-close");
         var title = root.Q<Label>("help-title");
-        if (overlay == null || dialog == null || rolePopup == null || roleCard == null || roleBadgeSlot == null
-            || roleName == null || roleSide == null || roleGoal == null || roleText == null || roleForm == null || tabs == null
-            || body == null || open == null || close == null || title == null)
+        if (overlay == null || dialog == null || tabs == null || body == null || open == null || close == null
+            || title == null)
         {
             overlay = null;
             Debug.LogError("Help UI elements were not found.", this);
@@ -88,7 +67,6 @@ public sealed class HelpController : MonoBehaviour
 
         title.SetBinding(nameof(Label.text), new LocalizedString(TableName, "help.title"));
         AddSnowCap(dialog);
-        AddSnowCap(roleCard);
         tabs.Clear();
         for (int i = 0; i < TabKeys.Length; i++)
         {
@@ -103,13 +81,7 @@ public sealed class HelpController : MonoBehaviour
         open.clicked += OpenHelp;
         close.clicked += CloseAll;
         overlay.RegisterCallback<PointerDownEvent>(OnOverlayDown);
-        rolePopup.RegisterCallback<PointerDownEvent>(OnRolePopupDown);
-        if (playerCard != null)
-        {
-            playerCard.pickingMode = PickingMode.Position;
-            playerCard.RegisterCallback<ClickEvent>(OnPlayerCardClick);
-        }
-        tint.SetRoots(dialog, roleCard);
+        tint.SetRoots(dialog);
         CloseAll();
     }
 
@@ -129,8 +101,6 @@ public sealed class HelpController : MonoBehaviour
         if (close != null)
             close.clicked -= CloseAll;
         overlay?.UnregisterCallback<PointerDownEvent>(OnOverlayDown);
-        rolePopup?.UnregisterCallback<PointerDownEvent>(OnRolePopupDown);
-        playerCard?.UnregisterCallback<ClickEvent>(OnPlayerCardClick);
     }
 
     private void Update()
@@ -154,7 +124,6 @@ public sealed class HelpController : MonoBehaviour
 
     private void OpenHelp()
     {
-        rolePopup.AddToClassList(HiddenClass);
         overlay.RemoveFromClassList(HiddenClass);
         SetOpen(true);
         ShowTab(tab);
@@ -163,7 +132,6 @@ public sealed class HelpController : MonoBehaviour
     private void CloseAll()
     {
         overlay?.AddToClassList(HiddenClass);
-        rolePopup?.AddToClassList(HiddenClass);
         SetOpen(false);
     }
 
@@ -180,39 +148,8 @@ public sealed class HelpController : MonoBehaviour
             CloseAll();
     }
 
-    private void OnRolePopupDown(PointerDownEvent evt) => CloseAll();
-
-    private void OnPlayerCardClick(ClickEvent evt)
-    {
-        if (hud == null)
-            hud = GetComponent<GameHudController>();
-        if (hud == null)
-            return;
-        overlay.AddToClassList(HiddenClass);
-        FillRole(hud.Role, hud.TraitorForm, hud.PlayerColor);
-        rolePopup.RemoveFromClassList(HiddenClass);
-        SetOpen(true);
-    }
-
-    private void FillRole(MatchRole role, bool traitorForm, LobbyColor color)
-    {
-        string key = MatchRoles.Key(role);
-        roleBadgeSlot.Clear();
-        var badge = new PenguinBadge(GameLayout.PlayerColor(color));
-        badge.style.flexGrow = 1;
-        roleBadgeSlot.Add(badge);
-        roleName.SetBinding(nameof(Label.text), new LocalizedString(TableName, "role." + key));
-        var side = MatchRoles.Side(role, traitorForm);
-        SetSide(roleSide, side);
-        roleGoal.SetBinding(nameof(Label.text), new LocalizedString(TableName, GoalKey(role, side)));
-        roleText.SetBinding(nameof(Label.text), new LocalizedString(TableName, "help.role." + key));
-        roleForm.EnableInClassList(HiddenClass, !traitorForm);
-        if (traitorForm)
-            roleForm.SetBinding(nameof(Label.text), new LocalizedString(TableName, "help.traitor_form_self"));
-    }
-
-    // One-line goal on the role card: the side's win, or staying in for the Survivor and the Thief.
-    private static string GoalKey(MatchRole role, MatchSide side) => role switch
+    // One-line goal for a role (role dialog): the side's win, or staying in for the Survivor and the Thief.
+    public static string GoalKey(MatchRole role, MatchSide side) => role switch
     {
         MatchRole.Hunter => "help.goal.hunter",
         MatchRole.Survivor or MatchRole.Thief => "help.goal.survive",

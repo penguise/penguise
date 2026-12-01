@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="../Common/Theme.uss"/>
+    <Style src="RoleDialog.uss"/>
+    <!-- Role dialog (RoleDialogController): the local player's own role at the start, and the role of a
+         player who is out. Top: what happened; middle: the penguin on its side's spotlight; bottom: the side. -->
+    <ui:VisualElement name="role-dialog" class="role-dialog role-dialog-hidden">
+        <ui:VisualElement name="role-dialog-card" class="pg-slab role-dialog-card">
+            <ui:Label name="role-dialog-title" class="pg-sign role-dialog-title"/>
+            <ui:Label name="role-dialog-role" class="role-dialog-role"/>
+            <ui:VisualElement name="role-dialog-stage" class="role-dialog-stage" picking-mode="Ignore">
+                <ui:VisualElement name="role-dialog-spot" class="role-dialog-spot" picking-mode="Ignore"/>
+                <ui:VisualElement name="role-dialog-penguin" class="role-dialog-penguin" picking-mode="Ignore"/>
+                <ui:VisualElement name="role-dialog-outfit" class="role-dialog-penguin" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Label name="role-dialog-player" class="role-dialog-player"/>
+            <ui:Label name="role-dialog-side" class="role-dialog-side"/>
+            <ui:Label name="role-dialog-goal" class="role-dialog-text role-dialog-goal"/>
+            <ui:Label name="role-dialog-ability" class="role-dialog-text"/>
+            <ui:Label name="role-dialog-form" class="role-dialog-text role-dialog-form"/>
+            <ui:VisualElement class="role-dialog-actions" picking-mode="Ignore">
+                <ui:Button name="role-dialog-ok" class="pg-key pg-key-primary role-dialog-ok"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

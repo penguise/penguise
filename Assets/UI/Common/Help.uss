@@ -1,4 +1,4 @@
-/* How to play (all rules, every screen) and the own-role card (Game screen only). Theme.uss supplies pg-slab, pg-sign, pg-inset, pg-key and pg-scroll; this adds layout. */
+/* How to play (all rules, every screen). Theme.uss supplies pg-slab, pg-sign, pg-inset, pg-key and pg-scroll; this adds layout. */
 .help {
     position: absolute;
     left: 0;
@@ -196,44 +196,4 @@
 
 .role-side-neutral {
     background-color: rgb(96, 125, 139);
-}
-
-/* Own-role card under the player card in the left column. */
-.role-card {
-    position: absolute;
-    left: 24px;
-    top: 142px;
-    width: 20%;
-    min-width: 280px;
-    max-width: 440px;
-    padding: 16px 18px 16px 18px;
-}
-
-.role-card-head {
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.role-card-badge {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    margin-right: 10px;
-}
-
-.role-card-name {
-    align-self: center;
-    min-width: 0;
-    margin-right: 0;
-    font-size: 22px;
-}
-
-.role-card-goal {
-    margin-bottom: 10px;
-    -unity-font-style: bold;
-}
-
-.role-card-text {
-    margin-bottom: 8px;
 }

@@ -399,6 +399,22 @@ MonoBehaviour:
     m_Key: hud.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187730
+    m_Key: role_dialog.title.own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187731
+    m_Key: role_dialog.title.voted_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187732
+    m_Key: role_dialog.title.fainted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187733
+    m_Key: role_dialog.ok
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

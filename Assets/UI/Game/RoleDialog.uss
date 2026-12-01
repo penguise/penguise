@@ -1,0 +1,125 @@
+/* Role dialog: own role at the start, an out player's role later. Theme.uss supplies pg-slab, pg-sign and pg-key; this adds layout and the side colors (same greens, reds and greys as the help chips). */
+.role-dialog {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 36, 58, 0.45);
+}
+
+.role-dialog-hidden {
+    display: none;
+}
+
+.role-dialog-card {
+    width: 400px;
+    align-items: center;
+    padding: 34px 26px 20px 26px;
+}
+
+/* Top: what this is about, on a crooked sign straddling the slab's top edge. */
+.role-dialog-title {
+    position: absolute;
+    top: -26px;
+    padding: 5px 24px 6px 24px;
+    font-size: 24px;
+}
+
+.role-dialog-role {
+    margin: 4px 0 6px 0;
+    padding: 0;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(29, 59, 92);
+}
+
+/* Middle: the penguin standing on a round spotlight in its side's color. */
+.role-dialog-stage {
+    width: 210px;
+    height: 210px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.role-dialog-spot {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 15px;
+    bottom: 15px;
+    border-width: 5px;
+    border-bottom-width: 10px;
+    border-radius: 90px;
+}
+
+/* Penguin.png canvas: feet near the bottom, so a square box keeps the art whole. */
+.role-dialog-penguin {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    top: 14px;
+    bottom: 26px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Name tag of an out player (chat-tag-* from Chat.uss gives the player color). */
+.role-dialog-player {
+    margin: 10px 0 0 0;
+    padding: 3px 14px 4px 14px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    border-radius: 10px;
+}
+
+/* Bottom: the side. */
+.role-dialog-side {
+    margin: 12px 0 4px 0;
+    padding: 4px 20px 5px 20px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: white;
+    border-radius: 12px;
+}
+
+.role-dialog-innocent .role-dialog-side { background-color: rgb(67, 160, 71); }
+.role-dialog-traitor .role-dialog-side { background-color: rgb(229, 57, 53); }
+.role-dialog-neutral .role-dialog-side { background-color: rgb(96, 125, 139); }
+.role-dialog-innocent .role-dialog-spot { background-color: rgb(205, 236, 206); border-color: rgb(67, 160, 71); }
+.role-dialog-traitor .role-dialog-spot { background-color: rgb(255, 210, 208); border-color: rgb(229, 57, 53); }
+.role-dialog-neutral .role-dialog-spot { background-color: rgb(214, 224, 229); border-color: rgb(96, 125, 139); }
+
+.role-dialog-text {
+    margin: 8px 0 0 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(29, 59, 92);
+}
+
+.role-dialog-goal {
+    -unity-font-style: bold;
+}
+
+.role-dialog-form {
+    -unity-font-style: italic;
+}
+
+/* The holder keeps the gap: a key never gets its own margin-top. */
+.role-dialog-actions {
+    height: 52px;
+    margin-top: 18px;
+}
+
+.role-dialog-ok {
+    min-width: 150px;
+    font-size: 20px;
+}
+
+.role-dialog-text-hidden {
+    display: none;
+}
