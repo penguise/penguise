@@ -3678,7 +3678,7 @@ MonoBehaviour:
   globalLight: {fileID: 1200271767}
   runIntoIgloos: 0
   playAs: 1
-  visitAction: 8
+  testRole: 11
 --- !u!4 &556460177
 Transform:
   m_ObjectHideFlags: 0
@@ -3709,6 +3709,7 @@ GameObject:
   - component: {fileID: 637054111}
   - component: {fileID: 637054112}
   - component: {fileID: 637054113}
+  - component: {fileID: 637054114}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -3836,6 +3837,7 @@ MonoBehaviour:
   duskSeconds: 5
   dawnSeconds: 3
   voteResultSeconds: 9
+  botsTargetLocal: 0.5
 --- !u!114 &637054112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3860,6 +3862,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 346fcad8f33797d4da809dcf94d9cd8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoleDialogController
+--- !u!114 &637054114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637054106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c23ccae1c2733cb41a2654ef0c4bfa47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndScreenController
 --- !u!1 &1119477835
 GameObject:
   m_ObjectHideFlags: 0

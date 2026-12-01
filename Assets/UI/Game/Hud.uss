@@ -203,3 +203,26 @@
     height: 28px;
     margin-left: 4px;
 }
+
+/* Menu over the clicked igloo (red traitor's night choice): a small ice slab with two keys, its bottom centre on the igloo's top. Each slot is as tall as a key plus its sink, so pressing never moves the slab. */
+.hud-act-menu {
+    position: absolute;
+    flex-direction: row;
+    padding: 8px 6px 6px 6px;
+    translate: -50% -100%;
+    background-color: rgb(227, 244, 252);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: rgb(43, 93, 138);
+    border-radius: 16px;
+}
+
+.hud-act-slot {
+    height: 52px;
+    margin: 0 4px;
+}
+
+.hud-act-key {
+    font-size: 20px;
+    min-width: 110px;
+}

@@ -1,0 +1,251 @@
+/* End screen: Theme.uss supplies pg-slab, pg-sign and pg-key; the side colors match RoleDialog.uss and the help chips. */
+.end-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 36, 58, 0.55);
+}
+
+.end-hidden {
+    display: none;
+}
+
+.end-card {
+    width: 720px;
+    max-width: 94%;
+    max-height: 92%;
+    align-items: stretch;
+    padding: 38px 24px 18px 24px;
+}
+
+/* Top: which side won, on a crooked sign straddling the slab's top edge. */
+.end-title {
+    position: absolute;
+    top: -30px;
+    align-self: center;
+    padding: 6px 28px 8px 28px;
+    font-size: 30px;
+}
+
+/* The local player's own result. */
+.end-result {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    margin: 6px 0 4px 0;
+    padding: 0;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.end-result-won { color: rgb(46, 125, 50); }
+.end-result-lost { color: rgb(198, 40, 40); }
+.end-result-none { color: rgb(29, 59, 92); }
+
+/* The winners: each penguin on a round spotlight in its side's color, its name tag and role under it. */
+.end-winners {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.end-winner {
+    width: 112px;
+    align-items: center;
+    margin: 4px 4px 6px 4px;
+}
+
+.end-stage {
+    width: 104px;
+    height: 104px;
+}
+
+.end-spot {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-radius: 44px;
+}
+
+/* Penguin.png canvas: feet near the bottom, so a square box keeps the art whole. */
+.end-penguin {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 4px;
+    bottom: 14px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.end-tag {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    max-width: 108px;
+    margin: 2px 0 0 0;
+    padding: 2px 8px 3px 8px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.end-winner-role {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    color: rgb(29, 59, 92);
+}
+
+/* Section heading: a small wooden sign. */
+.end-section {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    align-self: center;
+    margin: 10px 0 8px 0;
+    padding: 3px 16px 4px 16px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(255, 244, 222);
+    background-color: rgb(176, 116, 61);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: rgb(110, 67, 32);
+    border-radius: 9px;
+    rotate: -1.5deg;
+}
+
+/* Every player: a carved row with badge, name tag, real role, how it left, side and a win mark. */
+.end-roles {
+    flex-shrink: 1;
+    min-height: 120px;
+}
+
+.end-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 4px 10px 4px 6px;
+    background-color: rgb(191, 225, 243);
+    border-width: 2px;
+    border-top-width: 4px;
+    border-color: rgb(127, 181, 217);
+    border-top-color: rgb(96, 152, 196);
+    border-radius: 12px;
+}
+
+.end-row-out {
+    background-color: rgb(210, 226, 236);
+}
+
+.end-badge {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin-right: 6px;
+}
+
+.end-row .end-tag {
+    width: 120px;
+    max-width: 120px;
+    flex-shrink: 0;
+    margin: 0 10px 0 0;
+    -unity-text-align: middle-center;
+}
+
+.end-row-role {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.end-role-name {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(29, 59, 92);
+}
+
+.end-role-seen {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    -unity-font-style: italic;
+    color: rgb(55, 85, 115);
+}
+
+.end-status {
+    width: 140px;
+    flex-shrink: 0;
+    -unity-text-align: middle-right;
+    margin: 0 10px 0 0;
+    padding: 0;
+    font-size: 15px;
+    color: rgb(29, 59, 92);
+}
+
+.end-row-out .end-status {
+    color: rgb(150, 60, 50);
+}
+
+.end-side {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    min-width: 84px;
+    margin: 0;
+    padding: 2px 8px 3px 8px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: white;
+    border-radius: 8px;
+}
+
+/* Beak-orange mark on the winners' rows; an empty slot of the same width on the others keeps columns. */
+.end-won {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    width: 96px;
+    margin: 0 0 0 8px;
+    padding: 2px 6px 3px 6px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(74, 42, 6);
+    background-color: rgb(245, 154, 35);
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: rgb(166, 92, 10);
+    border-radius: 8px;
+}
+
+.end-won-empty {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.end-innocent .end-spot { background-color: rgb(205, 236, 206); border-color: rgb(67, 160, 71); }
+.end-traitor .end-spot { background-color: rgb(255, 210, 208); border-color: rgb(229, 57, 53); }
+.end-neutral .end-spot { background-color: rgb(214, 224, 229); border-color: rgb(96, 125, 139); }
+.end-innocent .end-side { background-color: rgb(67, 160, 71); }
+.end-traitor .end-side { background-color: rgb(229, 57, 53); }
+.end-neutral .end-side { background-color: rgb(96, 125, 139); }
+
+/* The holder keeps the gap: a key never gets its own margin-top. */
+.end-actions {
+    height: 52px;
+    margin-top: 12px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.end-again {
+    min-width: 180px;
+    font-size: 20px;
+}

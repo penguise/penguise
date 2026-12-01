@@ -12,7 +12,8 @@ using UnityEngine.UIElements;
 //   with its key or when getting ready ends. Clicking the HUD's player card ("hud-self") opens it again at
 //   any time; opened that way it stays until closed.
 // - Out player (MatchTimeline.RoleRevealed: voted out, or fainted at night): the player's name tag and the
-//   role everyone now sees. Several reveals queue; each closes with its key or after RevealSeconds.
+//   role everyone now sees, once the jump is over or the fainted penguin lies down. Several reveals queue;
+//   each closes with its key or after RevealSeconds.
 // Escape or a click outside the slab also closes it.
 // World clicks are blocked while it is open (GameLayout.RoleDialogOpen). Follows the day-night tint like
 // the HUD (surfaces only; text, keys and the penguin keep their colors).
@@ -22,7 +23,8 @@ public sealed class RoleDialogController : MonoBehaviour
     private const string TableName = "Game";
     private const string HiddenClass = "role-dialog-hidden";
     private const string TextHiddenClass = "role-dialog-text-hidden";
-    public const float RevealSeconds = 7f;
+    // An out player's reveal (user requirement: 3 s, after the faint or the jump).
+    public const float RevealSeconds = 3f;
 
     private struct Entry
     {

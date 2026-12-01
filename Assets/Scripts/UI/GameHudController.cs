@@ -14,7 +14,7 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(PanelRenderer))]
 public sealed class GameHudController : MonoBehaviour
 {
-    public const int MaxFish = 3;
+    public const int MaxFish = FishRules.MaxFish;
     private const string TableName = "Game";
     private const float LowSeconds = 5;
 
@@ -40,6 +40,12 @@ public sealed class GameHudController : MonoBehaviour
     private VisualElement skipSlot;
     private Button skip;
     private Label skipCount;
+    // Menu over the clicked igloo when the local player has two ways to act (GameLayout.TwoWays).
+    private VisualElement actMenu;
+    private Button actRole;
+    private Button actKnock;
+    private MatchRole shownActRole;
+    private bool actRoleShown;
     private readonly FishSlot[] fish = new FishSlot[MaxFish];
     private VisualElement badgeSlot;
     private PenguinBadge badge;
@@ -68,17 +74,26 @@ public sealed class GameHudController : MonoBehaviour
     private void OnDisable()
     {
         panel.UnregisterUIReloadCallback(OnUIReload);
+        UnhookKeys();
+        if (GameLayout.ScreenPointOverUI == (System.Func<Vector2, bool>)OverControls)
+            GameLayout.ScreenPointOverUI = null;
+    }
+
+    private void UnhookKeys()
+    {
         if (skip != null)
             skip.clicked -= OnSkip;
-        if (GameLayout.ScreenPointOverUI == (System.Func<Vector2, bool>)OverSkip)
-            GameLayout.ScreenPointOverUI = null;
+        if (actRole != null)
+            actRole.clicked -= OnActRole;
+        if (actKnock != null)
+            actKnock.clicked -= OnActKnock;
     }
 
     private void OnValidate()
     {
         // Redraw whatever the Inspector changed.
         shownRound = -1;
-        stepShown = roleShown = false;
+        stepShown = roleShown = actRoleShown = false;
         shownFish = shownSeconds = shownSkips = shownPlayersIn = -1;
     }
 
@@ -95,8 +110,10 @@ public sealed class GameHudController : MonoBehaviour
         var clockSlot = root.Q<VisualElement>("hud-clock-slot");
         badgeSlot = root.Q<VisualElement>("hud-badge-slot");
         var fishRow = root.Q<VisualElement>("hud-fish");
-        if (skip != null)
-            skip.clicked -= OnSkip;
+        UnhookKeys();
+        actMenu = root.Q<VisualElement>("hud-act-menu");
+        actRole = root.Q<Button>("hud-act-role");
+        actKnock = root.Q<Button>("hud-act-knock");
         skipSlot = root.Q<VisualElement>("hud-skip-slot");
         skip = root.Q<Button>("hud-skip");
         skipCount = root.Q<Label>("hud-skip-count");
@@ -104,7 +121,7 @@ public sealed class GameHudController : MonoBehaviour
         if (hud == null || phaseSign == null || selfCard == null || phaseWord == null || phaseRound == null
             || phaseStep == null || phaseTime == null || role == null || clockSlot == null
             || badgeSlot == null || fishRow == null || skipSlot == null || skip == null || skipCount == null
-            || skipWord == null)
+            || skipWord == null || actMenu == null || actRole == null || actKnock == null)
         {
             hud = null;
             Debug.LogError("HUD elements were not found.", this);
@@ -132,9 +149,12 @@ public sealed class GameHudController : MonoBehaviour
         badge = null;
         skip.clicked += OnSkip;
         skipWord.SetBinding(nameof(Label.text), new LocalizedString(TableName, "hud.skip"));
-        GameLayout.ScreenPointOverUI = OverSkip;
+        actRole.clicked += OnActRole;
+        actKnock.clicked += OnActKnock;
+        actKnock.SetBinding(nameof(Button.text), new LocalizedString(TableName, "hud.act.knock_out"));
+        GameLayout.ScreenPointOverUI = OverControls;
 
-        tint.SetRoots(phaseSign, selfCard);
+        tint.SetRoots(phaseSign, selfCard, actMenu);
         OnValidate();
         Refresh();
     }
@@ -199,14 +219,17 @@ public sealed class GameHudController : MonoBehaviour
             badgeSlot.Add(badge);
         }
 
-        if (previewFish != shownFish)
+        // The local match logic's fish once known, else the preview value.
+        int fishNow = timeline != null && timeline.LocalFish.HasValue ? timeline.LocalFish.Value : previewFish;
+        if (fishNow != shownFish)
         {
-            shownFish = previewFish;
+            shownFish = fishNow;
             for (int i = 0; i < MaxFish; i++)
-                fish[i].Set(i < previewFish, previewFish == 0);
+                fish[i].Set(i < fishNow, fishNow == 0);
         }
 
         RefreshSkip(step);
+        RefreshActMenu(current);
         ApplyDayNight();
     }
 
@@ -235,14 +258,57 @@ public sealed class GameHudController : MonoBehaviour
             layout.SetSkip(layout.LocalSlot, !layout.LocalSkipped);
     }
 
-    // A click on the Skip key must not also vote for the igloo underneath (GameLayout.ScreenPointOverUI).
-    private bool OverSkip(Vector2 screen)
+    // While a red traitor chooses (GameLayout.TwoWays): the menu over the clicked igloo, two actions: its
+    // role's (hud.act.<role>, e.g. Track) or a knock-out; the way already picked for that igloo is beak orange, pressing it again takes the pick back.
+    private void RefreshActMenu(MatchRole current)
     {
-        if (skip == null || skip.panel == null || skipSlot.ClassListContains("hud-hidden"))
+        int target = layout != null && layout.ChoosingTarget && layout.TwoWays ? layout.MenuTarget : -1;
+        Vector2? top = target >= 0 ? layout.IglooScreenTop(target) : null;
+        bool shown = top.HasValue && actMenu.panel != null;
+        actMenu.EnableInClassList("hud-hidden", !shown);
+        if (!shown)
+            return;
+        if (!actRoleShown || current != shownActRole)
+        {
+            actRoleShown = true;
+            shownActRole = current;
+            actRole.SetBinding(nameof(Button.text), new LocalizedString(TableName, "hud.act." + MatchRoles.Key(current)));
+        }
+        Vector2 point = RuntimePanelUtils.ScreenToPanel(actMenu.panel,
+            new Vector2(top.Value.x, Screen.height - top.Value.y));
+        actMenu.style.left = point.x;
+        actMenu.style.top = point.y - 6f;
+        bool picked = layout.ChosenTarget == target;
+        actRole.EnableInClassList("pg-key-primary", picked && !layout.ChosenKnockOut);
+        actKnock.EnableInClassList("pg-key-primary", picked && layout.ChosenKnockOut);
+    }
+
+    private void OnActRole() => PickWay(false);
+
+    private void OnActKnock() => PickWay(true);
+
+    private void PickWay(bool knockOut)
+    {
+        if (layout == null || !layout.ChoosingTarget || layout.MenuTarget < 0)
+            return;
+        int target = layout.MenuTarget;
+        bool same = layout.ChosenTarget == target && layout.ChosenKnockOut == knockOut;
+        layout.ChooseTarget(same ? -1 : target, knockOut);
+    }
+
+    // A click on a HUD key (Skip, the igloo menu) must not also reach the igloo underneath
+    // (GameLayout.ScreenPointOverUI).
+    private bool OverControls(Vector2 screen) =>
+        !skipSlot.ClassListContains("hud-hidden") && Over(skip, screen)
+        || !actMenu.ClassListContains("hud-hidden") && Over(actMenu, screen);
+
+    private static bool Over(VisualElement element, Vector2 screen)
+    {
+        if (element == null || element.panel == null)
             return false;
-        Vector2 point = RuntimePanelUtils.ScreenToPanel(skip.panel, new Vector2(screen.x, Screen.height - screen.y));
-        for (VisualElement picked = skip.panel.Pick(point); picked != null; picked = picked.parent)
-            if (picked == skip)
+        Vector2 point = RuntimePanelUtils.ScreenToPanel(element.panel, new Vector2(screen.x, Screen.height - screen.y));
+        for (VisualElement picked = element.panel.Pick(point); picked != null; picked = picked.parent)
+            if (picked == element)
                 return true;
         return false;
     }

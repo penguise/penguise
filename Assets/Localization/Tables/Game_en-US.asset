@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187401
-    m_Localized: Survivor
+    m_Localized: Shieldbearer
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187600
@@ -207,7 +207,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187617
-    m_Localized: "<b>Who goes first:</b> Everyone moves at once, but results are settled in this order: Survivor's shield, Hunter, Watchman and Trapper, traitor knock-outs, Poisoner then Thief, fishing, eating, Doctor."
+    m_Localized: "<b>Who goes first:</b> Everyone moves at once, but results are settled in this order: Shieldbearer's shield, Hunter, Watchman and Trapper, traitor knock-outs, Poisoner then Thief, fishing, eating, Doctor."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187618
@@ -379,7 +379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187660
-    m_Localized: "<b>Survivor and Thief</b> cannot end the game themselves. If they are still in when it ends, they win along with the winning side."
+    m_Localized: "<b>Shieldbearer and Thief</b> cannot end the game themselves. If they are still in when it ends, they win along with the winning side."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187661
@@ -416,6 +416,94 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15606573187733
     m_Localized: Got it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096320
+    m_Localized: Knock out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096321
+    m_Localized: Keep home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096322
+    m_Localized: Set trap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096323
+    m_Localized: Investigate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096324
+    m_Localized: Track
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096325
+    m_Localized: Watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096400
+    m_Localized: Innocents win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096401
+    m_Localized: Traitors win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096402
+    m_Localized: The Hunter wins!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096403
+    m_Localized: Neutrals win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096404
+    m_Localized: Nobody wins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096405
+    m_Localized: You won!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096406
+    m_Localized: You lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096407
+    m_Localized: "Everyone's role"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096408
+    m_Localized: Play again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096409
+    m_Localized: "Believed:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096410
+    m_Localized: Still in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096411
+    m_Localized: Fainted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096412
+    m_Localized: Poisoned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096413
+    m_Localized: Starved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096414
+    m_Localized: Voted out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096415
+    m_Localized: Won
     m_Metadata:
       m_Items: []
   references:

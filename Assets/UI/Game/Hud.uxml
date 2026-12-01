@@ -2,6 +2,15 @@
     <Style src="../Common/Theme.uss"/>
     <Style src="Hud.uss"/>
     <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <!-- Over the clicked igloo while a red traitor chooses: its role or a knock-out. -->
+        <ui:VisualElement name="hud-act-menu" class="hud-act-menu hud-hidden">
+            <ui:VisualElement class="hud-act-slot" picking-mode="Ignore">
+                <ui:Button name="hud-act-role" class="pg-key hud-act-key"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-act-slot" picking-mode="Ignore">
+                <ui:Button name="hud-act-knock" class="pg-key hud-act-key"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <!-- Top right: the phase sign, and under it the Skip key while talking and voting. -->
         <ui:VisualElement class="hud-corner" picking-mode="Ignore">
             <ui:VisualElement name="hud-phase" class="hud-phase" picking-mode="Ignore">

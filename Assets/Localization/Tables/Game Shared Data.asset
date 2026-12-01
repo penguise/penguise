@@ -132,7 +132,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187401
-    m_Key: role.survivor
+    m_Key: role.shieldbearer
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187600
@@ -332,7 +332,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187649
-    m_Key: help.role.survivor
+    m_Key: help.role.shieldbearer
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187650
@@ -413,6 +413,94 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15606573187733
     m_Key: role_dialog.ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096320
+    m_Key: hud.act.knock_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096321
+    m_Key: hud.act.watchman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096322
+    m_Key: hud.act.trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096323
+    m_Key: hud.act.detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096324
+    m_Key: hud.act.tracker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096325
+    m_Key: hud.act.lookout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096400
+    m_Key: end.title.innocent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096401
+    m_Key: end.title.traitor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096402
+    m_Key: end.title.hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096403
+    m_Key: end.title.neutral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096404
+    m_Key: end.title.nobody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096405
+    m_Key: end.you_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096406
+    m_Key: end.you_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096407
+    m_Key: end.roles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096408
+    m_Key: end.again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096409
+    m_Key: end.believed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096410
+    m_Key: end.status.in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096411
+    m_Key: end.status.blow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096412
+    m_Key: end.status.poison
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096413
+    m_Key: end.status.hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096414
+    m_Key: end.status.vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096415
+    m_Key: end.won
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -418,6 +418,94 @@ MonoBehaviour:
     m_Localized: Tamam
     m_Metadata:
       m_Items: []
+  - m_Id: 6162786535096320
+    m_Localized: Bayılt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096321
+    m_Localized: Evde tut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096322
+    m_Localized: Tuzak kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096323
+    m_Localized: Araştır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096324
+    m_Localized: Takip et
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096325
+    m_Localized: Gözetle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096400
+    m_Localized: Masumlar kazandı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096401
+    m_Localized: Hainler kazandı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096402
+    m_Localized: Avcı kazandı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096403
+    m_Localized: Tarafsızlar kazandı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096404
+    m_Localized: Kimse kazanamadı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096405
+    m_Localized: Kazandın!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096406
+    m_Localized: Kaybettin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096407
+    m_Localized: Herkesin rolü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096408
+    m_Localized: Tekrar oyna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096409
+    m_Localized: "Sandığı rol:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096410
+    m_Localized: Oyunda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096411
+    m_Localized: Bayıldı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096412
+    m_Localized: Zehirlendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096413
+    m_Localized: Açlıktan bayıldı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096414
+    m_Localized: Oylamayla elendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096415
+    m_Localized: Kazandı
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

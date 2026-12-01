@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="../Common/Theme.uss"/>
+    <Style src="EndScreen.uss"/>
+    <!-- End screen (EndScreenController): who won, the winners' penguins on their sides' spotlights, and
+         every player's real role and how they left. -->
+    <ui:VisualElement name="end-screen" class="end-screen end-hidden">
+        <ui:VisualElement name="end-card" class="pg-slab end-card">
+            <ui:Label name="end-title" class="pg-sign end-title"/>
+            <ui:Label name="end-result" class="end-result"/>
+            <ui:VisualElement name="end-winners" class="end-winners" picking-mode="Ignore"/>
+            <ui:Label name="end-roles-title" class="end-section"/>
+            <ui:ScrollView name="end-roles" class="end-roles" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto"/>
+            <ui:VisualElement class="end-actions" picking-mode="Ignore">
+                <ui:Button name="end-again" class="pg-key pg-key-primary end-again"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
