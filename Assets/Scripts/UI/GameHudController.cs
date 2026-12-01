@@ -42,6 +42,11 @@ public sealed class GameHudController : MonoBehaviour
     private Label skipCount;
     // Menu over the clicked igloo when the local player has two ways to act (GameLayout.TwoWays).
     private VisualElement actMenu;
+    private VisualElement detect;
+    private readonly VisualElement[] detectRows = new VisualElement[2];
+    private readonly Label[] detectRoles = new Label[2];
+    private readonly Label[] detectSides = new Label[2];
+    private DealtRole[] shownDetectRoles;
     private Button actRole;
     private Button actKnock;
     private MatchRole shownActRole;
@@ -114,6 +119,15 @@ public sealed class GameHudController : MonoBehaviour
         actMenu = root.Q<VisualElement>("hud-act-menu");
         actRole = root.Q<Button>("hud-act-role");
         actKnock = root.Q<Button>("hud-act-knock");
+        detect = root.Q<VisualElement>("hud-detect");
+        var detectTitle = root.Q<Label>("hud-detect-title");
+        for (int i = 0; i < 2; i++)
+        {
+            detectRows[i] = root.Q<VisualElement>("hud-detect-row-" + i);
+            detectRoles[i] = root.Q<Label>("hud-detect-role-" + i);
+            detectSides[i] = root.Q<Label>("hud-detect-side-" + i);
+        }
+        shownDetectRoles = null;
         skipSlot = root.Q<VisualElement>("hud-skip-slot");
         skip = root.Q<Button>("hud-skip");
         skipCount = root.Q<Label>("hud-skip-count");
@@ -121,7 +135,9 @@ public sealed class GameHudController : MonoBehaviour
         if (hud == null || phaseSign == null || selfCard == null || phaseWord == null || phaseRound == null
             || phaseStep == null || phaseTime == null || role == null || clockSlot == null
             || badgeSlot == null || fishRow == null || skipSlot == null || skip == null || skipCount == null
-            || skipWord == null || actMenu == null || actRole == null || actKnock == null)
+            || skipWord == null || actMenu == null || actRole == null || actKnock == null || detect == null
+            || detectTitle == null || System.Array.IndexOf(detectRows, null) >= 0
+            || System.Array.IndexOf(detectRoles, null) >= 0 || System.Array.IndexOf(detectSides, null) >= 0)
         {
             hud = null;
             Debug.LogError("HUD elements were not found.", this);
@@ -152,9 +168,10 @@ public sealed class GameHudController : MonoBehaviour
         actRole.clicked += OnActRole;
         actKnock.clicked += OnActKnock;
         actKnock.SetBinding(nameof(Button.text), new LocalizedString(TableName, "hud.act.knock_out"));
+        detectTitle.SetBinding(nameof(Label.text), new LocalizedString(TableName, "hud.detect.title"));
         GameLayout.ScreenPointOverUI = OverControls;
 
-        tint.SetRoots(phaseSign, selfCard, actMenu);
+        tint.SetRoots(phaseSign, selfCard, actMenu, detect);
         OnValidate();
         Refresh();
     }
@@ -230,6 +247,7 @@ public sealed class GameHudController : MonoBehaviour
 
         RefreshSkip(step);
         RefreshActMenu(current);
+        RefreshDetective();
         ApplyDayNight();
     }
 
@@ -281,6 +299,39 @@ public sealed class GameHudController : MonoBehaviour
         bool picked = layout.ChosenTarget == target;
         actRole.EnableInClassList("pg-key-primary", picked && !layout.ChosenKnockOut);
         actKnock.EnableInClassList("pg-key-primary", picked && layout.ChosenKnockOut);
+    }
+
+    // The local Detective's result (GameLayout.DetectiveTarget/Roles): the two roles it saw, each with its side,
+    // beside the checked igloo on the side facing the ring's middle, until morning.
+    private void RefreshDetective()
+    {
+        int target = layout != null && layout.DetectiveRoles != null ? layout.DetectiveTarget : -1;
+        bool onLeft = false;
+        Vector2? side = target >= 0 ? layout.IglooScreenSide(target, out onLeft) : null;
+        bool shown = side.HasValue && detect.panel != null;
+        detect.EnableInClassList("hud-hidden", !shown);
+        if (!shown)
+            return;
+        if (shownDetectRoles != layout.DetectiveRoles)
+        {
+            shownDetectRoles = layout.DetectiveRoles;
+            for (int i = 0; i < 2; i++)
+            {
+                DealtRole seen = shownDetectRoles[i];
+                string sideName = seen.Side.ToString().ToLowerInvariant();
+                foreach (string name in new[] { "innocent", "traitor", "neutral" })
+                    detectRows[i].EnableInClassList("hud-detect-" + name, name == sideName);
+                detectRoles[i].SetBinding(nameof(Label.text),
+                    new LocalizedString(TableName, "role." + MatchRoles.Key(seen.Role)));
+                detectSides[i].SetBinding(nameof(Label.text), new LocalizedString(TableName, "help.side." + sideName));
+            }
+            // New side chips: the night tint must read them again.
+            tint.Forget(detect);
+        }
+        Vector2 point = RuntimePanelUtils.ScreenToPanel(detect.panel, new Vector2(side.Value.x, Screen.height - side.Value.y));
+        detect.style.left = point.x + (onLeft ? -8f : 8f);
+        detect.style.top = point.y;
+        detect.style.translate = new Translate(Length.Percent(onLeft ? -100f : 0f), Length.Percent(-50f));
     }
 
     private void OnActRole() => PickWay(false);

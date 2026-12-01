@@ -226,3 +226,73 @@
     font-size: 20px;
     min-width: 110px;
 }
+
+/* Detective result beside the checked igloo: a small ice slab, a crooked wooden sign, two roles with side chips
+   (colors as in RoleDialog.uss, EndScreen.uss and the help chips). The controller sets translate for the side. */
+.hud-detect {
+    position: absolute;
+    min-width: 190px;
+    padding: 20px 12px 8px 12px;
+    background-color: rgb(227, 244, 252);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: rgb(43, 93, 138);
+    border-radius: 16px;
+}
+
+.hud-detect-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    position: absolute;
+    top: -16px;
+    align-self: center;
+    margin: 0;
+    padding: 2px 12px 4px 12px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(255, 244, 222);
+    background-color: rgb(176, 116, 61);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: rgb(110, 67, 32);
+    border-radius: 9px;
+    rotate: -2deg;
+}
+
+.hud-detect-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 3px 0;
+    padding: 3px 6px 3px 10px;
+    background-color: rgb(191, 225, 243);
+    border-width: 2px;
+    border-top-width: 4px;
+    border-color: rgb(127, 181, 217);
+    border-top-color: rgb(96, 152, 196);
+    border-radius: 10px;
+}
+
+.hud-detect-role {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    margin: 0 10px 0 0;
+    padding: 0;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(29, 59, 92);
+}
+
+.hud-detect-side {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
+    min-width: 70px;
+    margin: 0;
+    padding: 2px 8px 3px 8px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: white;
+    border-radius: 8px;
+}
+
+.hud-detect-innocent .hud-detect-side { background-color: rgb(67, 160, 71); }
+.hud-detect-traitor .hud-detect-side { background-color: rgb(229, 57, 53); }
+.hud-detect-neutral .hud-detect-side { background-color: rgb(96, 125, 139); }

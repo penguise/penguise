@@ -11,6 +11,18 @@
                 <ui:Button name="hud-act-knock" class="pg-key hud-act-key"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <!-- Beside the checked igloo once the Detective's clip is over, until morning: the two roles it saw. -->
+        <ui:VisualElement name="hud-detect" class="hud-detect hud-hidden" picking-mode="Ignore">
+            <ui:Label name="hud-detect-title" class="hud-detect-title" picking-mode="Ignore"/>
+            <ui:VisualElement name="hud-detect-row-0" class="hud-detect-row" picking-mode="Ignore">
+                <ui:Label name="hud-detect-role-0" class="hud-detect-role" picking-mode="Ignore"/>
+                <ui:Label name="hud-detect-side-0" class="hud-detect-side" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="hud-detect-row-1" class="hud-detect-row" picking-mode="Ignore">
+                <ui:Label name="hud-detect-role-1" class="hud-detect-role" picking-mode="Ignore"/>
+                <ui:Label name="hud-detect-side-1" class="hud-detect-side" picking-mode="Ignore"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <!-- Top right: the phase sign, and under it the Skip key while talking and voting. -->
         <ui:VisualElement class="hud-corner" picking-mode="Ignore">
             <ui:VisualElement name="hud-phase" class="hud-phase" picking-mode="Ignore">
