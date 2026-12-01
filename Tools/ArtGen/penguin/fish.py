@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outfit
 import run as R
 import idle as I
-import block as B
+import watchman as B
 from PIL import Image, ImageDraw
 
 FPS = 20

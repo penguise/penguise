@@ -1,13 +1,13 @@
-"""Block action previews on the idle rig (idle.IdlePose): two clips, not in the game yet.
+"""Watchman (Bekçi: keeps the chosen player home that night) action previews on the idle rig (idle.IdlePose): two clips, not in the game yet.
 
-  guard    loop (BREATH s): the blocker stands at a door, brows down and eyes narrowed, holding a round
+  watchman loop (BREATH s): the watchman stands at a door, brows down and eyes narrowed, holding a round
            "no entry" sign up in its far flipper (the one in front); it pumps the sign twice, nods sternly,
            then taps a foot
-  startle  one shot (STARTLE s): calm, then it sees the blocker: eyes go wide and the beak drops, a flinch,
+  startle  one shot (STARTLE s): calm, then it sees the watchman: eyes go wide and the beak drops, a flinch,
            a jump with the flippers out (two flaps), a hard landing, then it settles, still trembling
 
-usage: python -I block.py <work> [guard color] [startle color]
-Writes <work>/frames/*.svg|png, guard.gif, startle.gif, block.gif (both side by side) and block_sheet.png.
+usage: python -I watchman.py <work> [watchman color] [startle color]
+Writes <work>/frames/*.svg|png, watchman.gif, startle.gif, watchman_startle.gif (both side by side) and watchman_sheet.png.
 """
 import math, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +18,7 @@ import idle as I
 from PIL import Image, ImageDraw
 
 FPS = 20
-BREATH = I.BREATH          # guard loop length, s
+BREATH = I.BREATH          # watchman loop length, s
 STARTLE = 2.3              # startle clip length, s
 
 
@@ -53,12 +53,12 @@ class Pose(I.IdlePose):
         return f
 
 
-# ---- guard -------------------------------------------------------------------------------------------
+# ---- watchman ----------------------------------------------------------------------------------------
 GUARD_FLIPPER = 16         # far flipper held a little out, gripping the pole
 POLE = -76                 # pole angle at rest (nearly upright)
 
 
-def guard(t):
+def watchman(t):
     c = Channels()
     I.breathe(t, c)
     c.brows, c.squint = 1.0, 0.28
@@ -113,7 +113,7 @@ def startle(t):
     return c
 
 
-CLIPS = {"guard": (guard, BREATH), "startle": (startle, STARTLE)}
+CLIPS = {"watchman": (watchman, BREATH), "startle": (startle, STARTLE)}
 
 
 def pose(fn, t):
@@ -242,7 +242,7 @@ def svg(inner):
 
 def main():
     work = sys.argv[1]
-    colors = {"guard": sys.argv[2] if len(sys.argv) > 2 else "#1E88E5",
+    colors = {"watchman": sys.argv[2] if len(sys.argv) > 2 else "#1E88E5",
               "startle": sys.argv[3] if len(sys.argv) > 3 else "#E53935"}
     out = os.path.join(work, "frames")
     os.makedirs(out, exist_ok=True)
@@ -264,21 +264,21 @@ def main():
                       [p for ps in jobs.values() for p in ps]))
     ims = {name: [Image.open(p[:-4] + ".png").convert("RGB") for p in ps] for name, ps in jobs.items()}
     ms = int(1000 / FPS)
-    # the guard loops twice; the startle holds its last frame a moment
-    guard_frames = ims["guard"] * 2
+    # the watchman loops twice; the startle holds its last frame a moment
+    watchman_frames = ims["watchman"] * 2
     startle_frames = ims["startle"] + [ims["startle"][-1]] * 10
-    for name, frames in (("guard", guard_frames), ("startle", startle_frames)):
+    for name, frames in (("watchman", watchman_frames), ("startle", startle_frames)):
         frames[0].save(os.path.join(work, f"{name}.gif"), save_all=True, append_images=frames[1:], duration=ms, loop=0)
-    n = max(len(guard_frames), len(startle_frames))
+    n = max(len(watchman_frames), len(startle_frames))
     both = []
     for k in range(n):
         f = Image.new("RGB", (size * 2 + 8, size), (255, 255, 255))
-        f.paste(guard_frames[k % len(guard_frames)], (0, 0))
+        f.paste(watchman_frames[k % len(watchman_frames)], (0, 0))
         f.paste(startle_frames[min(k, len(startle_frames) - 1)], (size + 8, 0))
         both.append(f)
-    both[0].save(os.path.join(work, "block.gif"), save_all=True, append_images=both[1:], duration=ms, loop=0)
-    # contact sheet: 8 guard frames over one loop, 12 startle frames over the clip
-    rows = [("guard", [round(i * len(ims["guard"]) / 8) for i in range(8)]),
+    both[0].save(os.path.join(work, "watchman_startle.gif"), save_all=True, append_images=both[1:], duration=ms, loop=0)
+    # contact sheet: 8 watchman frames over one loop, 12 startle frames over the clip
+    rows = [("watchman", [round(i * len(ims["watchman"]) / 8) for i in range(8)]),
             ("startle", [round(i * (len(ims["startle"]) - 1) / 11) for i in range(12)])]
     th = size // 2
     sheet = Image.new("RGB", (th * 12, th * 2), "white")
@@ -287,7 +287,7 @@ def main():
         for i, k in enumerate(ks):
             sheet.paste(ims[name][k].resize((th, th)), (i * th, r * th))
             d.text((i * th + 3, r * th + 3), f"{name} {k / FPS:.2f}s", fill=(0, 0, 0))
-    sheet.save(os.path.join(work, "block_sheet.png"))
+    sheet.save(os.path.join(work, "watchman_sheet.png"))
     print({name: len(v) for name, v in ims.items()}, "frames at", FPS, "fps")
 
 
