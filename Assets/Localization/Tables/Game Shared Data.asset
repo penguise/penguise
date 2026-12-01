@@ -123,6 +123,10 @@ MonoBehaviour:
     m_Key: hud.step.talk_vote
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187304
+    m_Key: hud.step.vote_result
+    m_Metadata:
+      m_Items: []
   - m_Id: 15606573187400
     m_Key: role.fool
     m_Metadata:
@@ -385,6 +389,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15606573187710
     m_Key: help.or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187711
+    m_Key: help.day.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187720
+    m_Key: hud.skip
     m_Metadata:
       m_Items: []
   m_Metadata:

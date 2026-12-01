@@ -126,6 +126,10 @@ MonoBehaviour:
     m_Localized: Konuş ve oy ver
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187304
+    m_Localized: Oylama sonucu
+    m_Metadata:
+      m_Items: []
   - m_Id: 15606573187400
     m_Localized: Deli
     m_Metadata:
@@ -187,11 +191,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187613
-    m_Localized: "<b>Seçim (30 sn):</b> Rolünü bir oyuncuya ya da igloya kullan, ya da buz deliğine balık tutmaya git. İkisi birden olmaz."
+    m_Localized: "<b>Seçim (15 sn):</b> Rolünü bir oyuncuya ya da igloya kullan, ya da buz deliğine balık tutmaya git. İkisi birden olmaz."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187614
-    m_Localized: "<b>Hamle (15 sn):</b> Seçtiğin iş yapılır."
+    m_Localized: "<b>Hamle (20 sn):</b> Seçtiğin iş yapılır."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187615
@@ -219,19 +223,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187621
-    m_Localized: "<b>Oy ver:</b> Oyundan çıkmasını istediğin oyuncuya oy ver ya da pas geç."
+    m_Localized: "<b>Oy ver:</b> Oyundan çıkmasını istediğin oyuncunun iglosuna tıkla. Oyunu geri almak için yine tıkla."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187622
-    m_Localized: "<b>En çok oyu alan:</b> Buz deliğine atlar ve rolü hemen açıklanır (Suçlayıcı onu seçtiyse hain rolü görünür)."
+    m_Localized: "<b>Atla:</b> Kimsenin çıkmasını istemiyor musun? Saatin altındaki Atla'ya bas. Oy vermemek de Atla sayılır. Oyunda kalan herkes Atla'ya basarsa gece hemen çöker."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187623
-    m_Localized: "<b>Beraberlik:</b> Kimse elenmez, oyun devam eder."
+    m_Localized: "<b>Elenme:</b> Bir oyuncu ancak Atla'dan ve herkesten fazla oy alırsa elenir. Buz deliğine atlar ve rolü hemen açıklanır (Suçlayıcı onu seçtiyse hain rolü görünür)."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187624
-    m_Localized: "<b>İlk gün:</b> Hazırlıkta oylama yoktur. Rolünü öğren, selamlaş; gece kendiliğinden çöker."
+    m_Localized: "<b>Beraberlik:</b> En çok oyu iki oyuncu eşit alırsa ya da Atla en az onlar kadar oy alırsa kimse elenmez, oyun devam eder."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187625
@@ -388,6 +392,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15606573187710
     m_Localized: "ya da"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187711
+    m_Localized: "<b>İlk gün:</b> Hazırlıkta oylama yoktur. Rolünü öğren, selamlaş; gece kendiliğinden çöker."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187720
+    m_Localized: Atla
     m_Metadata:
       m_Items: []
   references:

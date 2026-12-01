@@ -1,16 +1,26 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="../Common/Theme.uss"/>
     <Style src="Hud.uss"/>
     <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
-        <ui:VisualElement name="hud-phase" class="hud-phase" picking-mode="Ignore">
-            <ui:VisualElement name="hud-clock-slot" class="hud-clock" picking-mode="Ignore"/>
-            <ui:VisualElement class="hud-phase-text" picking-mode="Ignore">
-                <ui:VisualElement class="hud-phase-title-row" picking-mode="Ignore">
-                    <ui:Label name="hud-phase-word" class="hud-phase-word"/>
-                    <ui:Label name="hud-phase-round" class="hud-phase-word"/>
+        <!-- Top right: the phase sign, and under it the Skip key while talking and voting. -->
+        <ui:VisualElement class="hud-corner" picking-mode="Ignore">
+            <ui:VisualElement name="hud-phase" class="hud-phase" picking-mode="Ignore">
+                <ui:VisualElement name="hud-clock-slot" class="hud-clock" picking-mode="Ignore"/>
+                <ui:VisualElement class="hud-phase-text" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-phase-title-row" picking-mode="Ignore">
+                        <ui:Label name="hud-phase-word" class="hud-phase-word"/>
+                        <ui:Label name="hud-phase-round" class="hud-phase-word"/>
+                    </ui:VisualElement>
+                    <ui:Label name="hud-phase-step" class="hud-phase-step"/>
                 </ui:VisualElement>
-                <ui:Label name="hud-phase-step" class="hud-phase-step"/>
+                <ui:Label name="hud-phase-time" class="hud-phase-time"/>
             </ui:VisualElement>
-            <ui:Label name="hud-phase-time" class="hud-phase-time"/>
+            <ui:VisualElement name="hud-skip-slot" class="hud-skip-slot hud-hidden" picking-mode="Ignore">
+                <ui:Button name="hud-skip" class="pg-key hud-skip">
+                    <ui:Label name="hud-skip-word" class="hud-skip-word" picking-mode="Ignore"/>
+                    <ui:Label name="hud-skip-count" class="hud-skip-count" picking-mode="Ignore"/>
+                </ui:Button>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

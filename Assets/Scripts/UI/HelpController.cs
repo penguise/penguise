@@ -20,7 +20,7 @@ public sealed class HelpController : MonoBehaviour
     private enum Tab { Overview, Night, Day, Fish, Roles, Win }
     private static readonly string[] TabKeys = { "overview", "night", "day", "fish", "roles", "win" };
     // Rules after each page's lead (help.<tab>.lead, then help.<tab>.1..n); the roles page lists roles.
-    private static readonly int[] LineCounts = { 4, 6, 5, 7, 0, 5 };
+    private static readonly int[] LineCounts = { 4, 6, 6, 7, 0, 5 };
 
     private PanelRenderer panel;
     private VisualElement overlay;

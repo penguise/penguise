@@ -8,7 +8,9 @@ using UnityEngine.UIElements;
 // column, above the chat, where it never covers an igloo: one row of penguin badge, role and fish at
 // home as FishSlots (red outlines when the igloo is out of fish), no explanatory text. Roles and fish
 // do not exist yet, so those come from the preview fields; the badge uses the local roster color in
-// a live session.
+// a live session. Under the phase sign, while talking and voting, the Skip key (user-approved) shows how
+// many players still in pressed it out of how many are still in; pressing it skips (takes the local vote
+// back), pressing it again takes the skip back. A player who is out sees it disabled.
 [RequireComponent(typeof(PanelRenderer))]
 public sealed class GameHudController : MonoBehaviour
 {
@@ -33,6 +35,9 @@ public sealed class GameHudController : MonoBehaviour
     private Label phaseTime;
     private Label role;
     private PhaseClock clock;
+    private VisualElement skipSlot;
+    private Button skip;
+    private Label skipCount;
     private readonly FishSlot[] fish = new FishSlot[MaxFish];
     private VisualElement badgeSlot;
     private PenguinBadge badge;
@@ -49,6 +54,8 @@ public sealed class GameHudController : MonoBehaviour
     private bool roleShown;
     private int shownFish = -1;
     private int shownSeconds = -1;
+    private int shownSkips = -1;
+    private int shownPlayersIn = -1;
 
     private void OnEnable()
     {
@@ -56,14 +63,21 @@ public sealed class GameHudController : MonoBehaviour
         panel.RegisterUIReloadCallback(OnUIReload);
     }
 
-    private void OnDisable() => panel.UnregisterUIReloadCallback(OnUIReload);
+    private void OnDisable()
+    {
+        panel.UnregisterUIReloadCallback(OnUIReload);
+        if (skip != null)
+            skip.clicked -= OnSkip;
+        if (GameLayout.ScreenPointOverUI == (System.Func<Vector2, bool>)OverSkip)
+            GameLayout.ScreenPointOverUI = null;
+    }
 
     private void OnValidate()
     {
         // Redraw whatever the Inspector changed.
         shownRound = -1;
         stepShown = roleShown = false;
-        shownFish = shownSeconds = -1;
+        shownFish = shownSeconds = shownSkips = shownPlayersIn = -1;
     }
 
     private void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
@@ -79,9 +93,16 @@ public sealed class GameHudController : MonoBehaviour
         var clockSlot = root.Q<VisualElement>("hud-clock-slot");
         badgeSlot = root.Q<VisualElement>("hud-badge-slot");
         var fishRow = root.Q<VisualElement>("hud-fish");
+        if (skip != null)
+            skip.clicked -= OnSkip;
+        skipSlot = root.Q<VisualElement>("hud-skip-slot");
+        skip = root.Q<Button>("hud-skip");
+        skipCount = root.Q<Label>("hud-skip-count");
+        var skipWord = root.Q<Label>("hud-skip-word");
         if (hud == null || phaseSign == null || selfCard == null || phaseWord == null || phaseRound == null
             || phaseStep == null || phaseTime == null || role == null || clockSlot == null
-            || badgeSlot == null || fishRow == null)
+            || badgeSlot == null || fishRow == null || skipSlot == null || skip == null || skipCount == null
+            || skipWord == null)
         {
             hud = null;
             Debug.LogError("HUD elements were not found.", this);
@@ -107,6 +128,9 @@ public sealed class GameHudController : MonoBehaviour
         }
         badgeSlot.Clear();
         badge = null;
+        skip.clicked += OnSkip;
+        skipWord.SetBinding(nameof(Label.text), new LocalizedString(TableName, "hud.skip"));
+        GameLayout.ScreenPointOverUI = OverSkip;
 
         tint.SetRoots(phaseSign, selfCard);
         OnValidate();
@@ -179,7 +203,45 @@ public sealed class GameHudController : MonoBehaviour
                 fish[i].Set(i < previewFish, previewFish == 0);
         }
 
+        RefreshSkip(step);
         ApplyDayNight();
+    }
+
+    private void RefreshSkip(MatchTimeline.Step step)
+    {
+        if (layout == null)
+            layout = FindFirstObjectByType<GameLayout>();
+        bool shown = step == MatchTimeline.Step.TalkAndVote && layout != null && layout.Voting;
+        skipSlot.EnableInClassList("hud-hidden", !shown);
+        if (!shown)
+            return;
+        int skips = layout.SkipCount, playersIn = layout.PlayersIn;
+        if (skips != shownSkips || playersIn != shownPlayersIn)
+        {
+            shownSkips = skips;
+            shownPlayersIn = playersIn;
+            skipCount.text = $"{skips}/{playersIn}";
+        }
+        skip.EnableInClassList("pg-key-primary", layout.LocalSkipped);
+        skip.SetEnabled(layout.CanSkip(layout.LocalSlot));
+    }
+
+    private void OnSkip()
+    {
+        if (layout != null && layout.Voting)
+            layout.SetSkip(layout.LocalSlot, !layout.LocalSkipped);
+    }
+
+    // A click on the Skip key must not also vote for the igloo underneath (GameLayout.ScreenPointOverUI).
+    private bool OverSkip(Vector2 screen)
+    {
+        if (skip == null || skip.panel == null || skipSlot.ClassListContains("hud-hidden"))
+            return false;
+        Vector2 point = RuntimePanelUtils.ScreenToPanel(skip.panel, new Vector2(screen.x, Screen.height - screen.y));
+        for (VisualElement picked = skip.panel.Pick(point); picked != null; picked = picked.parent)
+            if (picked == skip)
+                return true;
+        return false;
     }
 
     // The local player's role as they see it (a Fool would see its believed role) and its form.
@@ -203,6 +265,7 @@ public sealed class GameHudController : MonoBehaviour
         MatchTimeline.Step.ChooseTarget => "hud.step.choose_target",
         MatchTimeline.Step.UseRole => "hud.step.use_role",
         MatchTimeline.Step.MorningComes => "hud.step.morning_comes",
+        MatchTimeline.Step.VoteResult => "hud.step.vote_result",
         _ => "hud.step.talk_vote",
     };
 

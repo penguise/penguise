@@ -126,6 +126,10 @@ MonoBehaviour:
     m_Localized: Talk and vote
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187304
+    m_Localized: Vote result
+    m_Metadata:
+      m_Items: []
   - m_Id: 15606573187400
     m_Localized: Fool
     m_Metadata:
@@ -187,11 +191,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187613
-    m_Localized: "<b>Choose (30 s):</b> Use your role on a player or an igloo, or go fishing at the ice hole. Never both."
+    m_Localized: "<b>Choose (15 s):</b> Use your role on a player or an igloo, or go fishing at the ice hole. Never both."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187614
-    m_Localized: "<b>Act (15 s):</b> Your choice is carried out."
+    m_Localized: "<b>Act (20 s):</b> Your choice is carried out."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187615
@@ -219,19 +223,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187621
-    m_Localized: "<b>Vote:</b> Vote for the player you want out, or skip."
+    m_Localized: "<b>Vote:</b> Click the igloo of the player you want out. Click it again to take your vote back."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187622
-    m_Localized: "<b>Most votes:</b> That player jumps into the ice hole and their role is shown at once (as a traitor role if the Framer chose them)."
+    m_Localized: "<b>Skip:</b> Don't want anyone out? Press Skip under the clock. Not voting counts as Skip too. If everyone still in presses Skip, night falls right away."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187623
-    m_Localized: "<b>Tie:</b> Nobody is voted out and the game goes on."
+    m_Localized: "<b>Voted out:</b> A player goes only with more votes than Skip and more than anyone else. They jump into the ice hole and their role is shown at once (as a traitor role if the Framer chose them)."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187624
-    m_Localized: "<b>First day:</b> Get ready has no vote. Learn your role and say hello; night falls by itself."
+    m_Localized: "<b>Tie:</b> If two players have the most votes, or Skip has as many or more, nobody is voted out and the game goes on."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187625
@@ -388,6 +392,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15606573187710
     m_Localized: "or"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187711
+    m_Localized: "<b>First day:</b> Get ready has no vote. Learn your role and say hello; night falls by itself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187720
+    m_Localized: Skip
     m_Metadata:
       m_Items: []
   references:
