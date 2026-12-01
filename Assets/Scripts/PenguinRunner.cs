@@ -127,7 +127,9 @@ public sealed class PenguinRunner : MonoBehaviour
     // a route backwards). A planned slide dives once progress passes slideFrom on the run frame the intro
     // comes out of, and starts its outro at slideOutroAt.
     private bool slidePlanned, slideForward, slideFlip;
-    private float slideFrom, slideOutroAt, slideOrigin, slideTime, slideLoop, slideLoopScale, slideHeading;
+    private float slideFrom, slideOutroAt, slideOrigin, slideTime, slideLoop, slideLoopFrames, slideHeading;
+    private float slideOutroStretch = 1f;
+    private float[] slideDive;
 
     private Route route, returnRoute;
     private State state;
@@ -162,6 +164,11 @@ public sealed class PenguinRunner : MonoBehaviour
         }
     }
     public bool KnockedOut => knockedOut;
+    // Voted out: it jumped into the ice hole (GameLayout.Eliminate) and is gone until the game ends; it never
+    // runs, visits, fishes or acts again.
+    private bool gone;
+    public bool Gone => gone;
+    public void MarkGone() => gone = true;
     // Distance along the home route (from the slot) where a dizzy walk out stops and the penguin faints.
     public float FaintDistance => Mathf.Max(0f, DoorClearDistance - FaintPastDoorClear);
     // Where it fainted (layout units), once Fainting or Down.
@@ -261,7 +268,7 @@ public sealed class PenguinRunner : MonoBehaviour
     // out, busy, or the routes do not start and end where it is.
     public bool GoFishing(Route go, Route back, float unitsPerSecond, bool caught, bool faceLeft)
     {
-        if (knockedOut || go == null || !go.Valid || go.EndDoor != null || back == null || !back.Valid
+        if (knockedOut || gone || go == null || !go.Valid || go.EndDoor != null || back == null || !back.Valid
             || back.StartDoor != null || back.EndDoor != Door || tackle == null
             || Vector2.Distance(go.Points[go.Points.Length - 1], back.Points[0]) > 1e-4f)
             return false;
@@ -290,29 +297,84 @@ public sealed class PenguinRunner : MonoBehaviour
         to = route.EndDoor != null ? route.EndClear : route.Length;
     }
 
-    // Farthest the outro's reference gets from where the outro starts (it comes back a little as it gets up).
-    private static float OutroReach
+    // Speeds of a slide at run speed `run` (units/s). The dive comes out of the run at the run's speed, so the
+    // art plays SlidePaceAt times faster than drawn (never slower than drawn). On the belly (user requirement:
+    // sliding is the fast way across, at one even speed once lying) it goes BellyTopRun times the run, from
+    // the moment it lies flat in the dive until the outro, whose slow-down starts from that speed.
+    public const float BellyTopRun = 4f;
+    public static float SlidePaceAt(float run) => Mathf.Max(1f, run / PenguinSlideClip.RunSpeed);
+    public static float BellySpeedAt(float run) =>
+        Mathf.Max(PenguinSlideClip.SlideSpeed * SlidePaceAt(run), run * BellyTopRun);
+
+    // The dive: intro frames 0 .. LoopEntryFrame - 1 (out of the run, the dive, the landing settle). From
+    // LoopEntryFrame on, the intro's poses are the loop's (intro frame i is loop frame i - (IntroFrames -
+    // LoopFrames)), so the loop takes over there at loop frame LoopEntryPhase. Frames play by time at the
+    // slide's pace; the ground the dive covers is stretched so its speed climbs from the run's (after
+    // DiveRunFrames) to the belly speed at LyingFrame (flat on the belly) and stays there.
+    public const int DiveRunFrames = 5, LyingFrame = 17, LoopEntryFrame = 25;
+    public const int LoopEntryPhase = LoopEntryFrame - (PenguinSlideClip.IntroFrames - PenguinSlideClip.LoopFrames);
+    public static float DiveSeconds => LoopEntryFrame / PenguinSlideClip.FramesPerSecond;
+
+    // Ground (units) the dive has covered at each of its frames, at run speed `run`.
+    public static float[] DiveDistances(float run)
     {
-        get
+        float[] art = PenguinSlideClip.IntroDistance;
+        float pace = SlidePaceAt(run), belly = BellySpeedAt(run);
+        float frame = 1f / PenguinSlideClip.FramesPerSecond;
+        float lyingStep = belly * frame / pace;
+        float runStep = art[DiveRunFrames] - art[DiveRunFrames - 1];
+        var d = new float[LoopEntryFrame + 1];
+        for (int k = 0; k < LoopEntryFrame; k++)
         {
-            float reach = 0f;
-            foreach (float d in PenguinSlideClip.OutroDistance)
-                reach = Mathf.Max(reach, d);
-            return reach;
+            // The art's dive surges past the lying step; here it only ever speeds up, never overshoots.
+            float step = art[k + 1] - art[k];
+            if (k >= LyingFrame)
+                step = lyingStep;
+            else if (k >= DiveRunFrames)
+                step = Mathf.Lerp(runStep, lyingStep, (k - DiveRunFrames + 1) / (float)(LyingFrame - DiveRunFrames + 1));
+            d[k + 1] = d[k] + step;
         }
+        return d;
     }
 
-    // Shortest way in the open that a penguin slides along rather than runs (units).
-    public static float SlideMinSpan => SlideStartMargin + CycleDistance + PenguinSlideClip.IntroLength
-        + SlideMinLoop + OutroReach + SlideNose + SlideEndMargin;
+    // The outro's slow-down on the belly is stretched to start at the belly speed; the rise keeps the art's
+    // ground.
+    public static float OutroStretchAt(float run)
+    {
+        float start = (PenguinSlideClip.OutroDistance[1] - PenguinSlideClip.OutroDistance[0])
+            * PenguinSlideClip.FramesPerSecond * SlidePaceAt(run);
+        return Mathf.Max(1f, BellySpeedAt(run) / Mathf.Max(1e-4f, start));
+    }
 
-    // Whether a penguin running all of `route` slides along it.
-    public static bool SlidesAlong(Route route)
+    private static float OutroDistanceAt(float time, float stretch)
+    {
+        float d = ClipDistance(PenguinSlideClip.OutroDistance, time);
+        if (time <= OutroRiseSeconds)
+            return d * stretch;
+        float rise = ClipDistance(PenguinSlideClip.OutroDistance, OutroRiseSeconds);
+        return rise * stretch + (d - rise);
+    }
+
+    // Farthest the outro gets from where it starts (it comes back a little as it gets up).
+    public static float OutroReachAt(float run)
+    {
+        float stretch = OutroStretchAt(run), reach = 0f;
+        for (int i = 0; i < PenguinSlideClip.OutroDistance.Length; i++)
+            reach = Mathf.Max(reach, OutroDistanceAt(i / PenguinSlideClip.FramesPerSecond, stretch));
+        return reach;
+    }
+
+    // Shortest way in the open that a penguin running at `run` slides along rather than runs (units).
+    public static float SlideMinSpanAt(float run) => SlideStartMargin + CycleDistance
+        + DiveDistances(run)[LoopEntryFrame] + SlideMinLoop + OutroReachAt(run) + SlideNose + SlideEndMargin;
+
+    // Whether a penguin running all of `route` at `run` slides along it.
+    public static bool SlidesAlong(Route route, float run)
     {
         if (route == null || !route.Valid)
             return false;
         SlideSpan(route, out float from, out float to);
-        return to - from >= SlideMinSpan;
+        return to - from >= SlideMinSpanAt(run);
     }
 
     private float Progress(float distance) => slideForward ? distance : route.Length - distance;
@@ -328,22 +390,29 @@ public sealed class PenguinRunner : MonoBehaviour
         SlideSpan(route, out float from, out float to);
         float start = forward ? from : route.Length - to, end = forward ? to : route.Length - from;
         slideFrom = Mathf.Max(start + SlideStartMargin, Progress(travelled));
-        slideOutroAt = end - SlideEndMargin - SlideNose - OutroReach;
-        slidePlanned = slideOutroAt - (slideFrom + CycleDistance + PenguinSlideClip.IntroLength) >= SlideMinLoop;
+        slideDive = DiveDistances(speed);
+        slideOutroStretch = OutroStretchAt(speed);
+        slideOutroAt = end - SlideEndMargin - SlideNose - OutroReachAt(speed);
+        slidePlanned = slideOutroAt - (slideFrom + CycleDistance + slideDive[LoopEntryFrame]) >= SlideMinLoop;
     }
 
     // Starts the planned slide once the penguin is past slideFrom, on the run frame the intro comes out of
-    // (so the run hands over without a jump).
-    private void TryStartSlide()
+    // (so the run hands over without a jump). A fast run moves several run frames per tick (2.5 at speed 2
+    // and 60 fps), so it starts when this tick reached or passed that frame (from `strideBefore`), not only
+    // when it lands on it: at some frame rates the run kept skipping it and slid late or never.
+    private void TryStartSlide(float strideBefore)
     {
         if (!slidePlanned)
             return;
         float at = Progress(travelled);
-        int frame = Mathf.FloorToInt(stride / CycleDistance * RunFrames) % RunFrames;
-        if (at < slideFrom || frame != PenguinSlideClip.RunEndFrame)
+        float from = strideBefore / CycleDistance * RunFrames - PenguinSlideClip.RunEndFrame;
+        float to = stride / CycleDistance * RunFrames - PenguinSlideClip.RunEndFrame;
+        bool onFrame = Mathf.FloorToInt(to) - RunFrames * Mathf.FloorToInt(to / RunFrames) == 0;
+        bool passed = Mathf.FloorToInt(to / RunFrames) > Mathf.FloorToInt(from / RunFrames);
+        if (at < slideFrom || !onFrame && !passed)
             return;
         slidePlanned = false;
-        if (slideOutroAt - (at + PenguinSlideClip.IntroLength) < SlideMinLoop)
+        if (slideOutroAt - (at + slideDive[LoopEntryFrame]) < SlideMinLoop)
             return;
         slidePart = SlidePart.Intro;
         slideTime = 0f;
@@ -359,16 +428,18 @@ public sealed class PenguinRunner : MonoBehaviour
         if (slidePart == SlidePart.Intro)
         {
             slideTime += seconds * pace;
-            if (slideTime < PenguinSlideClip.IntroSeconds)
-                at = slideOrigin + ClipDistance(PenguinSlideClip.IntroDistance, slideTime);
+            if (slideTime < DiveSeconds)
+                at = slideOrigin + ClipDistance(slideDive, slideTime);
             else
             {
-                // On the belly: a whole number of loops up to the outro, each stretched a little to fit.
-                float loopStart = slideOrigin + PenguinSlideClip.IntroLength;
+                // On the belly at one speed up to the outro; the loop's frames play by time at the slide's pace,
+                // fitted so it ends on its last frame (whole loops counted from LoopEntryPhase).
+                float loopStart = slideOrigin + slideDive[LoopEntryFrame];
                 float length = Mathf.Max(0.01f, slideOutroAt - loopStart);
-                int loops = Mathf.Max(1, Mathf.RoundToInt(length / PenguinSlideClip.LoopDistance));
-                slideLoopScale = length / (loops * PenguinSlideClip.LoopDistance);
-                slideLoop = (slideTime - PenguinSlideClip.IntroSeconds) * PenguinSlideClip.SlideSpeed;
+                float frames = length / BellySpeed * pace * PenguinSlideClip.FramesPerSecond;
+                int loops = Mathf.Max(1, Mathf.RoundToInt((frames + LoopEntryPhase) / PenguinSlideClip.LoopFrames));
+                slideLoopFrames = loops * PenguinSlideClip.LoopFrames - LoopEntryPhase;
+                slideLoop = (slideTime - DiveSeconds) / pace * BellySpeed;
                 slideOrigin = loopStart;
                 slidePart = SlidePart.Loop;
                 at = loopStart + slideLoop;
@@ -376,20 +447,20 @@ public sealed class PenguinRunner : MonoBehaviour
         }
         else if (slidePart == SlidePart.Loop)
         {
-            slideLoop += PenguinSlideClip.SlideSpeed * pace * seconds;
+            slideLoop += BellySpeed * seconds;
             at = slideOrigin + slideLoop;
         }
         else
         {
-            slideTime = AdvanceOutro(slideTime, seconds, pace);
-            at = slideOrigin + ClipDistance(PenguinSlideClip.OutroDistance, slideTime);
+            slideTime = AdvanceOutro(slideTime, seconds, pace, RisePace);
+            at = slideOrigin + OutroDistanceAt(slideTime, slideOutroStretch);
         }
         if (slidePart == SlidePart.Loop && slideOrigin + slideLoop >= slideOutroAt)
         {
-            slideTime = (slideOrigin + slideLoop - slideOutroAt) / PenguinSlideClip.SlideSpeed;
+            slideTime = (slideOrigin + slideLoop - slideOutroAt) / BellySpeed * pace;
             slideOrigin = slideOutroAt;
             slidePart = SlidePart.Outro;
-            at = slideOrigin + ClipDistance(PenguinSlideClip.OutroDistance, slideTime);
+            at = slideOrigin + OutroDistanceAt(slideTime, slideOutroStretch);
         }
         if (slidePart == SlidePart.Outro && slideTime >= PenguinSlideClip.OutroSeconds)
         {
@@ -410,9 +481,17 @@ public sealed class PenguinRunner : MonoBehaviour
     // The sprite's turn toward the slide's heading: from facing right, or flipped from facing left.
     // How much faster than the art the slide plays: the intro comes out of the run at the run's speed, so the
     // belly part goes SlideSpeed / RunSpeed times the run (never slower than the art's own pace).
-    public float SlidePace => Mathf.Max(1f, speed / PenguinSlideClip.RunSpeed);
+    public float SlidePace => SlidePaceAt(speed);
 
-    // Clip time (s) of the outro's first frame that leaves the belly; the rise plays at the art's own pace.
+    // The game runs at 2 (user requirement), faster than the art's 1.1: the rise gains no ground, so at the
+    // art's pace it would cost more than the belly saves. It speeds up with the run, but at most RiseMaxPace
+    // so getting up never looks hurried.
+    public const float RiseMaxPace = 1.5f;
+    public float RisePace => Mathf.Min(SlidePace, RiseMaxPace);
+
+    public float BellySpeed => BellySpeedAt(speed);
+
+    // Clip time (s) of the outro's first frame that leaves the belly; the rise plays at RisePace.
     private static readonly float OutroRiseSeconds = FirstRiseFrame() / PenguinSlideClip.FramesPerSecond;
 
     private static int FirstRiseFrame()
@@ -423,13 +502,13 @@ public sealed class PenguinRunner : MonoBehaviour
         return PenguinSlideClip.OutroLying.Length;
     }
 
-    // Moves outro clip time on by `seconds`: at the slide's pace while on the belly, at the art's after.
-    private static float AdvanceOutro(float time, float seconds, float pace)
+    // Moves outro clip time on by `seconds`: at the slide's pace while on the belly, at `rise` after.
+    private static float AdvanceOutro(float time, float seconds, float pace, float rise)
     {
         if (time >= OutroRiseSeconds)
-            return time + seconds;
+            return time + seconds * rise;
         float belly = time + seconds * pace;
-        return belly <= OutroRiseSeconds ? belly : OutroRiseSeconds + (belly - OutroRiseSeconds) / pace;
+        return belly <= OutroRiseSeconds ? belly : OutroRiseSeconds + (belly - OutroRiseSeconds) / pace * rise;
     }
 
     private float SlideAngle => slideFlip ? Mathf.DeltaAngle(180f, slideHeading) : Mathf.DeltaAngle(0f, slideHeading);
@@ -495,7 +574,7 @@ public sealed class PenguinRunner : MonoBehaviour
     // From the slot (or turning back from a run out) into the igloo.
     public void RunIntoIgloo(float unitsPerSecond)
     {
-        if (knockedOut || Sliding)
+        if (knockedOut || gone || Sliding)
             return;
         if (state == State.Idle)
             travelled = 0f;
@@ -507,7 +586,7 @@ public sealed class PenguinRunner : MonoBehaviour
     // From inside the igloo (or turning back from a run in) out to the slot.
     public void RunOutOfIgloo(float unitsPerSecond)
     {
-        if (Sliding)
+        if (gone || Sliding)
             return;
         if (state == State.Inside)
             travelled = PathLength;
@@ -522,7 +601,7 @@ public sealed class PenguinRunner : MonoBehaviour
     // False if the penguin is busy or the routes do not start where it is.
     public bool Visit(Route visit, Route back, float unitsPerSecond, float waitSeconds)
     {
-        if (knockedOut || visit == null || !visit.Valid || visit.EndDoor == null)
+        if (knockedOut || gone || visit == null || !visit.Valid || visit.EndDoor == null)
             return false;
         if (state == State.Inside ? visit.StartDoor != Door : state != State.Idle || visit.StartDoor != null)
             return false;
@@ -614,7 +693,7 @@ public sealed class PenguinRunner : MonoBehaviour
         float fps, Vector2 position, bool flip, bool loop = false, float sortY = float.NaN, float labelLift = 0f,
         bool wait = false)
     {
-        if (knockedOut || go == null || !go.Valid || go.EndDoor != null || bodyFrames == null
+        if (knockedOut || gone || go == null || !go.Valid || go.EndDoor != null || bodyFrames == null
             || clothesFrames == null || bodyFrames.Length == 0 || bodyFrames.Length != clothesFrames.Length || fps <= 0f
             || back != null && (!back.Valid || back.StartDoor != null || back.EndDoor != Door))
             return false;
@@ -726,9 +805,10 @@ public sealed class PenguinRunner : MonoBehaviour
         else if (forward)
         {
             float next = Mathf.Min(travelled + speed * seconds, route.Length);
+            float strideBefore = stride;
             stride += next - travelled;
             travelled = next;
-            TryStartSlide();
+            TryStartSlide(strideBefore);
         }
         else if (backward)
         {
@@ -738,10 +818,11 @@ public sealed class PenguinRunner : MonoBehaviour
                 ? Mathf.Lerp(0.35f, 1f, Mathf.SmoothStep(0f, 1f, (travelled - stop) / DizzyStopDistance))
                 : 1f;
             float next = Mathf.Max(travelled - speed * pace * seconds, stop);
+            float strideBefore = stride;
             stride += travelled - next;
             travelled = next;
             if (!Dizzy)
-                TryStartSlide();
+                TryStartSlide(strideBefore);
         }
         if (forward || backward)
         {
@@ -927,15 +1008,17 @@ public sealed class PenguinRunner : MonoBehaviour
             int slide;
             if (slidePart == SlidePart.Intro)
             {
-                slide = Mathf.Min(PenguinSlideClip.IntroFrames - 1,
+                slide = Mathf.Min(LoopEntryFrame - 1,
                     Mathf.FloorToInt(slideTime * PenguinSlideClip.FramesPerSecond + 1e-4f));
                 lying = PenguinSlideClip.IntroLying[slide];
             }
             else if (slidePart == SlidePart.Loop)
             {
-                float loop = PenguinSlideClip.LoopDistance * slideLoopScale;
-                slide = PenguinSlideClip.IntroFrames
-                    + Mathf.FloorToInt(slideLoop / loop * PenguinSlideClip.LoopFrames + 1e-4f) % PenguinSlideClip.LoopFrames;
+                float length = Mathf.Max(0.01f, slideOutroAt - slideOrigin);
+                int last = LoopEntryPhase + Mathf.RoundToInt(slideLoopFrames) - 1;
+                int phase = Mathf.Min(last, LoopEntryPhase
+                    + Mathf.FloorToInt(Mathf.Clamp01(slideLoop / length) * slideLoopFrames + 1e-4f));
+                slide = PenguinSlideClip.IntroFrames + phase % PenguinSlideClip.LoopFrames;
                 lying = 1f;
             }
             else

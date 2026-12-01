@@ -42,8 +42,15 @@ public sealed class GameLayout : MonoBehaviour
     // action: the flashlight spot (unlit, in the window) and the fish with "-1". All centre pivot, igloo scale.
     [SerializeField, HideInInspector] private Sprite windowPoison, poisonBubble, poisonPop, torchSpot, stealFish;
     [SerializeField, HideInInspector] private Material effectMaterial;
-    // Role action previews (Tools/ArtGen/penguin/export_roles.py): body and outfit frames per clip, named
-    // after RolePreview, same pivot and scale as the other penguin art. The shield is an igloo cue
+    // The closed igloo's outer outline as a white band (IglooOutline.png, Tools/ArtGen/igloo/export_outline.py;
+    // same canvas, pivot and scale as the igloo), tinted and drawn unlit to mark night targets.
+    [SerializeField, HideInInspector] private Sprite iglooOutlineArt;
+    // Soft light in the ice hole's water (HoleGlow.png, Tools/ArtGen/hole/export_hole_glow.py; centre pivot on
+    // FishingWater, 400 px per reference unit), tinted and drawn unlit to mark the hole as a night target.
+    [SerializeField, HideInInspector] private Sprite holeGlowArt;
+    // Role action clips (Tools/ArtGen/penguin/export_roles.py): body and outfit frames per clip, named
+    // after NightAction (plus Startle, the Watchman's target, and Plunge, the voted-out jump), same pivot and
+    // scale as the other penguin art. The shield is an igloo cue
     // (Tools/ArtGen/igloo/export_shield.py), drawn unlit over the igloo from its base pivot.
     [System.Serializable]
     public sealed class RoleClipArt
@@ -89,67 +96,66 @@ public sealed class GameLayout : MonoBehaviour
     public const float CharacterHeight = 0.75f;
     // Character gap: character bottom-center (feet) to the ice outline.
     // Igloo gap: nearest point of the igloo art to the outline; every igloo stays outside the ice.
-    [SerializeField, Range(0f, 1f)] private float characterGap = 0.3f;
-    [SerializeField, Range(0f, 0.6f)] private float iglooGap = 0.3f;
+    public const float CharacterGapUnits = 0.3f, IglooGapUnits = 0.3f;
     // Hours on a 24-hour clock: 0 midnight, ~6 dawn, 12 noon, ~19.5 sunset.
     [SerializeField, Range(0f, DayNightCycle.Hours)] private float timeOfDay = DayNightCycle.Noon;
     [SerializeField, HideInInspector] private Light2D globalLight;
-    // Door preview: opens every igloo door (0 closed, 1 fully open). Runtime code drives single doors
-    // through Doors; changing this slider overrides them all.
-    [SerializeField, Range(0f, 1f)] private float doorOpen;
     // Preview: on, every penguin runs into its own igloo; off, they run back out to their slots.
     // Runtime code uses RunIntoIgloo(slot) / RunOutOfIgloo(slot) or the RunAll... forms instead.
     [SerializeField] private bool runIntoIgloos;
-    // Ground speed in layout units per second; the run cycle keeps pace (0.55 matches the art's stride).
-    [SerializeField, Range(0.3f, 3f)] private float runSpeed = 1.1f;
-    public float RunSpeed => runSpeed;
-    // Idle animation of penguins standing on their slots (breathing plus random fidgets); off shows the
-    // still pose. Also animates in Edit mode.
-    [SerializeField] private bool idleAnimation = true;
-    // Preview: the slot (1-based, 0 off) played as "us". In Play mode, clicking another igloo sends that
-    // penguin on a visit (out of its own igloo, or from its slot, into the clicked one, a short wait, then
-    // back into its own igloo); clicking its own igloo runs it in or out. Runtime code uses Visit(slot, target, action).
-    [SerializeField, Range(0, 8)] private int playAs;
-    // Preview: what the Play As penguin does inside the igloo it visits (seen from outside).
-    [SerializeField] private IglooAction.Kind visitAction = IglooAction.Kind.KnockOut;
-    // Preview: clicking the ice hole sends the Play As penguin fishing there; this picks the clip.
-    public enum FishingOutcome { Random, Catch, Miss }
-    [SerializeField] private FishingOutcome fishingOutcome = FishingOutcome.Random;
-    // Preview: knocks out that slot (1-based, 0 off). Inside its igloo it walks out dizzy on the next run out
-    // and faints past its door; standing on its slot, it faints at once. Changing the field brings the
-    // previous one back, so only the chosen slot is knocked out. Runtime code uses KnockOut(slot).
-    [SerializeField, Range(0, 8)] private int knockOut;
+    // Ground speed in layout units per second (user requirement: the game runs at 2); the run cycle keeps
+    // pace (0.55 matches the art's stride).
+    public const float GameRunSpeed = 2f;
+    public float RunSpeed => GameRunSpeed;
     // Ground speed of a knocked-out penguin's dizzy walk out (units/s); the art's own pace is
     // PenguinRunner.DizzyArtSpeed, and frames follow distance, so faster plays the loop faster.
-    [SerializeField, Range(0.2f, 1.5f)] private float dizzySpeed = 0.6f;
-    // Belly slide: on a long enough way in the open a penguin dives once it is out, slides on its belly the
-    // whole way and gets up where it arrives; shorter ways are run.
-    [SerializeField] private bool slideOnLongRuns = true;
-    // Preview of the role actions (not wired to the match): Role Preview Slot's penguin plays the chosen role
-    // over and over, the whole way: out of its igloo, to its spot at the next igloo clockwise (Plunge: the
-    // ice hole; Shield: stays home), the clip, back home. See ApplyRolePreview.
-    public enum RolePreview
+    public const float DizzySpeed = 0.6f;
+    // Belly slide on long ways (always on in the game; the layout checks turn it off to time plain runs).
+    public bool SlideOnLongRuns { get; set; } = true;
+    // Preview: the slot (1-based, 0 off) played as "us" when there is no session (Game opened directly in
+    // the Editor); with a session the local player's roster slot is used.
+    [SerializeField, Range(0, 8)] private int playAs;
+    // What the local player does at night (preview until roles are dealt): once the target choice ends,
+    // the local penguin acts on its pick by itself (see StartNightAction). The first four are igloo cues seen
+    // from outside while the visitor is inside; the others are role clips at the target igloo; Shield plays
+    // over its own igloo whatever was picked. Picking the ice hole goes fishing instead.
+    public enum NightAction
     {
-        None, Watchman, Startle, Trapper, TrapSlip, Detective, Lookout, Tracker, Cleaner, Framer, Plunge, Shield,
-        TrackerLost,
+        KnockOut, Heal, Steal, Poison, Watchman, Trapper, TrapSlip, Detective, Lookout, Tracker, TrackerLost,
+        Cleaner, Framer, Shield,
     }
-    [SerializeField] private RolePreview rolePreview;
-    [SerializeField, Range(1, 8)] private int rolePreviewSlot = 1;
-    // Tracker preview: where the watched player (the target's owner) went, which its trail shows: into the
-    // igloo after the target (clockwise), or to the ice hole. TrackerLost: it never left.
-    public enum TrackerWay { NextIgloo, IceHole }
-    [SerializeField] private TrackerWay trackerWentTo;
+    [FormerlySerializedAs("visitAction"), SerializeField] private NightAction visitAction = NightAction.KnockOut;
+    public NightAction VisitAction { get => visitAction; set => visitAction = value; }
+    // Agreed fishing odds: a catch 75% of the time (tuning value).
+    public const float CatchChance = 0.75f;
     private TrackerTrail trackerTrail;
-    private RolePreview renderedRole;
-    private int renderedRoleSlot;
     private readonly List<SpriteFlipbook> shields = new List<SpriteFlipbook>();
     private readonly List<SpriteRenderer> trapPeels = new List<SpriteRenderer>();
-    private int renderedKnockOut;
-    public float CharacterGap => characterGap;
-    public float IglooGap => iglooGap;
+    public float CharacterGap => CharacterGapUnits;
+    public float IglooGap => IglooGapUnits;
     private int renderedCount;
-    private float renderedCharacterGap = float.NaN, renderedIglooGap = float.NaN, renderedDoorOpen = float.NaN;
     private readonly List<IglooDoor> doors = new List<IglooDoor>();
+    // Night target marks on the igloos' outer outline (see SetIglooMark), one per igloo.
+    public enum IglooMark { None, Selectable, Selected }
+    private static readonly Color SelectableMarkColor = new Color32(70, 210, 95, 255);
+    private static readonly Color SelectedMarkColor = new Color32(235, 55, 45, 255);
+    private readonly List<SpriteRenderer> iglooMarks = new List<SpriteRenderer>();
+    // The hole has no outline: it glows from under the water instead, green and breathing while it can be
+    // picked, red and steady once picked.
+    private static readonly Color HoleSelectableColor = new Color32(110, 240, 130, 255);
+    private static readonly Color HoleSelectedColor = new Color32(255, 80, 70, 255);
+    private const float HoleGlowMin = 0.45f, HoleGlowMax = 0.85f, HoleGlowSelected = 0.9f, HoleGlowPeriod = 1.6f;
+    private SpriteRenderer holeGlow;
+    // ChosenTarget value for going fishing at the ice hole.
+    public const int IceHoleTarget = -2;
+    // Night target choice (user-approved): while it runs, igloos the local player may pick get a green
+    // outline (not its own, not a knocked-out player's), the picked one a red outline; the others stay as
+    // they are. The ice hole (fishing) glows instead. Clicks then pick a target instead of starting preview
+    // visits. ChosenTarget: a slot, IceHoleTarget, or -1 for no pick yet.
+    private bool choosingTarget;
+    private int chosenTarget = -1;
+    public bool ChoosingTarget => choosingTarget;
+    public int ChosenTarget => chosenTarget;
     public IReadOnlyList<IglooDoor> Doors => doors;
     private readonly List<IglooAction> actions = new List<IglooAction>();
     // Per igloo: what the outside sees while a visitor is inside (knock-out or heal).
@@ -162,8 +168,31 @@ public sealed class GameLayout : MonoBehaviour
 
     public void RunIntoIgloo(int slot)
     {
+        comeOutWhenHome.Remove(slot);
         if (slot >= 0 && slot < runners.Count && runners[slot] != null)
-            runners[slot].RunIntoIgloo(runSpeed);
+            runners[slot].RunIntoIgloo(GameRunSpeed);
+    }
+
+    // Penguins told to come out while still busy (on a visit, fishing, a role clip, a slide home): each runs
+    // out as soon as it is back inside, so a late one never stays in its igloo all day.
+    private readonly HashSet<int> comeOutWhenHome = new HashSet<int>();
+
+    private void ComeOutWhenHome()
+    {
+        if (comeOutWhenHome.Count == 0)
+            return;
+        foreach (int slot in new List<int>(comeOutWhenHome))
+        {
+            PenguinRunner runner = slot < runners.Count ? runners[slot] : null;
+            if (runner == null || runner.KnockedOut || runner.Gone || runner.Current == PenguinRunner.State.Idle
+                || runner.Current == PenguinRunner.State.RunningOut)
+                comeOutWhenHome.Remove(slot);
+            else if (runner.Current == PenguinRunner.State.Inside)
+            {
+                comeOutWhenHome.Remove(slot);
+                runner.RunOutOfIgloo(GameRunSpeed);
+            }
+        }
     }
 
     public void RunAllIntoIgloos()
@@ -174,8 +203,16 @@ public sealed class GameLayout : MonoBehaviour
 
     public void RunOutOfIgloo(int slot)
     {
-        if (slot >= 0 && slot < runners.Count && runners[slot] != null)
-            runners[slot].RunOutOfIgloo(runSpeed);
+        comeOutWhenHome.Remove(slot);
+        if (slot < 0 || slot >= runners.Count || runners[slot] == null)
+            return;
+        PenguinRunner runner = runners[slot];
+        PenguinRunner.State state = runner.Current;
+        bool ready = state == PenguinRunner.State.Inside || state == PenguinRunner.State.Idle
+            || state == PenguinRunner.State.RunningOut || state == PenguinRunner.State.RunningIn && !runner.Sliding;
+        if (!ready && !runner.KnockedOut)
+            comeOutWhenHome.Add(slot);
+        runner.RunOutOfIgloo(GameRunSpeed);
     }
 
     public void RunAllOutOfIgloos()
@@ -196,8 +233,9 @@ public sealed class GameLayout : MonoBehaviour
             runners[slot].KnockOut();
     }
 
-    // Seconds a visitor stays inside the igloo it visits; that igloo's IglooAction stretches to the stay.
-    public const float VisitMinSeconds = 3f, VisitMaxSeconds = 5f;
+    // Seconds a visitor stays inside the igloo it visits (user requirement: always exactly 3 s, never random);
+    // that igloo's IglooAction, authored for 4 s, plays compressed to the stay.
+    public const float VisitSeconds = 3f;
     // Ground area (reference units) where visit routes may turn: on screen, right of the chat panel, with
     // room for the penguin above its feet.
     public static readonly Rect WalkArea = Rect.MinMaxRect(-5.2f, -5.3f, 9.3f, 4.6f);
@@ -252,7 +290,7 @@ public sealed class GameLayout : MonoBehaviour
             Debug.LogWarning($"No route from igloo {slot + 1} to the ice hole.", this);
             return false;
         }
-        return runner.GoFishing(FishingRoute(slot, side, !inside), FishingRoute(slot, side, null), runSpeed, caught,
+        return runner.GoFishing(FishingRoute(slot, side, !inside), FishingRoute(slot, side, null), GameRunSpeed, caught,
             side > 0);
     }
 
@@ -320,7 +358,7 @@ public sealed class GameLayout : MonoBehaviour
     }
 
     // Sends the penguin of `slot` into igloo `target`: out of its own igloo when inside (or from its slot
-    // when standing there), a wait of 3-5 s while the igloo plays `action` (knock-out: its lamp flickers and
+    // when standing there), a stay of VisitSeconds while the igloo plays `action` (knock-out: its lamp flickers and
     // it shakes; heal: it beats with a mint glow and sparkles), then back into its own igloo. False if it is
     // busy, the slots are invalid or no route keeps clear of the igloos.
     public bool Visit(int slot, int target, IglooAction.Kind action = IglooAction.Kind.KnockOut)
@@ -339,7 +377,7 @@ public sealed class GameLayout : MonoBehaviour
             Debug.LogWarning($"No route from igloo {slot + 1} to igloo {target + 1}.", this);
             return false;
         }
-        if (!runner.Visit(visit, inside ? null : back, runSpeed, Random.Range(VisitMinSeconds, VisitMaxSeconds)))
+        if (!runner.Visit(visit, inside ? null : back, GameRunSpeed, VisitSeconds))
             return false;
         visitActions[slot] = action;
         return true;
@@ -426,38 +464,426 @@ public sealed class GameLayout : MonoBehaviour
         return hit;
     }
 
+    // Colors the outer outline of `slot`'s igloo (None hides it). Runtime code that does not use the
+    // target choice below may set marks itself.
+    public void SetIglooMark(int slot, IglooMark mark)
+    {
+        if (slot < 0 || slot >= iglooMarks.Count || iglooMarks[slot] == null)
+            return;
+        var renderer = iglooMarks[slot];
+        renderer.enabled = mark != IglooMark.None;
+        if (mark != IglooMark.None)
+            renderer.color = mark == IglooMark.Selected ? SelectedMarkColor : SelectableMarkColor;
+    }
+
+    // The local player's slot: its place in the session roster, else the Play As preview slot; -1 if none.
+    public int LocalSlot
+    {
+        get
+        {
+            var session = Application.isPlaying ? RoomSessionManager.Instance : null;
+            if (session != null && session.Profiles.IsConnected)
+            {
+                var players = session.Profiles.Roster.Players;
+                for (int i = 0; i < players.Count; i++)
+                    if (players[i].ClientId == session.Profiles.LocalClientId)
+                        return i;
+                return -1;
+            }
+            return playAs >= 1 && playAs <= runners.Count ? playAs - 1 : -1;
+        }
+    }
+
+    // A night target: the ice hole, or any igloo but the local player's own and those of knocked-out players.
+    public bool CanTarget(int slot)
+    {
+        int self = LocalSlot;
+        if (slot == IceHoleTarget)
+            return !IsOut(self);
+        return !IsOut(self) && !IsOut(slot) && slot != self;
+    }
+
+    public void BeginTargetChoice()
+    {
+        choosingTarget = true;
+        chosenTarget = -1;
+        RefreshTargetMarks();
+    }
+
+    public void EndTargetChoice()
+    {
+        choosingTarget = false;
+        RefreshTargetMarks();
+    }
+
+    // Picks `slot` or IceHoleTarget (or clears the pick with -1); a target that cannot be picked is ignored.
+    public void ChooseTarget(int slot)
+    {
+        if (!choosingTarget || slot != -1 && !CanTarget(slot))
+            return;
+        chosenTarget = slot;
+        RefreshTargetMarks();
+    }
+
+    private void RefreshTargetMarks()
+    {
+        if (chosenTarget != -1 && !CanTarget(chosenTarget))
+            chosenTarget = -1;
+        int self = LocalSlot, vote = LocalVote;
+        for (int i = 0; i < iglooMarks.Count; i++)
+            SetIglooMark(i, choosingTarget
+                ? i == chosenTarget ? IglooMark.Selected : CanTarget(i) ? IglooMark.Selectable : IglooMark.None
+                : voting
+                ? i == vote ? IglooMark.Selected : CanVote(self, i) ? IglooMark.Selectable : IglooMark.None
+                : IglooMark.None);
+        if (holeGlow == null)
+            return;
+        bool picked = choosingTarget && chosenTarget == IceHoleTarget;
+        holeGlow.enabled = picked || choosingTarget && CanTarget(IceHoleTarget);
+        if (!holeGlow.enabled)
+            return;
+        Color color = picked ? HoleSelectedColor : HoleSelectableColor;
+        float breath = 0.5f - 0.5f * Mathf.Cos(Time.time * 2f * Mathf.PI / HoleGlowPeriod);
+        color.a = picked ? HoleGlowSelected : Mathf.Lerp(HoleGlowMin, HoleGlowMax, breath);
+        holeGlow.color = color;
+    }
+
     // Set while a screen UI window (help, role card) is open: clicks then never reach the world.
     public static bool WorldInputBlocked { get; set; }
 
-    // Play-mode preview input for the Play As slot.
+    // Set by the screen UI (GameHudController): true when a screen point (bottom-left origin) is over a UI
+    // control, such as the Skip key, so a click there never also picks the igloo underneath.
+    public static System.Func<Vector2, bool> ScreenPointOverUI { get; set; }
+
+    // Night target choice and day vote input (Play mode): clicking an igloo (or, at night, the ice hole)
+    // picks it, clicking the pick again takes it back. The night action starts by itself once the choice ends
+    // (StartNightAction).
     private void HandleClick()
     {
-        if (!Application.isPlaying || playAs < 1 || playAs > runners.Count || layoutCamera == null || generated == null)
+        if (!Application.isPlaying || layoutCamera == null || generated == null || !choosingTarget && !voting)
             return;
         var pointer = UnityEngine.InputSystem.Pointer.current;
         if (WorldInputBlocked || pointer == null || !pointer.press.wasPressedThisFrame)
             return;
-        Vector3 world = layoutCamera.ScreenToWorldPoint(pointer.position.ReadValue());
-        Vector2 point = generated.InverseTransformPoint(world);
-        int slot = playAs - 1;
-        if (runners[slot] == null)
+        Vector2 screen = pointer.position.ReadValue();
+        if (ScreenPointOverUI != null && ScreenPointOverUI(screen))
             return;
-        if (OnIceHole(point))
+        Vector3 world = layoutCamera.ScreenToWorldPoint(screen);
+        Vector2 point = generated.InverseTransformPoint(world);
+        if (voting)
         {
-            bool caught = fishingOutcome == FishingOutcome.Catch
-                || fishingOutcome == FishingOutcome.Random && Random.value < 0.5f;
-            GoFishing(slot, caught);
+            int self = LocalSlot, igloo = IglooAt(point);
+            if (CanVote(self, igloo))
+                CastVote(self, igloo == LocalVote ? -1 : igloo);
             return;
         }
-        int target = IglooAt(point);
-        if (target < 0)
-            return;
-        if (target != slot)
-            Visit(slot, target, visitAction);
-        else if (runners[slot].Current == PenguinRunner.State.Inside)
-            runners[slot].RunOutOfIgloo(runSpeed);
+        int pick = OnIceHole(point) ? IceHoleTarget : IglooAt(point);
+        if (pick != -1 && CanTarget(pick))
+            ChooseTarget(pick == chosenTarget ? -1 : pick);
+    }
+
+    // The local player's night action on its pick, started by the match clock when the choice ends: the ice
+    // hole goes fishing (a catch at CatchChance), an igloo gets VisitAction (Shield: over its own igloo,
+    // whatever igloo was picked). No pick: it stays home. False if nothing started.
+    public bool StartNightAction()
+    {
+        int slot = LocalSlot;
+        if (IsOut(slot))
+            return false;
+        if (chosenTarget == IceHoleTarget)
+            return GoFishing(slot, Random.value < CatchChance);
+        if (visitAction == NightAction.Shield)
+            return PlayShield(slot);
+        if (chosenTarget < 0 || !CanTarget(chosenTarget))
+            return false;
+        switch (visitAction)
+        {
+            case NightAction.KnockOut: return Visit(slot, chosenTarget, IglooAction.Kind.KnockOut);
+            case NightAction.Heal: return Visit(slot, chosenTarget, IglooAction.Kind.Heal);
+            case NightAction.Steal: return Visit(slot, chosenTarget, IglooAction.Kind.Steal);
+            case NightAction.Poison: return Visit(slot, chosenTarget, IglooAction.Kind.Poison);
+            default: return StartRoleAct(slot, chosenTarget, visitAction);
+        }
+    }
+
+    // Day vote (user-approved): while it runs, clicking an igloo votes for its owner (clicking it again takes
+    // the vote back, another igloo moves it); the igloos the local player may vote for get the green outline,
+    // its vote the red one, as at night. A counter over each igloo shows how many votes it has (hidden at 0)
+    // and pops when it changes. Votes are kept per voter (CastVote), so other players' votes can be fed in
+    // once the vote is networked; locally only the local player votes. Not its own igloo, not a knocked-out
+    // player's, and a knocked-out player cannot vote.
+    // Skip (user-approved): a player still in may press Skip instead of voting (the two exclude each other:
+    // skipping takes the vote back, a vote takes the skip back; pressing Skip again takes it back). When every
+    // player still in has skipped, the day ends at once (EveryoneSkipped; MatchTimeline). At the end of the
+    // day, skips and players who did not vote count together as Skip (VoteWinner).
+    private bool voting;
+    private readonly Dictionary<int, int> votes = new Dictionary<int, int>();
+    private readonly HashSet<int> skips = new HashSet<int>();
+    public bool Voting => voting;
+
+    public void BeginVote()
+    {
+        voting = true;
+        votes.Clear();
+        skips.Clear();
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+    }
+
+    public void EndVote()
+    {
+        voting = false;
+        votes.Clear();
+        skips.Clear();
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+    }
+
+    // The igloo the local player voted for, or -1.
+    public int LocalVote => votes.TryGetValue(LocalSlot, out int target) ? target : -1;
+    public bool LocalSkipped => skips.Contains(LocalSlot);
+
+    public bool CanVote(int voter, int target) =>
+        CanSkip(voter) && target >= 0 && target < runners.Count && target != voter && !IsOut(target);
+
+    public bool CanSkip(int voter) => voting && !IsOut(voter);
+
+    // Out of the game: knocked out, or voted out into the ice hole (or no penguin there).
+    public bool IsOut(int slot) =>
+        slot < 0 || slot >= runners.Count || runners[slot] == null || runners[slot].KnockedOut || runners[slot].Gone;
+
+    // Players still in (neither knocked out nor voted out).
+    public int PlayersIn
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < runners.Count; i++)
+                if (!IsOut(i))
+                    count++;
+            return count;
+        }
+    }
+
+    // `voter` presses Skip (true) or takes it back (false).
+    public void SetSkip(int voter, bool skip)
+    {
+        if (!skip)
+            skips.Remove(voter);
+        else if (CanSkip(voter))
+        {
+            skips.Add(voter);
+            votes.Remove(voter);
+        }
         else
-            runners[slot].RunIntoIgloo(runSpeed);
+            return;
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+    }
+
+    // Players still in who pressed Skip.
+    public int SkipCount
+    {
+        get
+        {
+            int count = 0;
+            foreach (int voter in skips)
+                if (CanSkip(voter))
+                    count++;
+            return count;
+        }
+    }
+
+    // Every player still in pressed Skip: the day ends at once and nobody is voted out.
+    public bool EveryoneSkipped => voting && SkipCount > 0 && SkipCount == PlayersIn;
+
+    // The vote's result (agreed rule): skips and players still in who did not vote count together as Skip, a
+    // candidate like the players. A player is voted out only with strictly more votes than Skip and than every
+    // other player; otherwise (a tie, or Skip level or ahead) -1, nobody.
+    public int VoteWinner()
+    {
+        int winner = -1, most = 0, cast = 0;
+        bool tie = false;
+        for (int i = 0; i < runners.Count; i++)
+        {
+            int count = VoteCount(i);
+            cast += count;
+            if (count > most)
+            {
+                (winner, most, tie) = (i, count, false);
+            }
+            else if (count == most && count > 0)
+                tie = true;
+        }
+        int skip = PlayersIn - cast;
+        return tie || most <= skip ? -1 : winner;
+    }
+
+    // Voted out (agreed rule): the penguin of `slot` runs from its slot (or out of its igloo) to the nearer
+    // side of the ice hole and jumps in (the Plunge clip); it is gone until the game ends. False if it is
+    // already out, busy, or there is no route or art.
+    public bool Eliminate(int slot)
+    {
+        if (IsOut(slot))
+            return false;
+        PenguinRunner runner = runners[slot];
+        bool inside = runner.Current == PenguinRunner.State.Inside;
+        if (!inside && runner.Current != PenguinRunner.State.Idle)
+            return false;
+        RoleClipArt art = RoleArt("Plunge");
+        int side = FishingSide(slot, !inside);
+        if (art == null || side == 0)
+            return false;
+        if (!runner.GoAct(FishingRoute(slot, side, !inside), null, GameRunSpeed, art.Body, art.Outfit, art.Fps,
+                FishingStandPoint(side), side > 0))
+            return false;
+        runner.MarkGone();
+        comeOutWhenHome.Remove(slot);
+        if (chosenTarget == slot)
+            chosenTarget = -1;
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+        return true;
+    }
+
+    // `voter` votes for igloo `target`'s owner, or takes its vote back with -1.
+    public void CastVote(int voter, int target)
+    {
+        if (target == -1)
+            votes.Remove(voter);
+        else if (CanVote(voter, target))
+        {
+            votes[voter] = target;
+            skips.Remove(voter);
+        }
+        else
+            return;
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+    }
+
+    public int VoteCount(int slot)
+    {
+        int count = 0;
+        foreach (KeyValuePair<int, int> vote in votes)
+            if (vote.Value == slot && CanVote(vote.Key, slot))
+                count++;
+        return count;
+    }
+
+    // Vote counter: a white snow bubble with a thicker rim at the bottom (themed like the UI, drawn in code,
+    // no image asset) and the number, unlit, above the igloos and under the names.
+    private sealed class VoteBadge
+    {
+        public Transform Root;
+        public TextMesh Text;
+        public int Shown;
+        public float Pop;
+    }
+    private readonly List<VoteBadge> voteBadges = new List<VoteBadge>();
+    private const float VoteBadgeSize = 0.6f, VoteBadgeLift = 0.38f, VotePopSeconds = 0.3f, VotePopScale = 0.4f;
+    private static readonly Color VoteRimColor = new Color32(0x2b, 0x4a, 0x6b, 0xff);
+    private static readonly Color VoteTextColor = new Color32(0x1f, 0x3a, 0x5c, 0xff);
+    private static Sprite voteDisc;
+
+    private static Sprite VoteDisc()
+    {
+        if (voteDisc != null)
+            return voteDisc;
+        const int size = 128;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave,
+        };
+        var pixels = new Color[size * size];
+        float centre = size / 2f, radius = size / 2f - 2f, inner = radius - 9f, lift = 4f;
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float outer = Mathf.Clamp01(radius - Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f),
+                    new Vector2(centre, centre)) + 0.5f);
+                float fill = Mathf.Clamp01(inner - Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f),
+                    new Vector2(centre, centre + lift)) + 0.5f);
+                Color color = Color.Lerp(VoteRimColor, Color.white, fill);
+                color.a = outer;
+                pixels[y * size + x] = color;
+            }
+        texture.SetPixels(pixels);
+        texture.Apply();
+        voteDisc = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size / VoteBadgeSize,
+            0, SpriteMeshType.FullRect);
+        voteDisc.hideFlags = HideFlags.DontSave;
+        return voteDisc;
+    }
+
+    private VoteBadge MakeVoteBadge(int slot, Vector2 position)
+    {
+        var root = new GameObject("Vote Count " + (slot + 1)).transform;
+        root.SetParent(generated, false);
+        root.localPosition = new Vector3(position.x, position.y, -0.1f);
+        var disc = root.gameObject.AddComponent<SpriteRenderer>();
+        disc.sprite = VoteDisc();
+        disc.sharedMaterial = effectMaterial;
+        disc.sortingOrder = NameOrder - 3;
+        var label = new GameObject("Count");
+        label.transform.SetParent(root, false);
+        label.transform.localPosition = new Vector3(0f, 0.01f, -0.01f);
+        var text = label.AddComponent<TextMesh>();
+        text.font = nameFont;
+        text.fontSize = 96;
+        text.characterSize = 0.043f;
+        text.fontStyle = FontStyle.Bold;
+        text.anchor = TextAnchor.MiddleCenter;
+        text.alignment = TextAlignment.Center;
+        text.richText = false;
+        text.color = VoteTextColor;
+        var renderer = label.GetComponent<MeshRenderer>();
+        renderer.sharedMaterial = nameFont.material;
+        renderer.sortingOrder = NameOrder - 2;
+        root.gameObject.SetActive(false);
+        return new VoteBadge { Root = root, Text = text };
+    }
+
+    private void RefreshVoteBadges()
+    {
+        for (int i = 0; i < voteBadges.Count; i++)
+        {
+            VoteBadge badge = voteBadges[i];
+            if (badge == null || badge.Root == null)
+                continue;
+            int count = voting ? VoteCount(i) : 0;
+            if (count == badge.Shown)
+                continue;
+            badge.Shown = count;
+            badge.Root.gameObject.SetActive(count > 0);
+            badge.Text.text = count.ToString();
+            badge.Pop = count > 0 ? 1f : 0f;
+        }
+    }
+
+    private void AnimateVoteBadges(float seconds)
+    {
+        foreach (VoteBadge badge in voteBadges)
+        {
+            if (badge == null || badge.Root == null || badge.Pop <= 0f)
+                continue;
+            badge.Pop = Mathf.Max(0f, badge.Pop - seconds / VotePopSeconds);
+            badge.Root.localScale = Vector3.one * (1f + VotePopScale * Mathf.Sin(badge.Pop * Mathf.PI) * badge.Pop);
+        }
+    }
+
+    // Clears what a night's role clips left on the ground (shields, trap peels, the tracker trail); the match
+    // clock calls it when morning comes.
+    public void ClearNightMarks()
+    {
+        foreach (SpriteFlipbook shield in shields)
+            if (shield != null)
+                shield.Stop();
+        foreach (SpriteRenderer peel in trapPeels)
+            if (peel != null)
+                peel.enabled = false;
+        if (trackerTrail != null)
+            trackerTrail.Stop();
     }
 
     // Window glow: texture fractions (y up) of the igloo art's round window, plus light shape and color.
@@ -817,7 +1243,7 @@ public sealed class GameLayout : MonoBehaviour
         if (igloo == null)
             return;
         Gizmos.color = Color.yellow;
-        foreach (float angle in SlotAngles(Mathf.Clamp(playerCount, 4, 8), iglooGap, IglooOutline(igloo)))
+        foreach (float angle in SlotAngles(Mathf.Clamp(playerCount, 4, 8), IglooGapUnits, IglooOutline(igloo)))
         {
             // Slot ray from the center, through the feet, out past the ice line.
             Gizmos.DrawLine(ReferenceToWorld(LayoutCenter),
@@ -848,7 +1274,6 @@ public sealed class GameLayout : MonoBehaviour
     private void OnValidate()
     {
         ApplyLighting();
-        ApplyDoors();
 #if UNITY_EDITOR
         // Edit-mode Update only follows scene changes; apply the toggles on the next Editor tick.
         if (!Application.isPlaying)
@@ -866,8 +1291,6 @@ public sealed class GameLayout : MonoBehaviour
         if (this == null || Application.isPlaying)
             return;
         ApplyRunSetting();
-        ApplyIdleSetting();
-        ApplyRolePreview();
     }
 #endif
 
@@ -890,166 +1313,61 @@ public sealed class GameLayout : MonoBehaviour
     private static readonly Vector2 RoleWindowStand = new Vector2(0.216906f, 0.222488f);
     private const float RoleWindowHop = 0.3f;
 
-    private RoleClipArt RoleArt(RolePreview role)
+    private RoleClipArt RoleArt(string role)
     {
         if (roleClips != null)
             foreach (RoleClipArt clip in roleClips)
-                if (clip != null && clip.Name == role.ToString())
+                if (clip != null && clip.Name == role)
                     return clip;
-        Debug.LogWarning($"GameLayout: no art for the {role} preview.", this);
+        Debug.LogWarning($"GameLayout: no art for the {role} clip.", this);
         return null;
     }
 
-    // Inspector role preview, run on every Update (and every Editor tick in Edit mode while one is chosen).
-    // Night roles start inside igloos: a penguin standing on its slot first runs into its igloo, then comes
-    // out, runs to its spot at the target's igloo (the next one clockwise), plays the clip, runs home into
-    // its igloo, waits RolePause and goes again. The target's owner is sent inside too; for the Watchman it
-    // comes out to its door front as the watchman arrives, startles and goes back in. Startle alone: the
-    // penguin comes out to its own door front. Plunge: from its slot (or out of its igloo) to the ice hole
-    // and into the water. Shield: into its own igloo, then the shield plays over it. Tracker: beside the
-    // target's door; TrackerTrail draws the way the owner went (trackerWentTo) with the clip, TrackerLost a "?".
-    // Penguins the preview sent in come back out to their slots once it is set to None.
-    private const float RolePause = 1f;
+    // Role clips (StartRoleAct): out of its igloo, to its spot at the target igloo, the clip, back home into
+    // its igloo. Watchman: the target's owner comes out to its door front as the watchman arrives, startles
+    // and goes back in. Tracker: beside the target's door; TrackerTrail draws the way the owner went (to the
+    // igloo after it, as a preview, until the match records real ways), TrackerLost a "?".
     // Feet offset (layout units, facing right) of the TrapSlip clip's first frame from its pivot: the front
     // foot landing on the peel (slip.py run_x(RUN)); its last frame stands about on the pivot. The victim's
     // route ends with a straight run of TrapSlipRunUp from the left into that pose.
     private static readonly Vector2 TrapSlipStart = new Vector2(-0.267f, 0f);
     private const float TrapSlipRunUp = 0.6f;
-    private readonly HashSet<int> rolePreviewSlots = new HashSet<int>();
-    private double roleInsideSince = -1;
-
-    private static double PreviewNow =>
-#if UNITY_EDITOR
-        Application.isPlaying ? Time.timeAsDouble : UnityEditor.EditorApplication.timeSinceStartup;
-#else
-        Time.timeAsDouble;
-#endif
-
-    private void ApplyRolePreview()
+    // The Survivor's shield over its own igloo (it stays inside). False if it is not inside or has no art.
+    private bool PlayShield(int slot)
     {
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-        {
-            UnityEditor.EditorApplication.update -= RolePreviewEditorTick;
-            if (rolePreview != RolePreview.None || rolePreviewSlots.Count > 0)
-                UnityEditor.EditorApplication.update += RolePreviewEditorTick;
-        }
-#endif
-        if (generated == null || iglooPositions == null)
-            return;
-        if (rolePreview != renderedRole || rolePreviewSlot != renderedRoleSlot)
-        {
-            renderedRole = rolePreview;
-            renderedRoleSlot = rolePreviewSlot;
-            roleInsideSince = -1;
-            foreach (SpriteFlipbook shield in shields)
-                if (shield != null)
-                    shield.Stop();
-            foreach (SpriteRenderer peel in trapPeels)
-                if (peel != null)
-                    peel.enabled = false;
-            if (trackerTrail != null)
-                trackerTrail.Stop();
-            // The victim's trap is already laid when the preview starts.
-            int victim = rolePreviewSlot - 1;
-            if (rolePreview == RolePreview.TrapSlip && victim >= 0 && victim < trapPeels.Count)
-                ShowTrapPeel((victim + 1) % trapPeels.Count, true);
-        }
-        int slot = rolePreviewSlot - 1;
-        if (rolePreview == RolePreview.None || slot < 0 || slot >= runners.Count || runners[slot] == null)
-        {
-            // Back out to their slots once they are home.
-            rolePreviewSlots.RemoveWhere(i => i < 0 || i >= runners.Count || runners[i] == null
-                || runners[i].Current == PenguinRunner.State.Idle);
-            foreach (int i in rolePreviewSlots)
-                if (runners[i].Current == PenguinRunner.State.Inside)
-                    runners[i].RunOutOfIgloo(runSpeed);
-            return;
-        }
-        int target = (slot + 1) % iglooPositions.Length;
-        bool needsTarget = rolePreview != RolePreview.Startle && rolePreview != RolePreview.Plunge
-            && rolePreview != RolePreview.Shield;
-        if (needsTarget)
-            SendInside(target);
-        PenguinRunner actor = runners[slot];
-        if (rolePreview == RolePreview.Plunge && actor.Current == PenguinRunner.State.Idle)
-        {
-            StartRoleAct(slot, target);
-            return;
-        }
-        SendInside(slot);
-        if (actor.Current != PenguinRunner.State.Inside
-            || needsTarget && runners[target].Current != PenguinRunner.State.Inside)
-        {
-            roleInsideSince = -1;
-            return;
-        }
-        if (rolePreview == RolePreview.Shield)
-        {
-            if (slot < shields.Count && shields[slot] != null && !shields[slot].Playing)
-                shields[slot].Play(shieldFrames, 20f, 1f);
-            return;
-        }
-        if (roleInsideSince < 0)
-            roleInsideSince = PreviewNow;
-        if (PreviewNow - roleInsideSince >= RolePause)
-        {
-            roleInsideSince = -1;
-            StartRoleAct(slot, target);
-        }
+        if (slot >= shields.Count || shields[slot] == null || shieldFrames == null || shieldFrames.Length == 0
+            || runners[slot].Current != PenguinRunner.State.Inside)
+            return false;
+        shields[slot].Play(shieldFrames, 20f, 1f);
+        return true;
     }
 
-    // A penguin standing on its slot runs into its igloo (and comes back out once the preview ends).
-    private void SendInside(int slot)
-    {
-        PenguinRunner runner = runners[slot];
-        if (runner == null || runner.KnockedOut)
-            return;
-        rolePreviewSlots.Add(slot);
-        if (runner.Current == PenguinRunner.State.Idle)
-            runner.RunIntoIgloo(runSpeed);
-    }
-
-    private void StartRoleAct(int slot, int target)
+    private bool StartRoleAct(int slot, int target, NightAction role)
     {
         PenguinRunner actor = runners[slot];
-        bool inside = actor.Current == PenguinRunner.State.Inside;
-        RoleClipArt art = RoleArt(rolePreview);
+        if (actor.Current != PenguinRunner.State.Inside && actor.Current != PenguinRunner.State.Idle)
+            return false;
+        RoleClipArt art = RoleArt(role.ToString());
         if (art == null)
-            return;
+            return false;
         Vector2 position = iglooPositions[target] + IglooPoint(RoleSideStand);
         Vector2 start = position;
         bool flip = false, loop = false, wait = false;
         float sortY = float.NaN, labelLift = 0f;
         PenguinRunner.Route go, back;
-        switch (rolePreview)
+        switch (role)
         {
-            case RolePreview.Plunge:
-                int side = FishingSide(slot, !inside);
-                if (side == 0)
-                    return;
-                position = start = FishingStandPoint(side);
-                flip = side > 0;
-                go = FishingRoute(slot, side, !inside);
-                back = null;
-                break;
-            case RolePreview.Startle:
-                position = start = iglooPositions[slot] + IglooPoint(RoleDoorFront);
-                flip = true;
-                go = PointRoute(slot, slot, start, false);
-                back = PointRoute(slot, slot, position, null);
-                break;
             default:
-                if (rolePreview == RolePreview.Trapper)
+                if (role == NightAction.Trapper)
                     position = start = iglooPositions[target] + IglooPoint(RoleTrapStand);
-                else if (rolePreview == RolePreview.Detective)
+                else if (role == NightAction.Detective)
                 {
                     // Right against the dome: drawn in front of the igloo it peeks into.
                     position = start = iglooPositions[target] + IglooPoint(RoleWindowStand);
                     sortY = iglooPositions[target].y + domeCenter.y - 0.1f;
                     labelLift = RoleWindowHop;
                 }
-                else if (rolePreview == RolePreview.Lookout)
+                else if (role == NightAction.Lookout)
                 {
                     // At the dome's edge on the ice's side, facing the ice; the clip starts and ends hidden.
                     Vector2 stand = IglooPoint(RoleLookoutStand);
@@ -1063,24 +1381,24 @@ public sealed class GameLayout : MonoBehaviour
                     back = WithStraightStart(start, PointRoute(slot, target, approach, null));
                     break;
                 }
-                else if (rolePreview == RolePreview.TrapSlip)
+                else if (role == NightAction.TrapSlip)
                 {
                     position = iglooPositions[target] + IglooPoint(RoleTrapVictim);
                     start = position + TrapSlipStart;
                 }
-                if (rolePreview == RolePreview.TrapSlip)
+                if (role == NightAction.TrapSlip)
                     go = WithStraightEnd(PointRoute(slot, target, start - new Vector2(TrapSlipRunUp, 0f), false), start);
                 else
                     go = PointRoute(slot, target, start, false);
                 back = PointRoute(slot, target, position, null);
                 break;
         }
-        if (go == null || rolePreview != RolePreview.Plunge && back == null)
+        if (go == null || back == null)
         {
-            Debug.LogWarning($"GameLayout: no route for the {rolePreview} preview of slot {slot + 1}.", this);
-            return;
+            Debug.LogWarning($"GameLayout: no route for the {role} clip of slot {slot + 1}.", this);
+            return false;
         }
-        if (rolePreview == RolePreview.Watchman)
+        if (role == NightAction.Watchman)
         {
             // The watchman holds the target's door: once it is in place (standing still) the owner comes out to
             // its door; the watchman's clip and the owner's startle start together, and the watchman keeps blocking
@@ -1089,7 +1407,7 @@ public sealed class GameLayout : MonoBehaviour
             void OwnerComesOut()
             {
                 actor.ActStarted -= OwnerComesOut;
-                RoleClipArt startle = RoleArt(RolePreview.Startle);
+                RoleClipArt startle = RoleArt("Startle");
                 Vector2 door = iglooPositions[target] + IglooPoint(RoleDoorFront);
                 PenguinRunner owner = runners[target];
                 void OwnerAtDoor()
@@ -1109,7 +1427,7 @@ public sealed class GameLayout : MonoBehaviour
                 }
                 if (startle == null || owner == null || owner.Current != PenguinRunner.State.Inside
                     || !owner.GoAct(PointRoute(target, target, door, false), PointRoute(target, target, door, null),
-                        runSpeed, startle.Body, startle.Outfit, startle.Fps, door, true))
+                        GameRunSpeed, startle.Body, startle.Outfit, startle.Fps, door, true))
                 {
                     if (owner != null)
                     {
@@ -1122,18 +1440,18 @@ public sealed class GameLayout : MonoBehaviour
             }
             actor.ActStarted += OwnerComesOut;
         }
-        else if (rolePreview == RolePreview.Trapper)
+        else if (role == NightAction.Trapper)
         {
             // The peel stays on the snow once the trapper has laid it.
             void PeelLaid()
             {
                 actor.ActFinished -= PeelLaid;
-                if (rolePreview == RolePreview.Trapper)
+                if (role == NightAction.Trapper)
                     ShowTrapPeel(target, true);
             }
             actor.ActFinished += PeelLaid;
         }
-        else if (rolePreview == RolePreview.TrapSlip)
+        else if (role == NightAction.TrapSlip)
         {
             // The peel lies there until the victim steps on it (the clip draws it from then on).
             ShowTrapPeel(target, true);
@@ -1144,36 +1462,28 @@ public sealed class GameLayout : MonoBehaviour
             }
             actor.ActStarted += SteppedOn;
         }
-        bool going = actor.GoAct(go, back, runSpeed, art.Body, art.Outfit, art.Fps, position, flip, loop, sortY,
+        bool going = actor.GoAct(go, back, GameRunSpeed, art.Body, art.Outfit, art.Fps, position, flip, loop, sortY,
             labelLift, wait);
         if (going && trackerTrail != null
-            && (rolePreview == RolePreview.Tracker || rolePreview == RolePreview.TrackerLost))
+            && (role == NightAction.Tracker || role == NightAction.TrackerLost))
         {
             Transform wentInto = null;
-            List<Vector2> trail = rolePreview == RolePreview.Tracker ? TrackerTrailPoints(target, out wentInto) : null;
+            List<Vector2> trail = role == NightAction.Tracker ? TrackerTrailPoints(target, out wentInto) : null;
             trackerTrail.Play(actor, trail, wentInto, position);
         }
+        return going;
     }
 
-    // The way the owner of igloo `target` went in the Tracker preview (trackerWentTo), from where it comes out
+    // The way the owner of igloo `target` went for the Tracker clip (to the next igloo), from where it comes out
     // of its door to where it goes in (or stands at the hole): the route's points outside the tunnels. Null if
     // there is no route.
     private List<Vector2> TrackerTrailPoints(int target, out Transform wentInto)
     {
         wentInto = null;
-        PenguinRunner.Route route;
-        if (trackerWentTo == TrackerWay.IceHole)
-        {
-            int side = FishingSide(target, false);
-            route = side == 0 ? null : FishingRoute(target, side, false);
-        }
-        else
-        {
-            int to = (target + 1) % iglooPositions.Length;
-            route = VisitRoute(target, to, false);
-            if (to < actions.Count && actions[to] != null)
-                wentInto = actions[to].transform;
-        }
+        int to = (target + 1) % iglooPositions.Length;
+        PenguinRunner.Route route = VisitRoute(target, to, false);
+        if (to < actions.Count && actions[to] != null)
+            wentInto = actions[to].transform;
         if (route == null || !route.Valid)
             return null;
         var points = new List<Vector2>();
@@ -1269,25 +1579,6 @@ public sealed class GameLayout : MonoBehaviour
         return home == null ? null : MakeRoute(home, origin, null, doors[slot], point);
     }
 
-#if UNITY_EDITOR
-    private void RolePreviewEditorTick()
-    {
-        if (this == null || Application.isPlaying)
-        {
-            UnityEditor.EditorApplication.update -= RolePreviewEditorTick;
-            return;
-        }
-        ApplyRolePreview();
-    }
-#endif
-
-    private void ApplyIdleSetting()
-    {
-        foreach (PenguinIdle idle in idles)
-            if (idle != null)
-                idle.Playing = idleAnimation;
-    }
-
     // Inspector run toggle: on sends every penguin into its igloo, off brings them back out to their slots
     // (a penguin still on its way turns around).
     private void ApplyRunSetting()
@@ -1304,49 +1595,6 @@ public sealed class GameLayout : MonoBehaviour
     private static bool Frames(Sprite[] body, Sprite[] outfit, int count) =>
         body != null && body.Length == count && outfit != null && outfit.Length == count;
 
-    // Inspector knock-out preview: brings the previous slot back and knocks out the chosen one (0: none).
-    // Dragging the slider passes through other slots, which must not stay knocked out.
-    private void ApplyKnockOutSetting()
-    {
-        if (knockOut == renderedKnockOut || generated == null)
-            return;
-        int previous = renderedKnockOut - 1;
-        if (previous >= 0 && previous < runners.Count && runners[previous] != null)
-            runners[previous].UndoKnockOutPreview();
-        renderedKnockOut = knockOut;
-        if (knockOut > 0)
-            KnockOut(knockOut - 1);
-    }
-
-    private void ApplyDizzySpeed()
-    {
-        foreach (PenguinRunner runner in runners)
-            if (runner != null && runner.DizzySpeed != dizzySpeed)
-                runner.DizzySpeed = dizzySpeed;
-    }
-
-    private void ApplySlideSetting()
-    {
-        foreach (PenguinRunner runner in runners)
-        {
-            if (runner == null)
-                continue;
-            if (runner.Slides != slideOnLongRuns)
-                runner.Slides = slideOnLongRuns;
-        }
-    }
-
-    // Applies the inspector door slider when it changes, so runtime door control is left alone otherwise.
-    private void ApplyDoors()
-    {
-        if (renderedDoorOpen == doorOpen)
-            return;
-        renderedDoorOpen = doorOpen;
-        foreach (IglooDoor door in doors)
-            if (door != null)
-                door.Open = doorOpen;
-    }
-
     private void Update()
     {
         if (transitioning && Application.isPlaying)
@@ -1357,34 +1605,33 @@ public sealed class GameLayout : MonoBehaviour
             transitioning = t < 1f;
         }
         ApplyLighting();
-        ApplyDoors();
 
         int count = Mathf.Clamp(playerCount, 4, 8);
         var session = Application.isPlaying ? RoomSessionManager.Instance : null;
         ObserveRoster(session != null ? session.Profiles : null);
-        bool settingsChanged = renderedCharacterGap != characterGap || renderedIglooGap != iglooGap;
         if (session != null)
         {
             // Lobby roster drives the match: player count, order, names and colors.
             // A late snapshot (or an invalid count, which clears the layout) triggers a rebuild.
-            if (rosterDirty || generated == null || settingsChanged)
+            if (rosterDirty || generated == null)
                 Rebuild();
         }
 #if !UNITY_EDITOR
         else
             return;
 #else
-        else if (renderedCount != count || generated == null || settingsChanged)
+        else if (renderedCount != count || generated == null)
             Rebuild();
 #endif
 
         AlignWithBackground();
         ApplyRunSetting();
-        ApplyDizzySpeed();
-        ApplySlideSetting();
-        ApplyKnockOutSetting();
-        ApplyIdleSetting();
-        ApplyRolePreview();
+        ComeOutWhenHome();
+        if (choosingTarget || voting)
+            RefreshTargetMarks();
+        if (voting)
+            RefreshVoteBadges();
+        AnimateVoteBadges(Time.deltaTime);
         HandleClick();
 
         if (layoutCamera != null && background != null)
@@ -1434,6 +1681,11 @@ public sealed class GameLayout : MonoBehaviour
         torchLights.Clear();
         nameLabels.Clear();
         doors.Clear();
+        iglooMarks.Clear();
+        voteBadges.Clear();
+        votes.Clear();
+        skips.Clear();
+        comeOutWhenHome.Clear();
         actions.Clear();
         runners.Clear();
         idles.Clear();
@@ -1442,15 +1694,9 @@ public sealed class GameLayout : MonoBehaviour
         visitActions.Clear();
         iglooPositions = feet = null;
         renderedRun = false;
-        renderedKnockOut = 0;
-        renderedRole = RolePreview.None;
-        rolePreviewSlots.Clear();
-        roleInsideSince = -1;
         shields.Clear();
         trapPeels.Clear();
         trackerTrail = null;
-        renderedCharacterGap = characterGap;
-        renderedIglooGap = iglooGap;
         generated = new GameObject("Layout").transform;
         generated.SetParent(transform, false);
 #if UNITY_EDITOR
@@ -1465,12 +1711,11 @@ public sealed class GameLayout : MonoBehaviour
         var players = session != null ? session.Profiles.Roster.Players : null;
         int count = players != null ? players.Count : Mathf.Clamp(playerCount, 4, 8);
         renderedCount = count;
-        renderedDoorOpen = doorOpen;
         if (count < 4 || count > 8)
             return;
         AlignWithBackground();
         iglooOutline = IglooOutline(igloo);
-        float[] angles = SlotAngles(count, iglooGap, iglooOutline);
+        float[] angles = SlotAngles(count, IglooGapUnits, iglooOutline);
         if (trackerPrint != null && trackerGlint != null && trackerDash != null && trackerArrow != null
             && trackerQuestion != null)
         {
@@ -1484,12 +1729,24 @@ public sealed class GameLayout : MonoBehaviour
         }
         domeCenter = IglooPoint(IglooGround.DomeCenter);
         unitsPerPixel = 1f / IglooCanvasPixelsPerUnit(igloo);
+        holeGlow = null;
+        if (holeGlowArt != null)
+        {
+            // Over the background's water, under everything standing on the ground.
+            holeGlow = new GameObject("Hole Glow").AddComponent<SpriteRenderer>();
+            holeGlow.transform.SetParent(generated, false);
+            holeGlow.transform.localPosition = FishingWater;
+            holeGlow.sprite = holeGlowArt;
+            holeGlow.sharedMaterial = effectMaterial;
+            holeGlow.sortingOrder = -5;
+            holeGlow.enabled = false;
+        }
         iglooPositions = new Vector2[count];
         feet = new Vector2[count];
         for (int i = 0; i < count; i++)
         {
-            iglooPositions[i] = IglooPosition(angles[i], iglooGap, iglooOutline);
-            feet[i] = FootPosition(angles[i], characterGap);
+            iglooPositions[i] = IglooPosition(angles[i], IglooGapUnits, iglooOutline);
+            feet[i] = FootPosition(angles[i], CharacterGapUnits);
         }
         for (int i = 0; i < count; i++)
         {
@@ -1502,9 +1759,21 @@ public sealed class GameLayout : MonoBehaviour
             var group = iglooRenderer.gameObject.AddComponent<SortingGroup>();
             group.sortingOrder = PenguinRunner.DepthOrder(iglooPosition.y + domeCenter.y);
             var door = IglooDoor.Create(iglooRenderer.transform, IglooPoint(IglooDoorHinge), doorFront, doorBack,
-                spriteMaterial, 1);
-            door.Open = doorOpen;
+                spriteMaterial, 5);
             doors.Add(door);
+            SpriteRenderer mark = null;
+            if (iglooOutlineArt != null)
+            {
+                // Above the body, under the door leaf (an open leaf covers the line).
+                mark = new GameObject("Target Mark").AddComponent<SpriteRenderer>();
+                mark.transform.SetParent(iglooRenderer.transform, false);
+                mark.sprite = iglooOutlineArt;
+                mark.sharedMaterial = effectMaterial;
+                mark.sortingOrder = 1;
+                mark.enabled = false;
+            }
+            iglooMarks.Add(mark);
+            voteBadges.Add(MakeVoteBadge(i, iglooPosition + IglooPoint(IglooApex) + Vector2.up * VoteBadgeLift));
             // Warm window glow that fades in as the ambient light drops.
             var window = new GameObject("Window Light").AddComponent<Light2D>();
             window.transform.SetParent(iglooRenderer.transform, false);
@@ -1589,7 +1858,7 @@ public sealed class GameLayout : MonoBehaviour
             peel.enabled = false;
             trapPeels.Add(peel);
             // Penguin pivot is its feet; the penguin stays untinted and its outfit carries the player color.
-            Vector2 foot = FootPosition(angles[i], characterGap);
+            Vector2 foot = FootPosition(angles[i], CharacterGapUnits);
             var penguin = MakeSprite("Character " + (i + 1), character, foot,
                 character.bounds.size, Color.white, PenguinRunner.DepthOrder(foot.y), true);
             // The art faces right: penguins on the right half turn left, toward the middle.
@@ -1631,9 +1900,9 @@ public sealed class GameLayout : MonoBehaviour
             runner.Setup(penguin, clothes, renderer, runFrames, runOutfitFrames);
             runner.SetupKnockOut(dizzyFrames, dizzyOutfitFrames, faintFrames, faintOutfitFrames, downFrames,
                 downOutfitFrames);
-            runner.DizzySpeed = dizzySpeed;
+            runner.DizzySpeed = DizzySpeed;
             runner.SetupSlide(slideFrames, slideOutfitFrames);
-            runner.Slides = slideOnLongRuns;
+            runner.Slides = SlideOnLongRuns;
             // Fishing: the tackle in front of the outfit (lit, by depth), the catch's sparkles and "+1" unlit
             // above every igloo and penguin.
             var tackle = new GameObject("Tackle").AddComponent<SpriteRenderer>();
@@ -1658,7 +1927,7 @@ public sealed class GameLayout : MonoBehaviour
             // Each penguin gets its own random breath phase, speed and clip order.
             var idle = penguin.gameObject.AddComponent<PenguinIdle>();
             idle.Setup(penguin, clothes, runner, idleFrames, idleOutfitFrames,
-                unchecked(System.Environment.TickCount * 31 + i * 7919), idleAnimation);
+                unchecked(System.Environment.TickCount * 31 + i * 7919), true);
             idles.Add(idle);
         }
 #if UNITY_EDITOR

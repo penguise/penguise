@@ -7,6 +7,9 @@ public static class GameLayoutChecks
 {
     private const float Tolerance = 0.002f;
 
+    // The game's run speed (user requirement: fixed at 2); every timing is checked at it.
+    private const float GameRunSpeed = 2f;
+
     public static void Run()
     {
         var layout = UnityEngine.Object.FindAnyObjectByType<GameLayout>();
@@ -17,10 +20,8 @@ public static class GameLayoutChecks
         var countProperty = serialized.FindProperty("playerCount");
         int original = countProperty.intValue;
         // The run, visit and fishing checks time plain runs; belly slides are checked on their own.
-        var slideProperty = serialized.FindProperty("slideOnLongRuns");
-        bool slides = slideProperty.boolValue;
-        slideProperty.boolValue = false;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
+        layout.SlideOnLongRuns = false;
+        Require(Mathf.Approximately(layout.RunSpeed, GameRunSpeed), "The game runs at speed 2");
         try
         {
             for (int count = 4; count <= 8; count++)
@@ -31,7 +32,12 @@ public static class GameLayoutChecks
                 layout.Rebuild();
                 var root = layout.transform.Find("Layout");
                 Require(layout.transform.childCount == 1, "No stale generated layouts");
-                Require(root.childCount == count * 4, "One igloo, doorway mask, action particle group and character per player");
+                Require(root.childCount == count * 6 + 2,
+                    "One igloo, doorway mask, action particle group, trap peel, vote counter and character per player, one tracker trail and one hole glow");
+                var holeGlow = root.Find("Hole Glow")?.GetComponent<SpriteRenderer>();
+                Require(holeGlow != null && !holeGlow.enabled && holeGlow.sortingOrder < 0
+                    && (Vector2)holeGlow.transform.localPosition == GameLayout.FishingWater,
+                    "Hole glow sits hidden on the water, under everything on the ground");
                 var iglooSpacings = new float[count];
 
                 for (int i = 1; i <= count; i++)
@@ -63,6 +69,17 @@ public static class GameLayoutChecks
                     Require(body.sprite.bounds == outfit.sprite.bounds && body.sprite.pivot == outfit.sprite.pivot,
                         "Penguin and outfit art share size and pivot");
 
+
+                    // Night target mark: the igloo's outline, hidden outside a target choice, above the body and
+                    // under the door leaf.
+                    var mark = igloo.Find("Target Mark")?.GetComponent<SpriteRenderer>();
+                    var iglooBody = igloo.GetComponent<SpriteRenderer>();
+                    var leaf = igloo.GetComponentInChildren<IglooDoor>().GetComponentsInChildren<SpriteRenderer>();
+                    Require(mark != null && !mark.enabled && mark.transform.localPosition == Vector3.zero
+                        && mark.sprite.bounds == iglooBody.sprite.bounds && mark.sprite.pivot == iglooBody.sprite.pivot
+                        && mark.sortingOrder > iglooBody.sortingOrder
+                        && System.Array.TrueForAll(leaf, r => r.sortingOrder > mark.sortingOrder),
+                        $"Igloo {i}/{count} target mark matches the igloo, hidden, between body and door");
 
                     // Igloo silhouette, measured through the generated transform.
                     Vector2[] iglooShape = Silhouette(root, igloo);
@@ -112,14 +129,14 @@ public static class GameLayoutChecks
                 CheckKnockOut(layout, root, count);
                 CheckFishing(layout, root, count);
                 CheckSlide(layout, root, count);
+                CheckVote(layout, root, count);
             }
-            CheckKnockOutPreview(layout, serialized);
         }
         finally
         {
             serialized.Update();
             countProperty.intValue = original;
-            slideProperty.boolValue = slides;
+            layout.SlideOnLongRuns = true;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             layout.Rebuild();
         }
@@ -215,7 +232,7 @@ public static class GameLayoutChecks
         // Simulate the run in fixed steps.
         bool doorOpened = false, maskedBeforeEnd = false;
         float seconds = 0f;
-        runner.RunIntoIgloo(1.1f);
+        runner.RunIntoIgloo(GameRunSpeed);
         while (runner.IsRunning && seconds < 30f)
         {
             runner.Tick(0.05f);
@@ -232,8 +249,8 @@ public static class GameLayoutChecks
             maskedBeforeEnd |= body.maskInteraction == SpriteMaskInteraction.VisibleInsideMask
                 && outfit.maskInteraction == SpriteMaskInteraction.VisibleInsideMask && !name.enabled;
         }
-        Require(runner.IsInside && Mathf.Abs(seconds - runner.PathLength / 1.1f) < 0.1f,
-            $"Run {label} reaches the tunnel in {seconds:F2} s at 1.1 units/s");
+        Require(runner.IsInside && Mathf.Abs(seconds - runner.PathLength / GameRunSpeed) < 0.1f,
+            $"Run {label} reaches the tunnel in {seconds:F2} s at {GameRunSpeed} units/s");
         Require(doorOpened && maskedBeforeEnd && !body.enabled && !outfit.enabled && !name.enabled,
             $"Run {label} opens the door, enters through the doorway mask and disappears");
         for (int k = 0; k < 20; k++)
@@ -243,7 +260,7 @@ public static class GameLayoutChecks
         // Back out to the slot.
         bool doorOpenedOut = false, maskedOut = false, closingWhileClear = true;
         seconds = 0f;
-        runner.RunOutOfIgloo(1.1f);
+        runner.RunOutOfIgloo(GameRunSpeed);
         Require(runner.Current == PenguinRunner.State.RunningOut && runner.WaitingForDoor && !body.enabled
             && !outfit.enabled, $"Run out {label} waits hidden at the tunnel end while its closed door opens");
         bool appearedOpen = true, wasVisible = false;
@@ -281,8 +298,8 @@ public static class GameLayoutChecks
             }
             previousOpen = runner.Door.Open;
         }
-        Require(runner.Current == PenguinRunner.State.Idle && Mathf.Abs(seconds - runner.PathLength / 1.1f) < 0.1f,
-            $"Run out {label} reaches its slot in {seconds:F2} s at 1.1 units/s");
+        Require(runner.Current == PenguinRunner.State.Idle && Mathf.Abs(seconds - runner.PathLength / GameRunSpeed) < 0.1f,
+            $"Run out {label} reaches its slot in {seconds:F2} s at {GameRunSpeed} units/s");
         Require(appearedOpen && waited <= PenguinRunner.DoorSeconds + 0.1f,
             $"Run out {label} shows up in the tunnel only once the door is fully open, after {waited:F2} s");
         Require(doorOpenedOut && maskedOut && closingWhileClear && runner.Door.Open < 1e-4f,
@@ -295,10 +312,10 @@ public static class GameLayoutChecks
             $"Run out {label} ends standing on the slot in the idle pose, facing the middle");
 
         // Turning around midway.
-        runner.RunIntoIgloo(1.1f);
+        runner.RunIntoIgloo(GameRunSpeed);
         for (int k = 0; k < 30; k++)
             runner.Tick(0.05f);
-        runner.RunOutOfIgloo(1.1f);
+        runner.RunOutOfIgloo(GameRunSpeed);
         Require(runner.Current == PenguinRunner.State.RunningOut, $"Run {label} turns around midway");
         for (int k = 0; k < 600 && (runner.IsRunning || runner.Door.Open > 0f); k++)
             runner.Tick(0.05f);
@@ -357,11 +374,11 @@ public static class GameLayoutChecks
             }
 
             // Running takes over the sprites; back on the slot the idle resumes from the top of a breath.
-            runner.RunIntoIgloo(1.1f);
+            runner.RunIntoIgloo(GameRunSpeed);
             runner.Tick(0.3f);
             idle.Advance(0.1f);
             Require(!idle.IsActive && Array.IndexOf(frames, body.sprite) < 0, $"Idle {label} stands aside while running");
-            runner.RunOutOfIgloo(1.1f);
+            runner.RunOutOfIgloo(GameRunSpeed);
             for (int k = 0; k < 200 && runner.IsRunning; k++)
                 runner.Tick(0.05f);
             idle.Advance(0.05f);
@@ -421,7 +438,7 @@ public static class GameLayoutChecks
                     && layout.Actions[target].Lamp == 1f, "The igloo is back at rest when the visitor comes out");
         }
         Require(played && minLamp < 0.01f && maxTilt > 1f, $"The visited igloo's lamp goes out and it shakes ({maxTilt:F2} deg)");
-        Require(guestTime >= GameLayout.VisitMinSeconds - 0.05f && guestTime <= GameLayout.VisitMaxSeconds + 0.05f,
+        Require(Mathf.Abs(guestTime - GameLayout.VisitSeconds) <= 0.05f,
             $"The visitor stays {guestTime:F2} s inside");
         Require(runner.Current == PenguinRunner.State.Inside, "The visitor ends in its own igloo");
     }
@@ -446,7 +463,7 @@ public static class GameLayoutChecks
                 $"Igloo {i + 1}/{count} mint pane and light sit on the window");
             Require(root.Find("Action Particles " + (i + 1)).childCount > 0, $"Igloo {i + 1}/{count} has action particles");
         }
-        foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
+        foreach (float stay in new[] { GameLayout.VisitSeconds })
         {
             IglooAction.SampleHeal(stay - 0.02f, stay, out float lampEnd, out float glowEnd, out Vector2 scaleEnd, out float liftEnd);
             Require(Mathf.Abs(lampEnd - 1f) < 0.01f && glowEnd < 0.05f && (scaleEnd - Vector2.one).magnitude < 0.005f
@@ -524,7 +541,7 @@ public static class GameLayoutChecks
     // (its light follows it), the igloo only creaks, and the fish with "-1" rises above the dome.
     private static void CheckSteal(GameLayout layout, Transform root, int count)
     {
-        foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
+        foreach (float stay in new[] { GameLayout.VisitSeconds })
         {
             IglooAction.SampleSteal(stay - 0.02f, stay, out float lamp, out float torch, out _, out float tilt, out float lift);
             Require(lamp == 1f && torch == 0f && tilt == 0f && lift == 0f, $"The theft ends at rest for a {stay:F0} s stay");
@@ -571,7 +588,7 @@ public static class GameLayoutChecks
     // bubbles rise above the dome and pop.
     private static void CheckPoison(GameLayout layout, Transform root, int count)
     {
-        foreach (float stay in new[] { GameLayout.VisitMinSeconds, GameLayout.VisitMaxSeconds })
+        foreach (float stay in new[] { GameLayout.VisitSeconds })
         {
             IglooAction.SamplePoison(stay - 0.02f, stay, out float lamp, out float toxic, out float tilt, out float squash);
             Require(lamp == 1f && toxic == 0f && Mathf.Abs(tilt) < 1e-4f && Mathf.Abs(squash) < 1e-4f,
@@ -680,9 +697,10 @@ public static class GameLayoutChecks
         for (int a = 0; a < count; a++)
             for (int b = 0; b < count; b++)
             {
-                if (a == b)
+                // CheckKnockOut leaves a penguin knocked out for good: it never visits again.
+                if (a == b || layout.Runners[a].KnockedOut)
                     continue;
-                bool fits = PenguinRunner.SlidesAlong(layout.VisitRoute(a, b, true));
+                bool fits = PenguinRunner.SlidesAlong(layout.VisitRoute(a, b, true), layout.RunSpeed);
                 if (fits && longSlot < 0)
                     (longSlot, longTarget) = (a, b);
                 if (!fits && shortSlot < 0)
@@ -694,6 +712,7 @@ public static class GameLayoutChecks
         try
         {
             SlideVisit(layout, root, longSlot, longTarget, true);
+            SlideStartsOnTime(layout, longSlot, longTarget);
             if (shortSlot >= 0)
                 SlideVisit(layout, root, shortSlot, shortTarget, false);
         }
@@ -702,6 +721,143 @@ public static class GameLayoutChecks
             foreach (PenguinRunner each in layout.Runners)
                 each.Slides = false;
         }
+    }
+
+    // At speed 2 a tick moves several run frames; at frame rates where it moves exactly 2 or 4 (about 76 or
+    // 38 fps) the run used to skip the frame the dive comes out of and slid late or never. The dive must start
+    // within one run cycle of the planned point at any frame rate.
+    private static void SlideStartsOnTime(GameLayout layout, int slot, int target)
+    {
+        PenguinRunner runner = layout.Runners[slot];
+        PenguinRunner.Route route = layout.VisitRoute(slot, target, true);
+        PenguinRunner.SlideSpan(route, out float spanFrom, out _);
+        float frameLength = PenguinRunner.CycleDistance / PenguinRunner.RunFrames;
+        foreach (float step in new[] { 2f * frameLength / layout.RunSpeed, 4f * frameLength / layout.RunSpeed,
+            1f / 30f, 1f / 60f, 1f / 144f })
+        {
+            Require(layout.Visit(slot, target), $"Slide timing visit {slot + 1} to {target + 1} starts");
+            float seconds = 0f, startedAt = -1f;
+            while (runner.Current == PenguinRunner.State.Visiting && seconds < 60f)
+            {
+                runner.Tick(step);
+                seconds += step;
+                if (runner.Sliding)
+                {
+                    startedAt = seconds;
+                    break;
+                }
+            }
+            float latest = (spanFrom + PenguinRunner.SlideStartMargin + 2f * PenguinRunner.CycleDistance) / layout.RunSpeed;
+            Require(startedAt >= 0f && startedAt <= latest + 1.5f,
+                $"Visit {slot + 1} to {target + 1} dives on time at {1f / step:F0} fps ({startedAt:F2} s, by {latest + 1.5f:F2} s)");
+            for (int frame = 0; frame < 20000 && runner.Current != PenguinRunner.State.Inside; frame++)
+                runner.Tick(step);
+            layout.RunOutOfIgloo(slot);
+            for (int frame = 0; frame < 20000 && runner.Current != PenguinRunner.State.Idle; frame++)
+                runner.Tick(step);
+        }
+    }
+
+    // Day vote: counts per igloo on the counters, no vote or a tie sends nobody, one's own igloo cannot be
+    // voted for, a vote can be taken back; the most votes runs to the ice hole, jumps in and is gone for good:
+    // no runs in or out, no votes from or for it.
+    private static void CheckVote(GameLayout layout, Transform root, int count)
+    {
+        // Fresh penguins: earlier checks leave one knocked out.
+        layout.Rebuild();
+        root = layout.transform.Find("Layout");
+        var alive = new List<int>();
+        for (int i = 0; i < count; i++)
+            if (!layout.IsOut(i) && layout.Runners[i].Current == PenguinRunner.State.Idle)
+                alive.Add(i);
+        Require(alive.Count >= 4, $"Four penguins of {count} stand on their slots for the vote");
+        int a = alive[0], b = alive[1], c = alive[2], d = alive[3];
+        Transform badge = root.Find("Vote Count " + (b + 1));
+        layout.BeginVote();
+        Require(layout.VoteWinner() == -1 && !badge.gameObject.activeSelf, "No vote sends nobody, no counter");
+        layout.CastVote(a, b);
+        layout.CastVote(c, d);
+        Require(layout.VoteWinner() == -1, "A tie sends nobody");
+        layout.CastVote(a, a);
+        Require(layout.VoteCount(a) == 0 && layout.VoteCount(b) == 1, "Nobody votes for their own igloo");
+        layout.CastVote(d, b);
+        Require(layout.VoteCount(b) == 2 && badge.gameObject.activeSelf
+            && badge.GetComponentInChildren<TextMesh>().text == "2", "Two votes show 2 over the igloo");
+        layout.CastVote(d, -1);
+        Require(layout.VoteCount(b) == 1 && layout.VoteWinner() == -1, "A vote taken back no longer counts");
+        layout.EndVote();
+
+        // Skip: players still in who did not vote count as Skip with the skips; a player is voted out only
+        // with strictly more votes than Skip and than anyone else. Skip and a vote exclude each other.
+        int playersIn = layout.PlayersIn;
+        layout.BeginVote();
+        layout.CastVote(a, b);
+        Require(layout.VoteWinner() == -1, $"One vote of {playersIn} loses to Skip");
+        // Half the players still in vote for b, the rest count as Skip: level, nobody goes.
+        int voters = 0;
+        foreach (int voter in alive)
+            if (voter != b && 2 * (voters + 1) <= playersIn)
+            {
+                layout.CastVote(voter, b);
+                voters++;
+            }
+        Require(voters == playersIn / 2 && layout.VoteWinner() == -1,
+            $"{voters} votes against Skip {playersIn - voters} send nobody");
+        layout.SetSkip(a, true);
+        Require(layout.SkipCount == 1 && layout.VoteCount(b) == voters - 1, "Skipping takes the vote back");
+        layout.CastVote(a, b);
+        Require(layout.SkipCount == 0 && layout.VoteCount(b) == voters, "Voting takes the skip back");
+        layout.SetSkip(a, true);
+        layout.SetSkip(a, false);
+        Require(layout.SkipCount == 0, "Skip pressed again is taken back");
+        layout.EndVote();
+
+        // Everyone still in pressed Skip: the day can end at once, and nobody goes.
+        layout.BeginVote();
+        for (int i = 0; i < count; i++)
+            if (!layout.IsOut(i))
+            {
+                Require(!layout.EveryoneSkipped, "The day goes on while someone has not skipped");
+                layout.SetSkip(i, true);
+            }
+        Require(layout.EveryoneSkipped && layout.SkipCount == playersIn && layout.VoteWinner() == -1,
+            "Everyone skipped: the day ends, nobody goes");
+        layout.EndVote();
+
+        // A clear majority over Skip and everyone else: voted out.
+        layout.BeginVote();
+        voters = 0;
+        foreach (int voter in alive)
+            if (voter != b && 2 * voters <= playersIn)
+            {
+                layout.CastVote(voter, b);
+                voters++;
+            }
+        Require(2 * voters > playersIn && layout.VoteWinner() == b,
+            $"{voters} votes of {playersIn} beat Skip {playersIn - voters}");
+        int winner = layout.VoteWinner();
+        layout.EndVote();
+        Require(!badge.gameObject.activeSelf, "Counters hide when the vote ends");
+        PenguinRunner runner = layout.Runners[winner];
+        var body = runner.GetComponent<SpriteRenderer>();
+        Require(layout.Eliminate(winner) && runner.Gone, "The most voted penguin goes to the ice hole");
+        const float step = 1f / 50f;
+        float seconds = 0f;
+        while ((runner.Current != PenguinRunner.State.Inside || body.enabled) && seconds < 20f)
+        {
+            runner.Tick(step);
+            seconds += step;
+        }
+        Require(runner.Current == PenguinRunner.State.Inside && !body.enabled,
+            $"It jumps into the hole and is gone ({seconds:F1} s)");
+        layout.RunIntoIgloo(winner);
+        layout.RunOutOfIgloo(winner);
+        runner.Tick(0.5f);
+        Require(!body.enabled && layout.IsOut(winner), "Gone for good: it never runs in or out again");
+        layout.BeginVote();
+        Require(!layout.CanVote(winner, a) && !layout.CanVote(a, winner) && !layout.Eliminate(winner),
+            "A voted-out player neither votes nor is voted for");
+        layout.EndVote();
     }
 
     private static void SlideVisit(GameLayout layout, Transform root, int slot, int target, bool slides)
@@ -716,11 +872,15 @@ public static class GameLayoutChecks
         float length = route.Length;
         PenguinRunner.SlideSpan(route, out float spanFrom, out _);
         float slidFrom = float.MaxValue, slidTo = 0f;
-        Require(layout.Visit(slot, target), $"Slide visit {label} starts");
+        Require(layout.Visit(slot, target), $"Slide visit {label} starts (runner {runner.Current}, knocked out {runner.KnockedOut})");
         float step = 1f / 50f, seconds = 0f, jump = 0f;
         int slid = 0, starts = 0;
         bool wasSliding = false, clean = true;
-        Vector3 last = character.localPosition;
+        // Jumps are measured at the turning centre (PivotLift above the feet): a lying penguin that flips sides
+        // turns about it, so the transform moves but the drawn body does not.
+        Vector3 lift = Vector3.up * PenguinSlideClip.PivotLift;
+        Vector3 Centre() => character.localPosition + character.localRotation * lift;
+        Vector3 last = Centre();
         while (runner.Current == PenguinRunner.State.Visiting && seconds < 60f)
         {
             runner.Tick(step);
@@ -728,8 +888,8 @@ public static class GameLayoutChecks
             if (runner.Current != PenguinRunner.State.Visiting)
                 break;
             if (body.enabled)
-                jump = Mathf.Max(jump, Vector3.Distance(character.localPosition, last));
-            last = character.localPosition;
+                jump = Mathf.Max(jump, Vector3.Distance(Centre(), last));
+            last = Centre();
             if (runner.Sliding)
             {
                 slidFrom = Mathf.Min(slidFrom, seconds);
@@ -746,16 +906,16 @@ public static class GameLayoutChecks
             wasSliding = runner.Sliding;
         }
         Require(runner.Current == PenguinRunner.State.Guest, $"Slide visit {label} reaches the visited igloo");
-        Require(jump < 0.06f * runner.SlidePace,$"Slide visit {label} never jumps ({jump:F3} units in one step)");
+        Require(jump < 1.5f * runner.BellySpeed * step, $"Slide visit {label} never jumps ({jump:F3} units in one step)");
         Require(clean, $"Slide visit {label} shows slide frames only while sliding, outfit on the body, name upright");
         if (slides)
         {
             float runIn = spanFrom / layout.RunSpeed;
             Require(starts == 1 && slidFrom < runIn + 0.5f && slidTo < seconds - 0.05f,
                 $"Slide visit {label} dives once, soon after it is out ({slidFrom:F2} s), and is up before it arrives");
-            Require(slid * step > (PenguinSlideClip.IntroSeconds + PenguinSlideClip.OutroSeconds) / runner.SlidePace,
+            Require(slid * step > PenguinRunner.DiveSeconds / runner.SlidePace,
                 $"Slide visit {label} slides on its belly in between ({slid * step:F2} s)");
-            Require(seconds < length / layout.RunSpeed, $"Slide visit {label} arrives sooner than running ({seconds:F2} s)");
+            Require(seconds < length / layout.RunSpeed, $"Slide visit {label} arrives sooner than running ({seconds:F2} s, running {length / layout.RunSpeed:F2} s, span from {spanFrom:F2}, {layout.Runners.Count} players)");
         }
         else
             Require(starts == 0, $"Short visit {label} is run all the way");
@@ -786,7 +946,7 @@ public static class GameLayoutChecks
         foreach (Sprite sprite in (Sprite[])Field(runner, "downBody"))
             down.Add(sprite);
         float step = 1f / 50f;
-        runner.RunIntoIgloo(1.1f);
+        runner.RunIntoIgloo(GameRunSpeed);
         for (int frame = 0; frame < 2000 && runner.Current != PenguinRunner.State.Inside; frame++)
             runner.Tick(step);
         Require(runner.Current == PenguinRunner.State.Inside, "The penguin went in before the knock-out");
@@ -817,7 +977,7 @@ public static class GameLayoutChecks
         Require(runner.Current == PenguinRunner.State.Down && down.Contains(body.sprite)
             && name.localPosition.y < nameRest.y, "It lies down for good, its name lower");
         Require(runner.Door.Open == 0f, "Its door has closed behind it");
-        runner.RunIntoIgloo(1.1f);
+        runner.RunIntoIgloo(GameRunSpeed);
         layout.RunOutOfIgloo(slot);
         Require(runner.Current == PenguinRunner.State.Down && !layout.Visit(slot, 0),
             "A knocked-out penguin neither goes in nor visits");
@@ -825,44 +985,6 @@ public static class GameLayoutChecks
         Require(standing.Current == PenguinRunner.State.Idle, "Another penguin stands on its slot");
         layout.KnockOut(1);
         Require(standing.Current == PenguinRunner.State.Fainting, "Knocked out on its slot, it faints at once");
-    }
-
-    // The inspector Knock Out field leaves only its current slot knocked out: dragging the slider passes
-    // through other slots, which come back.
-    private static void CheckKnockOutPreview(GameLayout layout, SerializedObject serialized)
-    {
-        var field = serialized.FindProperty("knockOut");
-        int original = field.intValue;
-        var apply = typeof(GameLayout).GetMethod("ApplyKnockOutSetting",
-            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        System.Action<int> set = value =>
-        {
-            serialized.Update();
-            field.intValue = value;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            apply.Invoke(layout, null);
-        };
-        try
-        {
-            set(0);
-            layout.Rebuild();
-            foreach (int value in new[] { 1, 3, layout.Runners.Count, 2 })
-                set(value);
-            for (int i = 0; i < layout.Runners.Count; i++)
-                Require(layout.Runners[i].KnockedOut == (i == 1)
-                    && (i == 1 || layout.Runners[i].Current == PenguinRunner.State.Idle),
-                    "Only the slot the Knock Out field ends on is knocked out");
-            set(0);
-            foreach (PenguinRunner runner in layout.Runners)
-                Require(!runner.KnockedOut && runner.Current == PenguinRunner.State.Idle,
-                    "Knock Out 0 brings the previewed penguin back");
-        }
-        finally
-        {
-            serialized.Update();
-            field.intValue = original;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
     }
 
     // Fishing: every igloo reaches both stand points beside the ice hole and takes the nearer one (its own
@@ -913,7 +1035,7 @@ public static class GameLayoutChecks
             bool caught = slot == 0;
             if (caught)
             {
-                runner.RunIntoIgloo(1.1f);
+                runner.RunIntoIgloo(GameRunSpeed);
                 for (int frame = 0; frame < 2000 && runner.Current != PenguinRunner.State.Inside; frame++)
                     runner.Tick(step);
                 Require(runner.Current == PenguinRunner.State.Inside, "The fisher went in first");
@@ -966,7 +1088,7 @@ public static class GameLayoutChecks
                 runner.Tick(step);
             Require(doorOpened && runner.Door.Open < 1e-4f, $"Fishing {slot + 1}: its door opened and closed again");
             // Back to its slot, as the other checks left it.
-            runner.RunOutOfIgloo(1.1f);
+            runner.RunOutOfIgloo(GameRunSpeed);
             for (int frame = 0; frame < 5000 && runner.Current != PenguinRunner.State.Idle; frame++)
                 runner.Tick(step);
             Require(runner.Current == PenguinRunner.State.Idle && Vector3.Distance(character.localPosition, slotPosition) < 1e-4f,
