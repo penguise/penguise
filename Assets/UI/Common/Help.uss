@@ -13,6 +13,7 @@
 
 /* Round "?" key in the bottom-right corner, clear of the igloos. */
 .help-open {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     position: absolute;
     right: 24px;
     bottom: 24px;
@@ -54,11 +55,13 @@
 }
 
 .help-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     padding: 6px 26px 7px 26px;
     font-size: 30px;
 }
 
 .help-close {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     position: absolute;
     right: 0;
     top: -6px;
@@ -76,6 +79,7 @@
 }
 
 .help-tab {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 0 5px 6px 5px;
     font-size: 19px;
 }
@@ -138,6 +142,7 @@
 }
 
 .help-group .help-group-chip {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 0;
     padding: 4px 16px 5px 16px;
     font-size: 21px;
@@ -163,6 +168,7 @@
 }
 
 .role-chip {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     flex-shrink: 0;
     min-width: 140px;
     align-self: flex-start;

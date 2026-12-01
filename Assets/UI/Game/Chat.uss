@@ -32,6 +32,7 @@
 
 /* Wooden sign, slightly crooked. */
 .chat-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     flex-shrink: 0;
     align-self: center;
     min-width: 60%;
@@ -218,6 +219,7 @@
 
 /* Beak-orange key: the thick bottom edge is its side face, and pressing sinks the top onto it. */
 .chat-send-button {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     flex-shrink: 0;
     min-width: 88px;
     height: 46px;

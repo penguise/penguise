@@ -19,6 +19,7 @@
 }
 
 .game-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     font-size: 64px;
     padding: 0;
     margin: 0;

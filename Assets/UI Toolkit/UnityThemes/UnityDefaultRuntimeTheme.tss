@@ -1,1 +1,8 @@
 @import url("unity-theme://default");
+
+/* Penguise body font (chat, help, inputs, status lines). Headings, signs and keys use DynaPuff
+   in their own stylesheets. Bold maps to Nunito ExtraBold and italic to Nunito Italic through the
+   font asset's weight table. */
+:root {
+    -unity-font-definition: url("/Assets/UI/Fonts/Nunito.asset");
+}

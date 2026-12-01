@@ -22,6 +22,7 @@
 
 /* Top: what this is about, on a crooked sign straddling the slab's top edge. */
 .role-dialog-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     position: absolute;
     top: -26px;
     padding: 5px 24px 6px 24px;
@@ -29,6 +30,7 @@
 }
 
 .role-dialog-role {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 4px 0 6px 0;
     padding: 0;
     font-size: 40px;
@@ -68,6 +70,7 @@
 
 /* Name tag of an out player (chat-tag-* from Chat.uss gives the player color). */
 .role-dialog-player {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 10px 0 0 0;
     padding: 3px 14px 4px 14px;
     font-size: 20px;
@@ -77,6 +80,7 @@
 
 /* Bottom: the side. */
 .role-dialog-side {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 12px 0 4px 0;
     padding: 4px 20px 5px 20px;
     font-size: 22px;
@@ -116,6 +120,7 @@
 }
 
 .role-dialog-ok {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     min-width: 150px;
     font-size: 20px;
 }

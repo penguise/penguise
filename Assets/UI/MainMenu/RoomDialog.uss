@@ -5,6 +5,7 @@
 }
 
 .dialog-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     align-self: center;
     min-width: 60%;
     font-size: 24px;

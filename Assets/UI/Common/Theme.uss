@@ -33,6 +33,7 @@
 
 /* Wooden sign, slightly crooked. */
 .pg-sign {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     color: rgb(255, 244, 222);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
@@ -57,6 +58,7 @@
 /* Key button. Fixed 48px tall so pressing can sink the face onto its bottom edge without moving
    the layout; do not give a key its own margin-top. */
 .pg-key {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     height: 48px;
     margin-top: 0;
     padding: 0 16px;

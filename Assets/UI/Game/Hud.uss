@@ -49,6 +49,7 @@
 }
 
 .hud-phase-word {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 0 5px 0 0;
     padding: 0;
     color: rgb(255, 244, 222);
@@ -65,6 +66,7 @@
 
 /* Carved inset with the seconds left. */
 .hud-phase-time {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     min-width: 76px;
     margin: 0 0 0 10px;
     padding: 2px 8px 3px 8px;
@@ -96,6 +98,7 @@
 }
 
 .hud-skip-word {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     margin: 0 10px 0 0;
     padding: 0;
     font-size: 20px;
@@ -105,6 +108,7 @@
 
 /* Carved inset with skips / players still in. */
 .hud-skip-count {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     min-width: 46px;
     margin: 0;
     padding: 1px 6px 2px 6px;
@@ -162,6 +166,7 @@
 
 /* Small wooden sign with the role name. */
 .hud-role {
+    -unity-font-definition: url("/Assets/UI/Fonts/DynaPuff.asset");
     flex-shrink: 1;
     min-width: 0;
     margin: 0;
