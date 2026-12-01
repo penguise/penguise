@@ -63,6 +63,7 @@ Every body and outfit layer shares one canvas and pivot. Unity imports them with
 | `igloo.py <out.svg> [door deg]` | Igloo from a small 3D model with an orthographic camera (tunnel turned 25°, camera 23.6° up) |
 | `export_igloo.py <out>` | `Igloo.png` (doorless body, 1254 canvas), `IglooDoorFront.png` / `IglooDoorBack.png` (cropped), `IglooWindowDark.png` (lamp-off window pane, cropped, centre pivot), `IglooWindowHeal.png` (mint heal pane, same crop), the heal particles `HealPlus.png` / `HealSparkle.png` (128 px, centre pivot), `IglooWindowPoison.png` (lime poison pane, same crop), `PoisonBubble.png` / `PoisonPop.png` (128 px), `TorchSpot.png` (flashlight spot, canvas scale) and `StealFish.png` (fish with "-1", 320 px wide), all centre pivot. Checks that the flashlight spot stays inside the window hole. Prints the door pivot, hinge, window, pane centre, dome apex and axes |
 | `export_doorway.py <out>` | `IglooDoorway.png`, the doorway mask with its pivot on the hinge. Prints the ground-plane numbers used by `IglooGround.cs` |
+| `export_outline.py <work> <out png>` | `IglooOutline.png`: the closed igloo's outer outline as a white band (covers the 7 px ink line and grows 10 px outward; same canvas, pivot and import settings as `Igloo.png`), tinted by `GameLayout.SetIglooMark` |
 | `igloo_hull.py <Igloo.png> 0.8` | Prints `GameLayout.IglooHull` (convex hull, alpha >= 64) as C# |
 | `preview_door.py <out>` | Door open/close flipbook SVG and frames |
 | `preview_action.py <work> [seconds]` | Night action seen from outside (lamp flicker and shake) as day/night GIFs plus a timeline; its curves match `IglooAction.cs` |
@@ -77,3 +78,9 @@ Igloo sprites (action particles too) are 300 pixels per unit. The body's pivot i
 2. Update the printed fractions in `GameLayout.cs` (`IglooWindow`, `IglooWindowDark`, `IglooDoorHinge`, `IglooApex`), the door sprites' pivot, and `IglooGround.cs`.
 3. Regenerate `IglooHull` with `igloo_hull.py`.
 4. Run `GameLayoutChecks.Run()` in the Editor.
+
+## Ice hole (`hole/`)
+
+| Script | Output |
+|---|---|
+| `export_hole_glow.py <GameGround.png> <out png>` | `HoleGlow.png`: soft white light over the hole's water, cut from the background art (400 px per reference unit, centre pivot on `GameLayout.FishingWater`), tinted by the night target choice |

@@ -1,5 +1,5 @@
 """Export the role action previews (watchman, trapper, slip, detective, lookout, tracker and its lost clip, cleaner, framer, plunge) for
-Unity as body and outfit sheets, so the Game scene can preview them (GameLayout's Role Preview).
+Unity as body and outfit sheets, so the Game scene can play them as night actions (GameLayout's Visit Action).
 
 Every clip is rendered twice on a transparent background: once with the white outfit and once without it.
 The body layer is the render without the outfit; the outfit layer keeps the dressed render only where the
