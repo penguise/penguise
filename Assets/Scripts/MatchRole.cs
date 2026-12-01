@@ -6,7 +6,7 @@ public enum MatchRole
     Doctor, Fool,
     Watchman, Trapper, Detective, Tracker, Lookout,
     Cleaner, Framer, Poisoner,
-    Survivor, Hunter, Thief,
+    Shieldbearer, Hunter, Thief,
 }
 
 public enum MatchSide { Innocent, Traitor, Neutral }
@@ -18,7 +18,7 @@ public static class MatchRoles
     public static readonly MatchRole[] Either =
         { MatchRole.Watchman, MatchRole.Trapper, MatchRole.Detective, MatchRole.Tracker, MatchRole.Lookout };
     public static readonly MatchRole[] Traitor = { MatchRole.Cleaner, MatchRole.Framer, MatchRole.Poisoner };
-    public static readonly MatchRole[] Neutral = { MatchRole.Survivor, MatchRole.Hunter, MatchRole.Thief };
+    public static readonly MatchRole[] Neutral = { MatchRole.Shieldbearer, MatchRole.Hunter, MatchRole.Thief };
 
     public static string Key(MatchRole role) => role.ToString().ToLowerInvariant();
 

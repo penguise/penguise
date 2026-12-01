@@ -148,11 +148,11 @@ public sealed class HelpController : MonoBehaviour
             CloseAll();
     }
 
-    // One-line goal for a role (role dialog): the side's win, or staying in for the Survivor and the Thief.
+    // One-line goal for a role (role dialog): the side's win, or staying in for the Shieldbearer and the Thief.
     public static string GoalKey(MatchRole role, MatchSide side) => role switch
     {
         MatchRole.Hunter => "help.goal.hunter",
-        MatchRole.Survivor or MatchRole.Thief => "help.goal.survive",
+        MatchRole.Shieldbearer or MatchRole.Thief => "help.goal.survive",
         _ => side == MatchSide.Traitor ? "help.goal.traitor" : "help.goal.innocent",
     };
 

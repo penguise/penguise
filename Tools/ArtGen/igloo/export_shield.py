@@ -1,4 +1,4 @@
-"""Export the Survivor's shield cue (preview_shield.py) for Unity as a flipbook drawn over the igloo: the
+"""Export the Shieldbearer's shield cue (preview_shield.py) for Unity as a flipbook drawn over the igloo: the
 bubble rising from the ground, its sweeps of light and the badge, on a transparent background, for a 4 s
 stay at FPS. The igloo's brace (a 3% squat) is left out.
 

@@ -56,7 +56,7 @@ public static class RoleDeck
     public static readonly DealtRole[] Blue =
     {
         new DealtRole(MatchRole.Cleaner, false), new DealtRole(MatchRole.Framer, false),
-        new DealtRole(MatchRole.Poisoner, false), new DealtRole(MatchRole.Survivor, false),
+        new DealtRole(MatchRole.Poisoner, false), new DealtRole(MatchRole.Shieldbearer, false),
         new DealtRole(MatchRole.Thief, false),
     };
 

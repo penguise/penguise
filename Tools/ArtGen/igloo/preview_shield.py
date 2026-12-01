@@ -1,4 +1,4 @@
-"""Preview of the Survivor's night shield, seen on its own igloo (the Survivor stays home; no visitor): a
+"""Preview of the Shieldbearer's night shield, seen on its own igloo (the Shieldbearer stays home; no visitor): a
 shield badge pops up over the dome, then a pale ice bubble rises from the ground around the whole igloo,
 its leading edge bright; the igloo braces once as the bubble closes, light sweeps across the bubble while
 it holds, and at the end bubble and badge fade (the shield lasts the night; the preview compresses it).

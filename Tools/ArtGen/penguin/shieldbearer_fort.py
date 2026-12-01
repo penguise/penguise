@@ -1,4 +1,4 @@
-"""Snow fort (an unused Survivor shield idea; the game uses the igloo cue in igloo/preview_shield.py) preview on the idle rig (idle.IdlePose): one clip, not in the game.
+"""Snow fort (an unused Shieldbearer shield idea; the game uses the igloo cue in igloo/preview_shield.py) preview on the idle rig (idle.IdlePose): one clip, not in the game.
 
   fort  one shot (LENGTH s): standing in its doorway, brows set, it builds a wall of snow blocks in
         front of itself: eight times it dips, scoops a block up in its far flipper (the one in front) and
@@ -9,7 +9,7 @@
 In the game the duck would be the run into its igloo; here it sinks behind the wall. Flippers stay
 within the rig limit (the flick turns the far flipper out to ~24 deg).
 
-usage: python -I survivor_fort.py <work> [color]
+usage: python -I shieldbearer_fort.py <work> [color]
 Writes <work>/frames/*.svg|png, fort.gif and fort_sheet.png.
 """
 import math, os, subprocess, sys
