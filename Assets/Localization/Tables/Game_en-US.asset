@@ -506,6 +506,22 @@ MonoBehaviour:
     m_Localized: Won
     m_Metadata:
       m_Items: []
+  - m_Id: 6162786535096416
+    m_Localized: "Left the game"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096417
+    m_Localized: "Back to lobby"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096418
+    m_Localized: "Waiting for the host…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096419
+    m_Localized: "One is real"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -506,6 +506,22 @@ MonoBehaviour:
     m_Localized: Kazandı
     m_Metadata:
       m_Items: []
+  - m_Id: 6162786535096416
+    m_Localized: "Oyundan ayrıldı"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096417
+    m_Localized: "Lobiye dön"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096418
+    m_Localized: "Kurucu bekleniyor…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6162786535096419
+    m_Localized: "Biri gerçek"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

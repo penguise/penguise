@@ -590,6 +590,44 @@ public sealed class GameLayout : MonoBehaviour
         return layoutCamera.WorldToScreenPoint(world);
     }
 
+    // Screen point beside igloo `slot` at mid-dome height, on the side facing the middle of the ring
+    // (`onLeft`: the point is the igloo's left edge, so things placed there go to its left). Null without a layout.
+    public Vector2? IglooScreenSide(int slot, out bool onLeft)
+    {
+        onLeft = false;
+        if (layoutCamera == null || generated == null || iglooPositions == null || iglooOutline == null
+            || slot < 0 || slot >= iglooPositions.Length)
+            return null;
+        float left = float.MaxValue, right = float.MinValue, bottom = float.MaxValue, top = float.MinValue;
+        foreach (Vector2 point in iglooOutline)
+        {
+            left = Mathf.Min(left, point.x);
+            right = Mathf.Max(right, point.x);
+            bottom = Mathf.Min(bottom, point.y);
+            top = Mathf.Max(top, point.y);
+        }
+        Vector2 middle = Vector2.zero;
+        foreach (Vector2 position in iglooPositions)
+            middle += position;
+        middle /= iglooPositions.Length;
+        onLeft = iglooPositions[slot].x + domeCenter.x > middle.x;
+        var local = new Vector2(onLeft ? left : right, (bottom + top) * 0.5f);
+        return layoutCamera.WorldToScreenPoint(generated.TransformPoint(iglooPositions[slot] + local));
+    }
+
+    // Detective result (user requirement): once the local Detective's clip at its target is over, the two roles
+    // it saw show beside that igloo (GameHudController) until morning (ClearNightMarks).
+    public int DetectiveTarget { get; private set; } = -1;
+    public DealtRole[] DetectiveRoles { get; private set; }
+
+    public void ShowDetectiveResult(int target, DealtRole[] roles)
+    {
+        if (target < 0 || target >= runners.Count || roles == null || roles.Length != 2)
+            return;
+        DetectiveTarget = target;
+        DetectiveRoles = roles;
+    }
+
     private void RefreshTargetMarks()
     {
         if (chosenTarget != -1 && !CanTarget(chosenTarget))
@@ -1108,6 +1146,42 @@ public sealed class GameLayout : MonoBehaviour
         RefreshVoteBadges();
     }
 
+    // A voter's current choice for the live vote table: a slot, MatchFlowService.SkipVote or NoVote.
+    public int VoteOf(int voter) => skips.Contains(voter) ? MatchFlowService.SkipVote
+        : votes.TryGetValue(voter, out int target) ? target : MatchFlowService.NoVote;
+
+    // Applies a VoteOf value for `voter` (the live vote table from the host).
+    public void ApplyVote(int voter, int value)
+    {
+        if (value == VoteOf(voter))
+            return;
+        if (value == MatchFlowService.SkipVote)
+            SetSkip(voter, true);
+        else
+        {
+            SetSkip(voter, false);
+            CastVote(voter, value >= 0 ? value : -1);
+        }
+    }
+
+    // A player who left a live match: its penguin and name disappear, and it is out like a voted-out one.
+    public void RemovePlayer(int slot)
+    {
+        if (slot < 0 || slot >= runners.Count || runners[slot] == null || runners[slot].Gone)
+            return;
+        runners[slot].MarkGone();
+        runners[slot].gameObject.SetActive(false);
+        if (slot < nameLabels.Count && nameLabels[slot] != null)
+            nameLabels[slot].gameObject.SetActive(false);
+        votes.Remove(slot);
+        skips.Remove(slot);
+        comeOutWhenHome.Remove(slot);
+        if (chosenTarget == slot)
+            chosenTarget = -1;
+        RefreshTargetMarks();
+        RefreshVoteBadges();
+    }
+
     public int VoteCount(int slot)
     {
         int count = 0;
@@ -1221,6 +1295,8 @@ public sealed class GameLayout : MonoBehaviour
     // clock calls it when morning comes.
     public void ClearNightMarks()
     {
+        DetectiveTarget = -1;
+        DetectiveRoles = null;
         ambushes.Clear();
         pendingStarts.Clear();
         cueFreeAt.Clear();

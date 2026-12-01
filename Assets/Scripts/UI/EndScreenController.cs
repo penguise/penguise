@@ -7,8 +7,9 @@ using UnityEngine.UIElements;
 // the winners' penguins (real character art in their outfit colors) on spotlights in their sides' colors,
 // and every player's real role (hidden or framed ones included; a Fool with the role it believed), how it
 // left the game and whether it won. It waits until the last faint or jump and its role reveal are over
-// (at most MaxWait). Local preview only: Play again rebuilds the layout and restarts the match clock; a
-// live match will return to the lobby instead. Follows the day-night tint like the role dialog.
+// (at most MaxWait). Local preview: Play again rebuilds the layout and restarts the match clock. Live match:
+// the host's key sends everyone back to the lobby (RoomSessionManager.ReturnToLobby); the others' key waits
+// for the host, disabled. Follows the day-night tint like the role dialog.
 [RequireComponent(typeof(PanelRenderer))]
 public sealed class EndScreenController : MonoBehaviour
 {
@@ -75,8 +76,8 @@ public sealed class EndScreenController : MonoBehaviour
             card.Insert(0, snow);
         }
         rolesTitle.SetBinding(nameof(Label.text), new LocalizedString(TableName, "end.roles"));
-        again.SetBinding(nameof(Button.text), new LocalizedString(TableName, "end.again"));
         again.clicked += OnAgain;
+        RefreshAgain();
         tint.SetRoots(card);
         if (showing && timeline != null && timeline.Match != null)
             Fill();
@@ -123,9 +124,32 @@ public sealed class EndScreenController : MonoBehaviour
         return true;
     }
 
+    private static RoomSessionManager LiveRoom
+    {
+        get
+        {
+            var manager = RoomSessionManager.Instance;
+            return manager != null && manager.Profiles.IsConnected && manager.Profiles.Roster.IsLocked ? manager : null;
+        }
+    }
+
+    private bool returning;
+
+    // Play again (local preview), Back to lobby (live host) or Waiting for the host (live, others).
+    private void RefreshAgain()
+    {
+        var room = LiveRoom;
+        bool host = room != null && room.ActiveSession != null && room.ActiveSession.IsHost;
+        string key = room == null ? "end.again" : host ? "end.lobby" : "end.waiting_host";
+        again.SetBinding(nameof(Button.text), new LocalizedString(TableName, key));
+        again.SetEnabled(room == null || host && !returning);
+    }
+
     private void Show()
     {
         showing = true;
+        returning = false;
+        RefreshAgain();
         Fill();
         screen.RemoveFromClassList(HiddenClass);
     }
@@ -138,6 +162,25 @@ public sealed class EndScreenController : MonoBehaviour
 
     private void OnAgain()
     {
+        var room = LiveRoom;
+        if (room != null)
+        {
+            if (returning || room.ActiveSession == null || !room.ActiveSession.IsHost)
+                return;
+            returning = true;
+            RefreshAgain();
+            try
+            {
+                room.ReturnToLobby();
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception, this);
+                returning = false;
+                RefreshAgain();
+            }
+            return;
+        }
         Hide();
         if (layout != null)
             layout.Rebuild();
@@ -282,6 +325,7 @@ public sealed class EndScreenController : MonoBehaviour
         OutCause.Poison => "poison",
         OutCause.Hunger => "hunger",
         OutCause.Vote => "vote",
+        OutCause.Left => "left",
         _ => "in",
     };
 }

@@ -2,7 +2,8 @@ using System;
 
 // Night resolution checks (Editor): match start state, fishing and eating, hunger, poisoned fish at home,
 // poison clearing at morning, out players left alone, the catch odds, every role and their interactions
-// (RoleNights), and the day vote and win conditions (VoteAndWin).
+// (RoleNights), the day vote and win conditions (VoteAndWin), and what each player is sent of a night in a live
+// match (Views: NightPlayback.ViewFor and the MatchFlowService encoding).
 public static class NightChecks
 {
     public static string Run()
@@ -172,6 +173,7 @@ public static class NightChecks
 
         RoleNights(Check);
         VoteAndWin(Check);
+        Views(Check);
 
         bool threw = false;
         try { NightResolver.Resolve(new MatchState(roles), Same(3, NightChoice.Home), random); }
@@ -587,4 +589,71 @@ public static class NightChecks
             choices[i] = choice;
         return choices;
     }
+
+    // A live client gets only its own view of the night, and it survives the trip over the network.
+    private static void Views(Action<bool, string> Check)
+    {
+        var random = new Random(77);
+        const MatchRole Det = MatchRole.Detective, Look = MatchRole.Lookout, Doc = MatchRole.Doctor,
+            Trap = MatchRole.Trapper;
+        MatchState s = Match(R(Trap), R(Det), R(Look), R(Doc));
+        NightResult r = Night(s, random, U(2), U(2), H, U(2));
+        NightResult trapper = NightPlayback.ViewFor(r, 0, random);
+        Check(trapper.Players[0].TookPart && !trapper.Players[1].TookPart && !trapper.Players[2].TookPart
+            && !trapper.Players[3].TookPart, "A view holds only its own outcome");
+        Check(trapper.Visits.Count == 2 && trapper.Visits.TrueForAll(v => v.Target == 2 && v.Blocked == BlockReason.Trapped),
+            "The Trapper sees who slipped on its peel");
+        NightResult owner = NightPlayback.ViewFor(r, 2, random);
+        Check(owner.Visits.Count == 3 && owner.Visits.TrueForAll(v => v.Target == 2), "The owner sees every visit to its igloo");
+        NightResult slipped = NightPlayback.ViewFor(r, 1, random);
+        Check(slipped.Players[1].Blocked == BlockReason.Trapped && slipped.Visits.Count == 0,
+            "A slipper sees its own slip and no one else's visit");
+        Check(slipped.Players[1].FishAfter == 0 && slipped.Players[1].Meal == Meal.None,
+            "Fish and meals wait for the morning");
+
+        // A Fool never learns it: no Fake, and a made-up catch is one ordinary slip.
+        bool fakeCatch = false;
+        for (int run = 0; run < 200 && !fakeCatch; run++)
+        {
+            s = Match(new DealtRole(MatchRole.Fool, false, Trap, false), R(Det), R(Look), R(Doc));
+            r = Night(s, random, U(2), H, H, H);
+            NightResult fool = NightPlayback.ViewFor(r, 0, random);
+            Check(!fool.Players[0].Fake && !fool.Visits.Exists(v => v.Fake), "A Fool's view has no Fake");
+            if (r.Players[0].Success)
+            {
+                fakeCatch = true;
+                Check(fool.Visits.Count == 1 && fool.Visits[0].Target == 2 && fool.Visits[0].Visitor is 1 or 3
+                    && fool.Visits[0].Blocked == BlockReason.Trapped, "A Fool's made-up catch is one slip by another player");
+            }
+        }
+        Check(fakeCatch, "A Fool Trapper sometimes makes up a catch");
+
+        // The encoding keeps everything a view holds.
+        s = Match(R(Look), R(Det), R(Watch(), true), R(Doc), R(Det));
+        r = Night(s, random, U(3), U(0), U(3), H, U(3));
+        foreach (int local in new[] { 0, 1, 3 })
+        {
+            NightResult view = NightPlayback.ViewFor(r, local, random);
+            NightResult back;
+            using (var writer = new Unity.Netcode.FastBufferWriter(1024, Unity.Collections.Allocator.Temp))
+            {
+                MatchFlowService.WriteNight(writer, view);
+                using var reader = new Unity.Netcode.FastBufferReader(writer, Unity.Collections.Allocator.Temp);
+                back = MatchFlowService.ReadNight(reader);
+            }
+            NightOutcome a = view.Players[local], b = back.Players[local];
+            Check(back.Night == view.Night && back.Players.Length == view.Players.Length && b.TookPart
+                && a.Act == b.Act && a.Target == b.Target && a.Blocked == b.Blocked && a.KeptHome == b.KeptHome
+                && a.Fishing == b.Fishing && a.TrackedTo == b.TrackedTo
+                && string.Join(",", a.Visitors ?? Array.Empty<Sighting>()) == string.Join(",", b.Visitors ?? Array.Empty<Sighting>())
+                && (a.Visitors == null) == (b.Visitors == null)
+                && (a.Roles == null ? b.Roles == null : b.Roles != null && a.Roles[0].Equals(b.Roles[0]) && a.Roles[1].Equals(b.Roles[1])),
+                $"Player {local}'s own outcome survives the encoding");
+            Check(back.Visits.Count == view.Visits.Count && back.Visits.TrueForAll(v => view.Visits.Exists(w =>
+                w.Visitor == v.Visitor && w.Target == v.Target && w.Act == v.Act && w.Blocked == v.Blocked)),
+                $"Player {local}'s visits survive the encoding");
+        }
+    }
+
+    private static MatchRole Watch() => MatchRole.Watchman;
 }

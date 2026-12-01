@@ -23,15 +23,22 @@ using UnityEngine.Serialization;
 // believes it) and those revealed to everyone. Without a live match (Game opened in the Editor) every slot
 // is dealt here with RoleDeck, remembering the previous deal as the previous match, and the local slot is
 // GameLayout's Play As. An out player's role is revealed (RoleRevealed): a voted-out player once its jump
-// into the ice hole is over, players knocked out at night when morning comes. In a live match reveals come
-// from the host only (the vote and knock-outs are not networked yet).
+// into the ice hole is over, players knocked out at night when morning comes.
+// Live match (MatchFlowService, host-authoritative): the host keeps the MatchState and starts the clock (NGO
+// server time) once every player has loaded Game; every client runs the same steps from it. Clients send
+// their night pick and their vote; the host resolves the night when the role step starts (a short grace for
+// late picks) and sends each player only its own view, then each morning the knock-outs, reveals and the
+// player's own fish; at the end of the day who was voted out; when a side wins, every real role. A client
+// waits for the host at morning (and plays a vote result only once its own day is over), so what it shows
+// never runs ahead of the host. A player who leaves is out (Left). The end screen sends everyone back to the
+// lobby (host).
 // Local preview of the match logic (no live match): a MatchState is kept for the local deal. When the role
 // step starts, the local player's pick and random picks for every other slot (bots, biased toward the
 // local igloo so its cues show) are resolved with NightResolver and played as the local player sees it
 // (NightPlayback); the night's results are logged to the Console. Morning knocks out the night's victims
 // (they come out dizzy and faint) and reveals their roles as resolved (hidden by a Cleaner, disguised by a
-// Framer); the vote's loser is out too, and the match stops when MatchRules finds a winner (logged; no end
-// screen yet). In a live match none of this runs yet (StartNightAction, as before).
+// Framer); the vote's loser is out too, and the match stops when MatchRules finds a winner (logged; the end
+// screen follows). The live host runs the same logic with the players' picks instead of bots.
 public sealed class MatchTimeline : MonoBehaviour
 {
     public enum Step { GetReady, NightFalls, ChooseTarget, UseRole, MorningComes, TalkAndVote, VoteResult }
@@ -55,7 +62,10 @@ public sealed class MatchTimeline : MonoBehaviour
     private const float ResultTo = 41f; // 17:00
 
     private GameLayout layout;
-    private float started = -1f;
+    private float started;
+    // Separate from `started`: a Skip moves `started` back, below zero early in a match (and NGO server time starts
+    // near zero).
+    private bool running;
     private bool wasNight;
     private float hour;
     // After a day ended by Skip: that round's dusk starts from the hour the day had reached.
@@ -67,7 +77,7 @@ public sealed class MatchTimeline : MonoBehaviour
     public int Round { get; private set; }
     public float StepSeconds { get; private set; } = 1f;
     public float SecondsLeft { get; private set; } = 1f;
-    public bool Running => started >= 0f;
+    public bool Running => running;
 
     public static bool IsNight(Step step) => step == Step.NightFalls || step == Step.ChooseTarget || step == Step.UseRole;
 
@@ -89,6 +99,29 @@ public sealed class MatchTimeline : MonoBehaviour
     private const float FaintRevealMaxWait = 15f;
     private MatchRoleService roleService;
 
+    // Live match (null without one): the host's messages, and what this client still waits to show.
+    private MatchFlowService flow;
+    private bool LiveHost => flow != null && flow.IsHost;
+    private bool LiveClient => flow != null && !flow.IsHost;
+    // The clock's time base: NGO server time in a live match (the same on every client), else local time.
+    private float Now => flow != null ? (float)flow.Now : Time.time;
+    // Host: picks made in the last moment of the choice still count (they travel to the host first).
+    private const float ResolveGrace = 0.3f;
+    // Client: how long morning waits for the host's results before it goes on without them.
+    private const float MorningWait = 6f;
+    private int resolvedRound = -1;
+    private bool endSent;
+    private NightResult pendingView;
+    private MatchFlowService.Morning pendingMorning;
+    private float morningWaitSince = -1f;
+    private (int Round, int Slot, RoleReveal Reveal)? pendingVoteResult;
+    private (int Round, int[] Table)? pendingVotes;
+    private MatchFlowService.End pendingEnd;
+    private NightChoice sentChoice;
+    private int sentChoiceRound = -1;
+    private int sentVote = MatchFlowService.NoVote;
+    private int liveShields = PlayerState.ShieldbearerShields;
+
     // Local preview of the match logic (no live match).
     private MatchState match;
     private NightResult lastNight;
@@ -104,13 +137,15 @@ public sealed class MatchTimeline : MonoBehaviour
     public bool RevealsPending => pendingVoteReveals.Count > 0 || pendingFaintReveals.Count > 0;
 
     // The local player's fish at home (local preview), as of the last morning; null when not known.
-    public int? LocalFish => match != null ? shownFish : null;
+    public int? LocalFish => match != null || flow != null ? shownFish : null;
     private int shownFish = FishRules.StartFish;
 
+    // From the match state (local preview, live host); a live client's fish come with the host's morning.
     private void ShowLocalFish()
     {
         int slot = layout != null ? layout.LocalSlot : -1;
-        shownFish = match != null && slot >= 0 && slot < match.Count ? match[slot].Fish : FishRules.StartFish;
+        if (match != null && slot >= 0 && slot < match.Count)
+            shownFish = match[slot].Fish;
     }
 
     private static RoomSessionManager LiveMatch
@@ -127,7 +162,7 @@ public sealed class MatchTimeline : MonoBehaviour
     {
         get
         {
-            if (LiveMatch != null)
+            if (flow != null)
                 return roleService != null ? roleService.LocalRole : null;
             int slot = layout != null ? layout.LocalSlot : -1;
             if (localDeal == null || slot < 0 || slot >= localDeal.Length)
@@ -137,44 +172,261 @@ public sealed class MatchTimeline : MonoBehaviour
     }
 
     // Without a live match: every slot's real role (checks and previews); null in a live match.
-    public IReadOnlyList<DealtRole> LocalDeal => LiveMatch == null ? localDeal : null;
+    public IReadOnlyList<DealtRole> LocalDeal => flow == null ? localDeal : null;
 
     private void Start()
     {
         layout = FindFirstObjectByType<GameLayout>();
         var live = LiveMatch;
-        if (live != null && live.Roles != null)
+        if (live != null && live.Roles != null && live.Flow != null)
         {
             roleService = live.Roles;
             roleService.LocalRoleChanged += OnServiceRoleChanged;
-            roleService.Revealed += OnServiceRevealed;
             roleService.RequestRole();
+            flow = live.Flow;
+            flow.ClockChanged += ApplyClock;
+            flow.NightReceived += OnNightReceived;
+            flow.MorningReceived += OnMorningReceived;
+            flow.VotesReceived += OnVotesReceived;
+            flow.VoteResultReceived += OnVoteResultReceived;
+            flow.PlayerLeft += OnPlayerLeft;
+            flow.EndReceived += OnEndReceived;
+            flow.HostVoteRequested += OnHostVote;
+            flow.RequestSync();
         }
         Restart();
     }
 
     private void OnDestroy()
     {
-        if (roleService == null)
+        if (roleService != null)
+            roleService.LocalRoleChanged -= OnServiceRoleChanged;
+        if (flow == null)
             return;
-        roleService.LocalRoleChanged -= OnServiceRoleChanged;
-        roleService.Revealed -= OnServiceRevealed;
+        flow.ClockChanged -= ApplyClock;
+        flow.NightReceived -= OnNightReceived;
+        flow.MorningReceived -= OnMorningReceived;
+        flow.VotesReceived -= OnVotesReceived;
+        flow.VoteResultReceived -= OnVoteResultReceived;
+        flow.PlayerLeft -= OnPlayerLeft;
+        flow.EndReceived -= OnEndReceived;
+        flow.HostVoteRequested -= OnHostVote;
     }
 
     private void OnServiceRoleChanged() => LocalRoleChanged?.Invoke();
 
-    private void OnServiceRevealed(ulong clientId, DealtRole role)
+    // --- Live match ---
+
+    // Host: the dealt roles (MatchRoleService) in roster order are the match.
+    private void DealLive()
     {
-        var players = LiveMatch?.Profiles.Roster.Players;
-        if (players == null)
-            return;
-        for (int slot = 0; slot < players.Count; slot++)
-            if (players[slot].ClientId == clientId && revealedSlots.Add(slot))
+        var players = RoomSessionManager.Instance.Profiles.Roster.Players;
+        var roles = new DealtRole[players.Count];
+        for (int i = 0; i < roles.Length; i++)
+            if (!roleService.TryGetHostRole(players[i].ClientId, out roles[i]))
             {
-                bool gone = layout != null && slot < layout.Runners.Count && layout.Runners[slot] != null
-                    && layout.Runners[slot].Gone;
-                RoleRevealed?.Invoke(slot, role, gone ? RevealKind.VotedOut : RevealKind.Fainted);
+                Debug.LogError($"[Match] No dealt role for player {i + 1}; the match cannot start.", this);
+                return;
             }
+        localDeal = roles;
+        match = new MatchState(roles);
+        ShowLocalFish();
+    }
+
+    // The host's clock (also the host's own, through SetClock): when the match started and any Skip shift.
+    private void ApplyClock()
+    {
+        if (flow == null || !flow.Clock.HasValue || Winner != MatchWinner.None)
+            return;
+        MatchFlowService.ClockState clock = flow.Clock.Value;
+        started = (float)clock.Started;
+        running = true;
+        skippedDuskRound = clock.SkippedRound;
+        skippedDuskFrom = clock.SkippedFrom;
+    }
+
+    private void OnNightReceived(NightResult view) => pendingView = view;
+
+    private void OnMorningReceived(MatchFlowService.Morning morning) => pendingMorning = morning;
+
+    private void OnVotesReceived(int round, int[] table) => pendingVotes = (round, table);
+
+    private void OnVoteResultReceived(int round, int slot, RoleReveal reveal) => pendingVoteResult = (round, slot, reveal);
+
+    private void OnEndReceived(MatchFlowService.End end) => pendingEnd = end;
+
+    // Host: a player left (it is out); client: the host says so.
+    private void OnPlayerLeft(int slot)
+    {
+        if (layout == null || Winner != MatchWinner.None)
+            return;
+        if (LiveHost)
+        {
+            if (match == null || slot < 0 || slot >= match.Count || !match[slot].IsIn)
+                return;
+            match[slot].Out = OutCause.Left;
+            Debug.Log($"[Match] Left: {Name(slot)}.", this);
+            flow.SendLeft(slot);
+            layout.RemovePlayer(slot);
+            CheckWinner();
+            SendEndIfOver();
+        }
+        else
+            layout.RemovePlayer(slot);
+    }
+
+    // Host: a player's vote, Skip or neither (its own included); applied, then the table goes to everyone.
+    private void OnHostVote(int slot, int value)
+    {
+        if (layout == null || !layout.Voting || layout.IsOut(slot))
+            return;
+        if (value >= 0 && !layout.CanVote(slot, value))
+            return;
+        layout.ApplyVote(slot, value);
+        var table = new int[layout.Runners.Count];
+        for (int i = 0; i < table.Length; i++)
+            table[i] = layout.VoteOf(i);
+        flow.SendVotes(Round, table);
+    }
+
+    // Host: the morning for every other player (its own fish and shields; knock-outs and reveals for all).
+    private void SendMorning()
+    {
+        if (match == null || lastNight == null)
+            return;
+        int local = layout.LocalSlot;
+        for (int slot = 0; slot < match.Count; slot++)
+            if (slot != local)
+                flow.SendMorning(slot, new MatchFlowService.Morning
+                {
+                    Round = Round, Fish = match[slot].Fish, ShieldsLeft = match[slot].ShieldsLeft,
+                    KnockedOut = lastNight.KnockedOut, Reveals = lastNight.Reveals,
+                });
+    }
+
+    // Client: the host's morning for this round (or nothing, after waiting MorningWait).
+    private bool MorningReady()
+    {
+        if (pendingMorning != null && pendingMorning.Round == Round)
+            return true;
+        if (morningWaitSince < 0f)
+            morningWaitSince = Time.time;
+        return Time.time - morningWaitSince >= MorningWait;
+    }
+
+    private void TakeMorning()
+    {
+        MatchFlowService.Morning morning = pendingMorning;
+        pendingMorning = null;
+        morningWaitSince = -1f;
+        if (morning == null || morning.Round != Round)
+            return;
+        lastNight = new NightResult
+        {
+            Night = morning.Round, Players = Array.Empty<NightOutcome>(),
+            KnockedOut = morning.KnockedOut, Reveals = morning.Reveals,
+        };
+        shownFish = morning.Fish;
+        liveShields = morning.ShieldsLeft;
+    }
+
+    private void SendEndIfOver()
+    {
+        if (!LiveHost || endSent || Winner == MatchWinner.None || match == null)
+            return;
+        endSent = true;
+        flow.SendEnd(Winner, match);
+    }
+
+    // Client: the end, once what came before it (morning, the vote result) has been shown.
+    private void ApplyEnd()
+    {
+        MatchFlowService.End end = pendingEnd;
+        pendingEnd = null;
+        match = new MatchState(end.Roles);
+        for (int i = 0; i < match.Count; i++)
+            match[i].Out = end.Out[i];
+        Winner = end.Winner;
+        running = false;
+        EndedAt = Time.time;
+        if (layout.ChoosingTarget)
+            layout.EndTargetChoice();
+        if (layout.Voting)
+            layout.EndVote();
+        Debug.Log($"[Match] Over: {Winner}.", this);
+    }
+
+    // Live: the local pick goes to the host whenever it changes (the latest one counts), and so does the vote.
+    private void SendLocalPicks()
+    {
+        int local = layout.LocalSlot;
+        if (local < 0)
+            return;
+        if (layout.ChoosingTarget)
+        {
+            NightChoice choice = LocalChoice(local);
+            if (sentChoiceRound != Round || choice.Plan != sentChoice.Plan || choice.Target != sentChoice.Target)
+            {
+                sentChoiceRound = Round;
+                sentChoice = choice;
+                flow.SendChoice(Round, choice);
+            }
+        }
+        if (layout.Voting)
+        {
+            int vote = layout.VoteOf(local);
+            if (vote != sentVote)
+            {
+                sentVote = vote;
+                flow.SendVote(Round, vote);
+            }
+        }
+    }
+
+    // Client: what arrived from the host, each once its own clock has reached it.
+    private void ShowHostResults()
+    {
+        if (pendingView != null)
+        {
+            if (CurrentStep == Step.UseRole)
+            {
+                NightPlayback.Play(layout, pendingView, layout.LocalSlot);
+                pendingView = null;
+            }
+            else if (!IsNight(CurrentStep))
+                pendingView = null;
+        }
+        if (pendingVotes is { } votes && layout.Voting && votes.Round == Round)
+        {
+            pendingVotes = null;
+            int local = layout.LocalSlot;
+            for (int i = 0; i < votes.Table.Length && i < layout.Runners.Count; i++)
+                if (i != local)
+                    layout.ApplyVote(i, votes.Table[i]);
+        }
+        if (pendingVoteResult is { } result && !layout.Voting
+            && (Round > result.Round || Round == result.Round && CurrentStep == Step.VoteResult))
+        {
+            pendingVoteResult = null;
+            if (result.Slot >= 0 && !layout.IsOut(result.Slot))
+            {
+                voteReveals[result.Slot] = result.Reveal;
+                ShowVotedOut(result.Slot);
+            }
+        }
+    }
+
+    // The voted-out penguin jumps into the ice hole (its role shows after the jump); one that cannot (busy)
+    // just leaves the ice, its role shown at once.
+    private void ShowVotedOut(int slot)
+    {
+        if (layout.Eliminate(slot))
+            pendingVoteReveals.Add(slot);
+        else
+        {
+            layout.RemovePlayer(slot);
+            RevealLocally(slot, RevealKind.VotedOut);
+        }
     }
 
     // No live match: deals every slot here, with the previous deal as each slot's previous match. Waits for
@@ -215,23 +467,13 @@ public sealed class MatchTimeline : MonoBehaviour
         return new DealtRole(MatchRole.Fool, false, belief.Role, belief.TraitorForm);
     }
 
-    // A live match's own clip until the live night is resolved: the local role's (a knock-out when a red
-    // traitor picked that), the Tracker trail to the next igloo as a preview.
-    private GameLayout.NightAction LiveClip()
-    {
-        DealtRole? role = LocalRole;
-        if (!role.HasValue)
-            return GameLayout.NightAction.KnockOut;
-        NightPlan plan = layout.ChosenKnockOut ? NightPlan.KnockOut : NightPlan.Role;
-        return NightPlayback.Clip(NightResolver.ActOf(role.Value, plan), GameLayout.TrackNextIgloo);
-    }
-
     [ContextMenu("Restart")]
     public void Restart()
     {
         if (!Application.isPlaying)
             return;
-        started = Time.time;
+        started = Now;
+        running = flow == null;
         wasNight = false;
         skippedDuskRound = -1;
         MatchNumber++;
@@ -244,7 +486,23 @@ public sealed class MatchTimeline : MonoBehaviour
         voteReveals.Clear();
         Winner = MatchWinner.None;
         EndedAt = -1f;
-        localDealPending = LiveMatch == null;
+        localDealPending = flow == null;
+        resolvedRound = -1;
+        endSent = false;
+        pendingView = null;
+        pendingMorning = null;
+        morningWaitSince = -1f;
+        pendingVoteResult = null;
+        pendingVotes = null;
+        pendingEnd = null;
+        sentChoiceRound = -1;
+        sentVote = MatchFlowService.NoVote;
+        shownFish = FishRules.StartFish;
+        liveShields = PlayerState.ShieldbearerShields;
+        if (LiveHost)
+            DealLive();
+        // A live clock already known (sent before Game was ready) applies at once.
+        ApplyClock();
         if (layout != null && layout.ChoosingTarget)
             layout.EndTargetChoice();
         if (layout != null && layout.Voting)
@@ -252,20 +510,26 @@ public sealed class MatchTimeline : MonoBehaviour
         // The match owns the penguins: everyone gathers on their slot around the ice.
         if (layout != null)
             layout.EndRunPreview();
-        Tick();
+        if (Running)
+            Tick();
     }
 
     private void Update()
     {
+        // Live host: the clock starts once every player has loaded Game.
+        if (LiveHost && !Running && Winner == MatchWinner.None && match != null && flow.AllLoaded && !flow.Clock.HasValue)
+            flow.SetClock(new MatchFlowService.ClockState(flow.Now, -1, 0f));
         if (Running)
             Tick();
         else if (Winner != MatchWinner.None && layout != null)
             RevealFinishedJumps();
+        if (LiveClient && pendingEnd != null && layout != null && pendingMorning == null && pendingVoteResult == null)
+            ApplyEnd();
     }
 
     private void Tick()
     {
-        float t = Time.time - started;
+        float t = Now - started;
         if (t < getReadySeconds)
         {
             Set(Step.GetReady, 0, getReadySeconds, t);
@@ -313,7 +577,7 @@ public sealed class MatchTimeline : MonoBehaviour
         if (layout == null)
             return;
         // Test Role changed in the Inspector: a new match with it.
-        if (match != null && LiveMatch == null && layout.TestRole != dealtTestRole)
+        if (match != null && flow == null && layout.TestRole != dealtTestRole)
         {
             layout.Rebuild();
             Restart();
@@ -324,48 +588,83 @@ public sealed class MatchTimeline : MonoBehaviour
             localDealPending = false;
             LocalRoleChanged?.Invoke();
         }
-        if (CurrentStep == Step.TalkAndVote && layout.Voting && layout.EveryoneSkipped)
+        if (CurrentStep == Step.TalkAndVote && layout.Voting && layout.EveryoneSkipped && !LiveClient)
         {
-            // Everyone skipped: jump past the rest of the day and the vote result, straight into dusk.
+            // Everyone skipped: jump past the rest of the day and the vote result, straight into dusk (a live
+            // host tells every client).
             skippedDuskRound = Round + 1;
             skippedDuskFrom = hour - 24f;
             started -= SecondsLeft + voteResultSeconds;
+            if (LiveHost)
+                flow.SetClock(new MatchFlowService.ClockState(started, skippedDuskRound, skippedDuskFrom));
             Tick();
             return;
         }
         layout.TimeOfDay = hour;
         bool isNight = IsNight(CurrentStep);
-        if (isNight != wasNight)
+        // A live client's morning waits for the host's results (who was knocked out must lie down, not run out).
+        if (isNight != wasNight && (isNight || !LiveClient || MorningReady()))
         {
             wasNight = isNight;
             if (isNight)
                 layout.RunAllIntoIgloos();
             else
             {
+                if (LiveHost)
+                    SendMorning();
+                if (LiveClient)
+                    TakeMorning();
                 layout.ClearNightMarks();
                 Morning();
                 layout.RunAllOutOfIgloos();
                 RevealKnockedOut();
                 CheckWinner();
+                SendEndIfOver();
             }
         }
         bool voting = CurrentStep == Step.TalkAndVote;
         if (voting != layout.Voting)
         {
             if (voting)
+            {
                 layout.BeginVote();
+                sentVote = MatchFlowService.NoVote;
+                if (LiveHost)
+                    flow.VotingRound = Round;
+            }
+            else if (LiveClient)
+                layout.EndVote();
             else
             {
                 // Strictly more votes than Skip and than anyone else: voted out, it jumps into the ice hole;
                 // otherwise (a tie, Skip level or ahead, or everyone skipped) nobody.
                 int voted = layout.VoteWinner();
                 layout.EndVote();
-                if (voted >= 0 && layout.Eliminate(voted))
+                if (LiveHost)
+                    flow.VotingRound = -1;
+                if (voted >= 0 && !layout.IsOut(voted))
                 {
-                    pendingVoteReveals.Add(voted);
                     VotedOut(voted);
+                    if (LiveHost)
+                        flow.SendVoteResult(Round, voted, voteReveals.TryGetValue(voted, out RoleReveal shown)
+                            ? shown : MatchRules.Reveal(match, voted, false, random));
+                    ShowVotedOut(voted);
                 }
+                else if (LiveHost)
+                    flow.SendVoteResult(Round, -1, default);
+                SendEndIfOver();
             }
+        }
+        if (flow != null)
+            SendLocalPicks();
+        if (LiveClient)
+            ShowHostResults();
+        // The night is resolved once the role step starts (live: after a short grace for late picks).
+        if (!LiveClient && match != null && CurrentStep == Step.UseRole && resolvedRound != Round
+            && (flow == null || StepSeconds - SecondsLeft >= ResolveGrace))
+        {
+            resolvedRound = Round;
+            ResolveNight();
         }
         RevealFinishedJumps();
         bool choosing = CurrentStep == Step.ChooseTarget;
@@ -377,19 +676,15 @@ public sealed class MatchTimeline : MonoBehaviour
                 DealtRole? role = LocalRole;
                 int self = layout.LocalSlot;
                 bool shieldbearer = role is { Role: MatchRole.Shieldbearer };
-                bool shieldsLeft = match == null || self < 0 || self >= match.Count || match[self].ShieldsLeft > 0;
+                bool shieldsLeft = ShieldsLeft(self) > 0;
                 layout.BeginTargetChoice(role is { TraitorForm: true }, shieldbearer, shieldsLeft);
             }
             else
             {
+                // The last pick goes to the host before the choice closes (live).
+                if (flow != null)
+                    SendLocalPicks();
                 layout.EndTargetChoice();
-                if (CurrentStep == Step.UseRole)
-                {
-                    if (match != null && LiveMatch == null)
-                        ResolveNight();
-                    else
-                        layout.StartNightAction(LiveClip());
-                }
             }
         }
     }
@@ -435,19 +730,24 @@ public sealed class MatchTimeline : MonoBehaviour
         }
         for (int slot = 0; slot < layout.Runners.Count; slot++)
             if (layout.Runners[slot] != null && layout.Runners[slot].KnockedOut && !layout.Runners[slot].Gone
-                && LiveMatch == null && localDeal != null && slot < localDeal.Length && revealedSlots.Add(slot))
+                && flow == null && localDeal != null && slot < localDeal.Length && revealedSlots.Add(slot))
                 pendingFaintReveals.Add((slot, new DealtRole(localDeal[slot].Role, localDeal[slot].TraitorForm), Time.time));
     }
 
-    // Without a live match the role is known here (a voted-out player's as the vote showed it, a Framer's
-    // traitor role when framed); a live match waits for the host's reveal.
+    // A voted-out player's role as the vote showed it (a Framer's traitor role when framed; a live client has it
+    // from the host), else the real one where it is known (local preview, live host).
     private void RevealLocally(int slot, RevealKind kind)
     {
-        if (LiveMatch != null || localDeal == null || slot < 0 || slot >= localDeal.Length || !revealedSlots.Add(slot))
+        if (slot < 0 || revealedSlots.Contains(slot))
             return;
-        DealtRole real = localDeal[slot];
-        DealtRole shown = voteReveals.TryGetValue(slot, out RoleReveal reveal) ? reveal.Shown
-            : new DealtRole(real.Role, real.TraitorForm);
+        DealtRole shown;
+        if (voteReveals.TryGetValue(slot, out RoleReveal reveal))
+            shown = reveal.Shown;
+        else if (localDeal != null && slot < localDeal.Length && !LiveClient)
+            shown = new DealtRole(localDeal[slot].Role, localDeal[slot].TraitorForm);
+        else
+            return;
+        revealedSlots.Add(slot);
         RoleRevealed?.Invoke(slot, shown, kind);
     }
 
@@ -458,13 +758,24 @@ public sealed class MatchTimeline : MonoBehaviour
         int local = layout.LocalSlot;
         var choices = new NightChoice[match.Count];
         for (int i = 0; i < choices.Length; i++)
-            choices[i] = i == local ? LocalChoice(local) : BotChoice(i, local);
+            choices[i] = i == local ? LocalChoice(local) : flow != null ? flow.ChoiceOf(i, Round) : BotChoice(i, local);
         lastNight = NightResolver.Resolve(match, choices, random);
         framedForVote.Clear();
         framedForVote.AddRange(lastNight.Framed);
-        LogNight(lastNight, choices);
-        NightPlayback.Play(layout, lastNight, local);
+        // A live host's log would show every role (a browser console too): Editor only.
+        if (flow == null || Application.isEditor)
+            LogNight(lastNight, choices);
+        // Every player sees only its own view (a live client gets it from here).
+        if (flow != null)
+            for (int i = 0; i < match.Count; i++)
+                if (i != local)
+                    flow.SendNight(i, NightPlayback.ViewFor(lastNight, i, random));
+        NightPlayback.Play(layout, NightPlayback.ViewFor(lastNight, local, random), local);
     }
+
+    // Shields the local Shieldbearer has left (the match state, or a live client's last morning).
+    private int ShieldsLeft(int slot) => match != null && slot >= 0 && slot < match.Count ? match[slot].ShieldsLeft
+        : LiveClient ? liveShields : PlayerState.ShieldbearerShields;
 
     // The local pick: the ice hole fishes, an igloo uses the role (the Shieldbearer shields its own igloo, a red
     // traitor knocks out when it picked that in the igloo's menu), no pick stays home.
@@ -475,9 +786,14 @@ public sealed class MatchTimeline : MonoBehaviour
             return NightChoice.Fishing;
         if (pick < 0)
             return NightChoice.Home;
-        DealtRole role = match[local].Role;
+        // The role as the player sees it (a live client knows no other; a Fool acts as its believed role and the
+        // host resolves it as the Fool).
+        DealtRole? seen = match != null && local < match.Count ? match[local].Role : LocalRole;
+        if (!seen.HasValue)
+            return NightChoice.Home;
+        DealtRole role = seen.Value;
         if (role.Role == MatchRole.Shieldbearer)
-            return pick == local && match[local].ShieldsLeft > 0 ? NightChoice.UseRole(local) : NightChoice.Home;
+            return pick == local && ShieldsLeft(local) > 0 ? NightChoice.UseRole(local) : NightChoice.Home;
         return role.TraitorForm && layout.ChosenKnockOut ? NightChoice.KnockOut(pick) : NightChoice.UseRole(pick);
     }
 
@@ -522,7 +838,8 @@ public sealed class MatchTimeline : MonoBehaviour
             return;
         match[slot].Out = OutCause.Vote;
         voteReveals[slot] = MatchRules.Reveal(match, slot, framedForVote.Contains(slot), random);
-        Debug.Log($"[Match] Voted out: {Name(slot)} ({voteReveals[slot]}).", this);
+        if (flow == null || Application.isEditor)
+            Debug.Log($"[Match] Voted out: {Name(slot)} ({voteReveals[slot]}).", this);
         CheckWinner();
     }
 
@@ -539,8 +856,9 @@ public sealed class MatchTimeline : MonoBehaviour
         for (int i = 0; i < match.Count; i++)
             lines.Append($"\n  {Name(i)}: {match[i].Role}, {(match[i].IsIn ? "in" : "out: " + match[i].Out)}"
                 + (MatchRules.Wins(match, i, Winner) ? ", wins" : ""));
-        Debug.Log(lines.ToString(), this);
-        started = -1f;
+        if (flow == null || Application.isEditor)
+            Debug.Log(lines.ToString(), this);
+        running = false;
         EndedAt = Time.time;
     }
 

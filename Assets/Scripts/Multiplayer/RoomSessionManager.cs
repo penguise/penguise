@@ -21,6 +21,7 @@ public class RoomSessionManager : MonoBehaviour
     public LobbyProfiles Profiles { get; private set; }
     public MatchChat Chat { get; private set; }
     public MatchRoleService Roles { get; private set; }
+    public MatchFlowService Flow { get; private set; }
     public bool CanStartGame => !IsBusy && IsReadyToStart;
 
     // Start eligibility apart from pending room operations, so StartMatchAsync can re-check it
@@ -55,6 +56,12 @@ public class RoomSessionManager : MonoBehaviour
         Roles = GetComponent<MatchRoleService>();
         if (Roles == null)
             Roles = gameObject.AddComponent<MatchRoleService>();
+        Flow = GetComponent<MatchFlowService>();
+        if (Flow == null)
+            Flow = gameObject.AddComponent<MatchFlowService>();
+        var network = GetComponent<NetworkManager>();
+        network.OnServerStarted += OnServerStarted;
+        network.OnServerStopped += OnServerStopped;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -163,6 +170,56 @@ public class RoomSessionManager : MonoBehaviour
         }
     }
 
+    // Host only, after the game ended: every player goes back to the lobby through NGO scene management. Once
+    // the Lobby scene has loaded everywhere the roster unlocks (players who left are dropped) and the room
+    // opens to joins again (OnLoadEventCompleted).
+    public void ReturnToLobby()
+    {
+        var network = GetComponent<NetworkManager>();
+        if (IsBusy || returningToMenu || ActiveSession == null || !ActiveSession.IsHost || !network.IsServer
+            || !Profiles.Roster.IsLocked)
+            throw new InvalidOperationException("Only the host can return a started match to the lobby.");
+        var status = network.SceneManager.LoadScene(LobbyScene, LoadSceneMode.Single);
+        if (status != SceneEventProgressStatus.Started)
+            throw new InvalidOperationException($"Lobby scene loading failed: {status}.");
+    }
+
+    private void OnServerStarted() =>
+        GetComponent<NetworkManager>().SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
+
+    private void OnServerStopped(bool wasHost)
+    {
+        var sceneManager = GetComponent<NetworkManager>().SceneManager;
+        if (sceneManager != null)
+            sceneManager.OnLoadEventCompleted -= OnLoadEventCompleted;
+    }
+
+    private async void OnLoadEventCompleted(string sceneName, LoadSceneMode mode,
+        System.Collections.Generic.List<ulong> completed, System.Collections.Generic.List<ulong> timedOut)
+    {
+        if (sceneName != LobbyScene || !Profiles.Roster.IsLocked || ActiveSession == null || !ActiveSession.IsHost)
+            return;
+        // Back from a match: same as a cancelled start (CancelMatchStart drops players who left meanwhile).
+        Profiles.CancelMatchStart();
+        IsBusy = true;
+        SessionChanged?.Invoke();
+        try
+        {
+            var host = ActiveSession.AsHost();
+            host.IsLocked = false;
+            await host.SavePropertiesAsync();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+        finally
+        {
+            IsBusy = false;
+            SessionChanged?.Invoke();
+        }
+    }
+
     public async Task LeaveRoomAsync()
     {
         if (IsBusy)
@@ -235,6 +292,12 @@ public class RoomSessionManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        var network = GetComponent<NetworkManager>();
+        if (network != null)
+        {
+            network.OnServerStarted -= OnServerStarted;
+            network.OnServerStopped -= OnServerStopped;
+        }
         ClearSession();
         if (Instance == this)
             Instance = null;

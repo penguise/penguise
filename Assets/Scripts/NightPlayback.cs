@@ -17,6 +17,7 @@
 //   on a peel, a Watchman and a bounce off the shield are shown as they are.
 public static class NightPlayback
 {
+    // `result` is the local player's view (ViewFor); a full result plays the same.
     public static void Play(GameLayout layout, NightResult result, int local)
     {
         if (layout == null || result == null || local < 0 || local >= result.Players.Length)
@@ -30,6 +31,64 @@ public static class NightPlayback
             foreach (Sighting sighting in me.Visitors)
                 PlaySighting(layout, sighting, me.Target);
     }
+
+    // What one player may know of a resolved night (a live match sends only this to its client): its own
+    // outcome, without what it must not learn yet (a Fool's Fake, who hit it, its meal and fish: those come in
+    // the morning), the visits to its own igloo, and, as a Trapper, who slipped on its peel. A Fool Trapper's
+    // made-up catch becomes one visit of a random other player, so the client never sees "Fake". Every other
+    // player's outcome is left empty. Play takes the view like a full result.
+    public static NightResult ViewFor(NightResult result, int local, System.Random random)
+    {
+        var view = new NightResult { Night = result.Night, Players = new NightOutcome[result.Players.Length] };
+        if (local < 0 || local >= result.Players.Length)
+            return view;
+        NightOutcome me = result.Players[local];
+        if (me.TookPart)
+        {
+            NightOutcome own = me;
+            own.Fake = false;
+            own.Meal = Meal.None;
+            own.FishBefore = own.FishAfter = 0;
+            own.Hits = KnockCause.None;
+            own.Down = false;
+            own.LastHit = OutCause.None;
+            own.Healed = false;
+            own.KnockedOut = OutCause.None;
+            view.Players[local] = own;
+        }
+        foreach (NightVisit visit in result.Visits)
+            if (visit.Target == local && visit.Visitor != local)
+                view.Visits.Add(Copy(visit));
+        if (me.TookPart && me.Act == NightAct.Trap && me.Blocked == BlockReason.None && me.Target != local)
+        {
+            if (!me.Fake)
+            {
+                foreach (NightVisit visit in result.Visits)
+                    if (visit.Target == me.Target && visit.Blocked == BlockReason.Trapped && visit.Visitor != local)
+                        view.Visits.Add(Copy(visit));
+            }
+            else if (me.Success)
+            {
+                var others = new System.Collections.Generic.List<int>();
+                for (int i = 0; i < result.Players.Length; i++)
+                    if (i != local && i != me.Target && result.Players[i].TookPart)
+                        others.Add(i);
+                if (others.Count > 0)
+                    view.Visits.Add(new NightVisit
+                    {
+                        Visitor = others[random.Next(others.Count)], Target = me.Target, Act = NightAct.None,
+                        Blocked = BlockReason.Trapped,
+                    });
+            }
+        }
+        return view;
+    }
+
+    // A visit as a player may see it (never a Fool's Fake).
+    private static NightVisit Copy(NightVisit visit) => new NightVisit
+    {
+        Visitor = visit.Visitor, Target = visit.Target, Act = visit.Act, Blocked = visit.Blocked,
+    };
 
     // The local penguin's own night; true if it went out.
     private static bool PlayOwn(GameLayout layout, NightOutcome me, int local)
@@ -49,8 +108,33 @@ public static class NightPlayback
             return layout.PlayNightClip(local, me.Target, GameLayout.NightAction.TrapSlip);
         if (me.Blocked == BlockReason.Shield)
             return layout.BounceOffShield(local, me.Target);
-        return layout.PlayNightClip(local, me.Target, Clip(me.Act, me.TrackedTo), me.TrackedTo);
+        bool went = layout.PlayNightClip(local, me.Target, Clip(me.Act, me.TrackedTo), me.TrackedTo);
+        if (went && me.Act == NightAct.Detect && me.Roles is { Length: 2 } roles)
+            ShowDetectiveWhenDone(layout, local, me.Target, roles);
+        return went;
     }
+
+    // The Detective's two roles show beside the checked igloo once its clip there is over (user requirement).
+    private static void ShowDetectiveWhenDone(GameLayout layout, int local, int target, DealtRole[] roles)
+    {
+        PenguinRunner runner = layout.Runners[local];
+        bool acted = false;
+        layout.When(() =>
+        {
+            if (runner == null)
+                return true;
+            if (runner.Current == PenguinRunner.State.Acting)
+                acted = true;
+            return acted && runner.Current != PenguinRunner.State.Acting;
+        }, () =>
+        {
+            layout.ShowDetectiveResult(target, roles);
+            return true;
+        }, DetectiveWait);
+    }
+
+    // How long the Detective's result waits for its clip to end (the whole role step).
+    private const float DetectiveWait = 20f;
 
     // Several visitors to the own igloo (user-approved): in random order, each from its own spot on the
     // hole's rim, setting off VisitorGap apart; an igloo cue inside waits for the one before to end.
@@ -110,26 +194,14 @@ public static class NightPlayback
             or NightAct.Watch;
 
     // The local Trapper sees whoever slips on its peel (a black shape from the ice hole), once it lies there.
+    // A Fool's made-up catch is already one such visit in its view (ViewFor).
     private static void PlayCaught(GameLayout layout, NightResult result, NightOutcome me, int local)
     {
         int igloo = me.Target;
         var caught = new System.Collections.Generic.List<int>();
-        if (!me.Fake)
-        {
-            foreach (NightVisit visit in result.Visits)
-                if (visit.Target == igloo && visit.Blocked == BlockReason.Trapped && visit.Visitor != local)
-                    caught.Add(visit.Visitor);
-        }
-        else if (me.Success)
-        {
-            // A Fool's made-up catch: some other player's penguin, as a shape (who it is never shows).
-            var others = new System.Collections.Generic.List<int>();
-            for (int i = 0; i < result.Players.Length; i++)
-                if (i != local && i != igloo && !layout.IsOut(i))
-                    others.Add(i);
-            if (others.Count > 0)
-                caught.Add(others[UnityEngine.Random.Range(0, others.Count)]);
-        }
+        foreach (NightVisit visit in result.Visits)
+            if (visit.Target == igloo && visit.Blocked == BlockReason.Trapped && visit.Visitor != local)
+                caught.Add(visit.Visitor);
         // One slip after another (each clip slips on the same peel), each from its own spot on the rim.
         for (int k = 0; k < caught.Count; k++)
         {

@@ -79,7 +79,13 @@ public sealed class ChatPanelController : MonoBehaviour
         UpdateSendButton();
     }
 
-    private void Update() => ApplyDayNight();
+    private void Update()
+    {
+        ApplyDayNight();
+        // A player who goes out loses the chat (MatchChat.IsAvailable) without typing anything.
+        if (send != null && input != null)
+            UpdateSendButton();
+    }
 
     // Dims the panel's surfaces with the time of day; nothing at all in full daylight.
     private void ApplyDayNight()

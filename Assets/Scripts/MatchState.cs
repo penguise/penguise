@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 
 // Why a player is out of the match (AGENTS.md, Roles and match rules). Blow, Poison and Hunger happen at
-// night (the player lies at its door); Vote is the jump into the ice hole.
-public enum OutCause : byte { None, Blow, Poison, Hunger, Vote }
+// night (the player lies at its door); Vote is the jump into the ice hole; Left: it left a live match.
+public enum OutCause : byte { None, Blow, Poison, Hunger, Vote, Left }
 
 // Fish and hunger tuning values (AGENTS.md, Fish and hunger: start 3, 75% and the catch amount are to be
 // adjusted by testing).
