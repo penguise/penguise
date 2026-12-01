@@ -184,6 +184,10 @@ public sealed class GameLayout : MonoBehaviour
             RunOutOfIgloo(i);
     }
 
+    // The match flow owns the penguins: turns the Inspector run preview off, so any penguin it sent in
+    // comes back out to its slot.
+    public void EndRunPreview() => runIntoIgloos = false;
+
     // Knocks out the penguin of `slot` for good (see PenguinRunner.KnockOut): it comes out of its igloo
     // dizzy and faints on its slot, or faints at once if it stands there.
     public void KnockOut(int slot)
@@ -422,13 +426,16 @@ public sealed class GameLayout : MonoBehaviour
         return hit;
     }
 
+    // Set while a screen UI window (help, role card) is open: clicks then never reach the world.
+    public static bool WorldInputBlocked { get; set; }
+
     // Play-mode preview input for the Play As slot.
     private void HandleClick()
     {
         if (!Application.isPlaying || playAs < 1 || playAs > runners.Count || layoutCamera == null || generated == null)
             return;
         var pointer = UnityEngine.InputSystem.Pointer.current;
-        if (pointer == null || !pointer.press.wasPressedThisFrame)
+        if (WorldInputBlocked || pointer == null || !pointer.press.wasPressedThisFrame)
             return;
         Vector3 world = layoutCamera.ScreenToWorldPoint(pointer.position.ReadValue());
         Vector2 point = generated.InverseTransformPoint(world);
