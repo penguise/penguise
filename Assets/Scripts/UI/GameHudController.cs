@@ -1,0 +1,216 @@
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UIElements;
+
+// Match HUD (Hud.uxml, instanced in Chat.uxml on the same panel): a phase sign at the top right
+// showing MatchTimeline (get ready, or night/day and its number, the current step, seconds left, and
+// a PhaseClock ring around a sun or a moon) and the local player's card at the top of the left
+// column, above the chat, where it never covers an igloo: one row of penguin badge, role and fish at
+// home as FishSlots (red outlines when the igloo is out of fish), no explanatory text. Roles and fish
+// do not exist yet, so those come from the preview fields; the badge uses the local roster color in
+// a live session.
+[RequireComponent(typeof(PanelRenderer))]
+public sealed class GameHudController : MonoBehaviour
+{
+    public const int MaxFish = 3;
+    private const string TableName = "Game";
+    private const float LowSeconds = 5;
+
+    [Header("Preview (no roles or fish yet)")]
+    [SerializeField] private MatchRole previewRole = MatchRole.Detective;
+    // Watchman, Trapper, Detective, Tracker and Lookout: dealt in their traitor form.
+    [SerializeField] private bool previewTraitorForm;
+    [SerializeField, Range(0, MaxFish)] private int previewFish = 3;
+    [SerializeField] private LobbyColor previewColor = LobbyColor.Red;
+
+    private PanelRenderer panel;
+    private VisualElement hud;
+    private VisualElement phaseSign;
+    private VisualElement selfCard;
+    private Label phaseWord;
+    private Label phaseRound;
+    private Label phaseStep;
+    private Label phaseTime;
+    private Label role;
+    private PhaseClock clock;
+    private readonly FishSlot[] fish = new FishSlot[MaxFish];
+    private VisualElement badgeSlot;
+    private PenguinBadge badge;
+    private LobbyColor badgeColor;
+    private GameLayout layout;
+    private MatchTimeline timeline;
+    private readonly SurfaceTint tint = new SurfaceTint();
+
+    // Last values pushed to the UI; -1/null force the first refresh.
+    private int shownRound = -1;
+    private MatchTimeline.Step shownStep;
+    private bool stepShown;
+    private MatchRole shownRole;
+    private bool roleShown;
+    private int shownFish = -1;
+    private int shownSeconds = -1;
+
+    private void OnEnable()
+    {
+        panel = GetComponent<PanelRenderer>();
+        panel.RegisterUIReloadCallback(OnUIReload);
+    }
+
+    private void OnDisable() => panel.UnregisterUIReloadCallback(OnUIReload);
+
+    private void OnValidate()
+    {
+        // Redraw whatever the Inspector changed.
+        shownRound = -1;
+        stepShown = roleShown = false;
+        shownFish = shownSeconds = -1;
+    }
+
+    private void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    {
+        hud = root.Q<VisualElement>("hud");
+        phaseSign = root.Q<VisualElement>("hud-phase");
+        selfCard = root.Q<VisualElement>("hud-self");
+        phaseWord = root.Q<Label>("hud-phase-word");
+        phaseRound = root.Q<Label>("hud-phase-round");
+        phaseStep = root.Q<Label>("hud-phase-step");
+        phaseTime = root.Q<Label>("hud-phase-time");
+        role = root.Q<Label>("hud-role");
+        var clockSlot = root.Q<VisualElement>("hud-clock-slot");
+        badgeSlot = root.Q<VisualElement>("hud-badge-slot");
+        var fishRow = root.Q<VisualElement>("hud-fish");
+        if (hud == null || phaseSign == null || selfCard == null || phaseWord == null || phaseRound == null
+            || phaseStep == null || phaseTime == null || role == null || clockSlot == null
+            || badgeSlot == null || fishRow == null)
+        {
+            hud = null;
+            Debug.LogError("HUD elements were not found.", this);
+            return;
+        }
+
+        clockSlot.Clear();
+        clock = new PhaseClock();
+        clock.style.flexGrow = 1;
+        clockSlot.Add(clock);
+        fishRow.Clear();
+        for (int i = 0; i < MaxFish; i++)
+        {
+            fish[i] = new FishSlot();
+            fish[i].AddToClassList("hud-fish-slot");
+            fishRow.Add(fish[i]);
+        }
+        if (selfCard.Q<SnowCap>() == null)
+        {
+            var snow = new SnowCap();
+            snow.AddToClassList("hud-snow-cap");
+            selfCard.Add(snow);
+        }
+        badgeSlot.Clear();
+        badge = null;
+
+        tint.SetRoots(phaseSign, selfCard);
+        OnValidate();
+        Refresh();
+    }
+
+    private void Update() => Refresh();
+
+    private void Refresh()
+    {
+        if (hud == null)
+            return;
+
+        if (timeline == null)
+            timeline = FindFirstObjectByType<MatchTimeline>();
+        var step = timeline != null ? timeline.CurrentStep : MatchTimeline.Step.GetReady;
+        bool night = MatchTimeline.IsNight(step);
+        int round = timeline != null ? timeline.Round : 0;
+        if (round != shownRound)
+        {
+            shownRound = round;
+            phaseRound.text = round > 0 ? round.ToString() : string.Empty;
+        }
+        if (!stepShown || step != shownStep)
+        {
+            stepShown = true;
+            shownStep = step;
+            string word = step == MatchTimeline.Step.GetReady ? "hud.get_ready" : night ? "hud.night" : "hud.day";
+            phaseWord.SetBinding(nameof(Label.text), new LocalizedString(TableName, word));
+            phaseStep.SetBinding(nameof(Label.text), new LocalizedString(TableName, StepKey(step)));
+        }
+
+        float total = timeline != null ? timeline.StepSeconds : 1f;
+        float left = timeline != null ? timeline.SecondsLeft : 1f;
+        int seconds = Mathf.CeilToInt(left);
+        // The short dusk and dawn pauses never turn red.
+        bool low = left <= LowSeconds && total > LowSeconds;
+        if (seconds != shownSeconds)
+        {
+            shownSeconds = seconds;
+            phaseTime.text = seconds.ToString();
+            phaseTime.EnableInClassList("hud-phase-time-low", low);
+        }
+        clock.Set(left / total, night, low);
+        // The sign wobbles during the last seconds.
+        float wobble = low ? Mathf.Sin(Time.time * 18f) * 2.5f : 0f;
+        phaseSign.style.rotate = new Rotate(Angle.Degrees(2f + wobble));
+
+        if (!roleShown || previewRole != shownRole)
+        {
+            roleShown = true;
+            shownRole = previewRole;
+            role.SetBinding(nameof(Label.text), new LocalizedString(TableName, "role." + MatchRoles.Key(previewRole)));
+        }
+
+        var color = PlayerColor;
+        if (badge == null || color != badgeColor)
+        {
+            badgeSlot.Clear();
+            badgeColor = color;
+            badge = new PenguinBadge(GameLayout.PlayerColor(color));
+            badge.style.flexGrow = 1;
+            badgeSlot.Add(badge);
+        }
+
+        if (previewFish != shownFish)
+        {
+            shownFish = previewFish;
+            for (int i = 0; i < MaxFish; i++)
+                fish[i].Set(i < previewFish, previewFish == 0);
+        }
+
+        ApplyDayNight();
+    }
+
+    // The local player's role as they see it (a Fool would see its believed role) and its form.
+    public MatchRole Role => previewRole;
+    public bool TraitorForm => previewTraitorForm && MatchRoles.HasTraitorForm(previewRole);
+    public LobbyColor PlayerColor => LocalColor();
+
+    private LobbyColor LocalColor()
+    {
+        var manager = Application.isPlaying ? RoomSessionManager.Instance : null;
+        if (manager != null && manager.Profiles.IsConnected
+            && manager.Profiles.Roster.TryGet(manager.Profiles.LocalClientId, out var self))
+            return self.Color;
+        return previewColor;
+    }
+
+    private static string StepKey(MatchTimeline.Step step) => step switch
+    {
+        MatchTimeline.Step.GetReady => "hud.step.see_role",
+        MatchTimeline.Step.NightFalls => "hud.step.night_falls",
+        MatchTimeline.Step.ChooseTarget => "hud.step.choose_target",
+        MatchTimeline.Step.UseRole => "hud.step.use_role",
+        MatchTimeline.Step.MorningComes => "hud.step.morning_comes",
+        _ => "hud.step.talk_vote",
+    };
+
+    // Same dimming as the chat panel (DayNightCycle.InterfaceTint): surfaces only, text keeps its color.
+    private void ApplyDayNight()
+    {
+        if (layout == null)
+            layout = FindFirstObjectByType<GameLayout>();
+        tint.Apply(layout != null ? layout.TimeOfDay : DayNightCycle.Noon);
+    }
+}

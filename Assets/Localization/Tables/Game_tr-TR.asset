@@ -46,6 +46,350 @@ MonoBehaviour:
     m_Localized: "Sohbet \u015Fu an kullan\u0131lam\u0131yor."
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187200
+    m_Localized: Gün
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187201
+    m_Localized: Gece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187202
+    m_Localized: Rolünü öğren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187205
+    m_Localized: Hedef seç
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187206
+    m_Localized: Rolünü kullan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187210
+    m_Localized: Doktor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187211
+    m_Localized: Bekçi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187212
+    m_Localized: Tuzakçı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187213
+    m_Localized: Dedektif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187214
+    m_Localized: Takipçi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187215
+    m_Localized: Gözcü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187216
+    m_Localized: Temizlikçi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187217
+    m_Localized: Suçlayıcı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187218
+    m_Localized: Zehirci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187219
+    m_Localized: Avcı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187220
+    m_Localized: Hırsız
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187300
+    m_Localized: Hazırlık
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187301
+    m_Localized: Gece çöküyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187302
+    m_Localized: Sabah oluyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187303
+    m_Localized: Konuş ve oy ver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187400
+    m_Localized: Deli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187401
+    m_Localized: Kalkancı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187600
+    m_Localized: "Nasıl oynanır"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187601
+    m_Localized: "Genel bakış"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187602
+    m_Localized: "Gece"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187603
+    m_Localized: "Gündüz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187604
+    m_Localized: "Balık"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187605
+    m_Localized: "Roller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187606
+    m_Localized: "Kazanma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187607
+    m_Localized: "Her penguen bir igloda yaşar ve gizli bir rol taşır. Gece iglolar arasında sessiz işler döner; gündüz herkes konuşur ve şüphelendiğini oylar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187608
+    m_Localized: "<b>Taraflar:</b> Masumlar hainleri ve Avcı'yı bulmaya çalışır. Hainler ve Avcı ise aralarına gizlenip oyuncuları teker teker oyundan düşürür."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187609
+    m_Localized: "<b>Gizlilik:</b> Kimse kimsenin rolünü bilmez. Hainler bile birbirini tanımaz, gizli bir sohbetleri de yoktur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187610
+    m_Localized: "<b>Kimse ölmez:</b> Gece saldırıya uğrayan ya da aç kalan penguen bayılır. Bayılan ve oylamayla elenen oyuncu oyun bitene kadar sadece izler; konuşamaz, oy veremez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187611
+    m_Localized: "<b>Turlar:</b> Hazırlıktan sonra gece ve gündüz sırayla gelir, ta ki bir taraf kazanana kadar. Herkes yalan söyleyebilir: öğrendiğini paylaşmak da saklayıp doğru anı beklemek de senin elinde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187612
+    m_Localized: "Gece herkes iglosuna çekilir ve her oyuncu tek bir iş yapar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187613
+    m_Localized: "<b>Seçim (30 sn):</b> Rolünü bir oyuncuya ya da igloya kullan, ya da buz deliğine balık tutmaya git. İkisi birden olmaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187614
+    m_Localized: "<b>Hamle (15 sn):</b> Seçtiğin iş yapılır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187615
+    m_Localized: "<b>Sadece kendini görürsün:</b> Gece ekranda yalnızca kendi pengueninin yolunu görürsün. Biri iglona gelirse kim olduğunu göremezsin, sadece olanı görürsün: iglo sarsılır, lamba söner…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187616
+    m_Localized: "<b>İglonda kalmak:</b> Bekçi seni iglonda tutarsa ya da Tuzakçı'nın muz kabuğuna basarsan o gece rolünü kullanamazsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187617
+    m_Localized: "<b>Kim önce:</b> Herkes aynı anda hareket eder ama sonuç şu sırayla belirlenir: Kalkancı'nın kalkanı, Avcı, Bekçi ve Tuzakçı, hainlerin bayıltması, önce Zehirci sonra Hırsız, balıkçılar, yemek, Doktor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187618
+    m_Localized: "<b>Sabah:</b> Gece bayılanlar kapılarının önünde yatar ve rolleri herkese açıklanır; Temizlikçi gizlemediyse ya da Suçlayıcı değiştirmediyse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187619
+    m_Localized: "Gündüz herkes dışarı çıkar. Konuşmak, dinlemek ve karar vermek için 3 dakikan var."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187620
+    m_Localized: "<b>Konuş:</b> Gece gördüklerini sohbette anlat, başkalarının hikâyesini sorgula. Yalancıyı çelişkileri ele verir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187621
+    m_Localized: "<b>Oy ver:</b> Oyundan çıkmasını istediğin oyuncuya oy ver ya da pas geç."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187622
+    m_Localized: "<b>En çok oyu alan:</b> Buz deliğine atlar ve rolü hemen açıklanır (Suçlayıcı onu seçtiyse hain rolü görünür)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187623
+    m_Localized: "<b>Beraberlik:</b> Kimse elenmez, oyun devam eder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187624
+    m_Localized: "<b>İlk gün:</b> Hazırlıkta oylama yoktur. Rolünü öğren, selamlaş; gece kendiliğinden çöker."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187625
+    m_Localized: "Her penguen her gece 1 balık yer. Balığın biterse açlıktan bayılırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187626
+    m_Localized: "<b>Başlangıç:</b> Herkes iglosunda 3 balıkla başlar (sol üstte). Bir iglo en fazla 3 balık alır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187627
+    m_Localized: "<b>Rol gecesi:</b> Rolünü kullandığın ya da iglonda tutulduğun gece iglondaki balıklardan birini yersin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187628
+    m_Localized: "<b>Balık gecesi:</b> Buz deliğinde çoğu zaman balık tutarsın: birini orada yer, birini iglona getirirsin (+1). Tutamazsan iglondan bir balık yersin (−1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187629
+    m_Localized: "<b>Açlık:</b> İglonda balık kalmadıysa ve balık da tutamazsan bayılırsın. Doktor açlığı iyileştiremez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187630
+    m_Localized: "<b>Zehir:</b> Zehirci iglondaki bir balığı zehirleyebilir; o gece onu yiyen bayılır. Taze tuttuğun balık asla zehirli olmaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187631
+    m_Localized: "<b>Hırsızlık:</b> Hırsız iglondan balık çalabilir. Son balığınsa o gece aç kalırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187632
+    m_Localized: "<b>Blöf:</b> İglon doluyken de balığa çıkabilirsin. Bir şey kazanmazsın ama iyi bir kılıf olabilir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187633
+    m_Localized: "Oyun başında herkese gizlice bir rol verilir. Aynı rol bir oyunda birden fazla kez çıkabilir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187634
+    m_Localized: "Masum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187635
+    m_Localized: "Hain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187636
+    m_Localized: "Tarafsız"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187637
+    m_Localized: "Masum ya da hain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187638
+    m_Localized: "Bu beş rol masum ya da hain olarak dağıtılır. Hain olarak her gece ya rolünü kullanırsın ya da bir igloya girip içindekini bayıltırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187639
+    m_Localized: "Gece bir igloyu seç. O gece orada darbe ya da zehirle bayılan olursa onu ayağa kaldırırsın. Açlığı iyileştiremezsin, kendini seçemezsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187640
+    m_Localized: "Deli olduğunu asla bilmezsin: kendini başka bir masum rol sanır ve onu oynarsın. Ama yaptıkların işe yaramaz, gördüklerin de uydurmadır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187641
+    m_Localized: "Gece bir oyuncu seç: o gece iglosundan çıkamaz, rolünü kullanamaz. Tuzaklı bir igloya gidersen sen de kayarsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187642
+    m_Localized: "Bir iglonun kapısına muz kabuğu koy. O gece oraya gelen kayar ve hiçbir şey yapamadan iglosuna döner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187643
+    m_Localized: "Bir oyuncu seç: sana iki rol gösterilir, biri onun gerçek rolüdür. Hangisi olduğunu sen çözersin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187644
+    m_Localized: "Bir oyuncu seç ve o gece nereye gittiğini gör: bir igloya mı, buz deliğine mi, yoksa hiç çıkmadı mı."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187645
+    m_Localized: "Bir igloyu seç ve o gece oraya kimlerin geldiğini gör."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187646
+    m_Localized: "Bir igloyu seç. O gece orada bayılan olursa rolü sabah gizli kalır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187647
+    m_Localized: "Bir oyuncu seç. O gece bayılır ya da oylamada elenirse rolü hain rolü gibi görünür."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187648
+    m_Localized: "Bir igloya gir ve balıklarından birini zehirle. O gece onu yiyen bayılır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187649
+    m_Localized: "Oyun boyunca 3 kez iglonu koruyabilirsin: o gece kimse içeri giremez, Avcı bile. Kalkan gecesi balığa çıkamazsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187650
+    m_Localized: "Tek başına oynarsın. Her gece ilk sen hareket edersin: bir igloya girip içindekini bayıltırsın. Ne Bekçi ne Tuzakçı seni durdurabilir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187651
+    m_Localized: "Bir igloya gir ve 1 balık çal. Sonra kendi stoğundan rastgele bir balık yersin; zehirliyse bayılırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187652
+    m_Localized: "Amacın: bütün hainleri ve Avcı'yı oyundan çıkarmak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187653
+    m_Localized: "Amacın: masumları oyundan çıkarmak. Hainler masumlarla eşit ya da daha fazla olduğunda ve Avcı da oyunda kalmadığında kazanırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187654
+    m_Localized: "Amacın: oyunda kalan son iki kişiden biri olmak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187655
+    m_Localized: "Amacın: oyun bitene kadar oyunda kalmak. Kalırsan, kazanan tarafla birlikte kazanırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187656
+    m_Localized: "Her gecenin ve her oylamanın sonunda bir tarafın kazanıp kazanmadığına bakılır. Bir taraf kazandığında oyun biter ve herkesin gerçek rolü açıklanır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187657
+    m_Localized: "<b>Masumlar</b>, oyunda hiç hain ve Avcı kalmadığında kazanır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187658
+    m_Localized: "<b>Hainler</b>, sayıları masumlarla eşit ya da daha fazla olduğunda ve Avcı da oyundan çıktığında kazanır. Birbirlerini hiç tanımasalar da hep birlikte kazanırlar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187659
+    m_Localized: "<b>Avcı</b>, oyunda yalnızca kendisi ve en fazla bir kişi daha kaldığında kazanır."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187660
+    m_Localized: "<b>Kalkancı ve Hırsız</b> oyunu kendileri bitiremez. Oyun bittiğinde hâlâ oyundaysalar, kazanan tarafla birlikte kazanırlar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187661
+    m_Localized: "<b>Oyundan çıkan oyuncular</b> da tarafları kazanırsa kazanmış sayılır. Herkes bayılırsa kimse kazanamaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187700
+    m_Localized: "Hain olarak geldin: her gece ya rolünü kullanırsın ya da bir igloya girip içindekini bayıltırsın."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187710
+    m_Localized: "ya da"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

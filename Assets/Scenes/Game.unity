@@ -3677,7 +3677,7 @@ MonoBehaviour:
   timeOfDay: 12
   globalLight: {fileID: 1200271767}
   doorOpen: 0
-  runIntoIgloos: 1
+  runIntoIgloos: 0
   runSpeed: 2
   idleAnimation: 1
   playAs: 1
@@ -3715,6 +3715,9 @@ GameObject:
   - component: {fileID: 637054109}
   - component: {fileID: 637054108}
   - component: {fileID: 637054107}
+  - component: {fileID: 637054110}
+  - component: {fileID: 637054111}
+  - component: {fileID: 637054112}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -3807,6 +3810,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &637054110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637054106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc9c5ae0ea704e8785bc0806fc4f14f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameHudController
+  previewRole: 4
+  previewTraitorForm: 0
+  previewFish: 3
+  previewColor: 0
+--- !u!114 &637054111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637054106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf152e888f7b404c932b7536f2666af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MatchTimeline
+  getReadySeconds: 15
+  chooseTargetSeconds: 30
+  useRoleSeconds: 15
+  daySeconds: 180
+  pauseSeconds: 3
+--- !u!114 &637054112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637054106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37caf721b32e4403a157dd35f1dd7761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HelpController
 --- !u!1 &1119477835
 GameObject:
   m_ObjectHideFlags: 0
@@ -4057,7 +4105,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.4001064
+  orthographic size: 5.4
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2

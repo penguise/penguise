@@ -20,10 +20,11 @@ public sealed class ChatPanelController : MonoBehaviour
     private Label status;
     private string placeholderText = string.Empty;
     private MatchChat chat;
-    // The panel follows the scene's day-night light (DayNightCycle.InterfaceTint) through a tint filter.
+    // The panel follows the scene's day-night light (DayNightCycle.InterfaceTint); SurfaceTint darkens
+    // its surfaces only, so text keeps its color and stays readable at night.
     private VisualElement chatPanel;
     private GameLayout layout;
-    private Color appliedTint = Color.white;
+    private readonly SurfaceTint tint = new SurfaceTint();
 
     private void OnEnable()
     {
@@ -56,14 +57,14 @@ public sealed class ChatPanelController : MonoBehaviour
             return;
         }
         chatPanel = root.Q<VisualElement>("chat-panel");
-        appliedTint = Color.white;
-        ApplyDayNight();
         if (chatPanel != null && chatPanel.Q<SnowCap>() == null)
         {
             var snow = new SnowCap();
             snow.AddToClassList("chat-snow-cap");
             chatPanel.Add(snow);
         }
+        tint.SetRoots(chatPanel);
+        ApplyDayNight();
         title.SetBinding(nameof(Label.text), new LocalizedString(TableName, "chat.title"));
         empty.SetBinding(nameof(Label.text), new LocalizedString(TableName, "chat.empty"));
         send.SetBinding(nameof(Button.text), new LocalizedString(TableName, "chat.send"));
@@ -80,25 +81,14 @@ public sealed class ChatPanelController : MonoBehaviour
 
     private void Update() => ApplyDayNight();
 
-    // Dims the panel with the time of day; no filter at all in full daylight.
+    // Dims the panel's surfaces with the time of day; nothing at all in full daylight.
     private void ApplyDayNight()
     {
         if (chatPanel == null)
             return;
         if (layout == null)
             layout = FindFirstObjectByType<GameLayout>();
-        Color tint = layout != null ? DayNightCycle.InterfaceTint(layout.TimeOfDay) : Color.white;
-        if (Mathf.Abs(tint.r - appliedTint.r) + Mathf.Abs(tint.g - appliedTint.g) + Mathf.Abs(tint.b - appliedTint.b) < 0.002f)
-            return;
-        appliedTint = tint;
-        if (tint.r > 0.999f && tint.g > 0.999f && tint.b > 0.999f)
-        {
-            chatPanel.style.filter = StyleKeyword.Null;
-            return;
-        }
-        var filter = new FilterFunction(FilterFunctionType.Tint);
-        filter.AddParameter(new FilterParameter(tint));
-        chatPanel.style.filter = new StyleList<FilterFunction>(new System.Collections.Generic.List<FilterFunction> { filter });
+        tint.Apply(layout != null ? layout.TimeOfDay : DayNightCycle.Noon);
     }
 
     private void OnInputChanged(ChangeEvent<string> change)

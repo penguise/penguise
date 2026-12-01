@@ -1,14 +1,28 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="Hud" src="Hud.uxml"/>
+    <ui:Template name="Help" src="../Common/Help.uxml"/>
     <Style src="Chat.uss"/>
-    <ui:VisualElement name="chat-panel" class="chat-panel">
-        <ui:Label name="chat-title" class="chat-title"/>
-        <ui:ScrollView name="chat-messages" class="chat-messages" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
-            <ui:Label name="chat-empty" class="chat-empty"/>
-        </ui:ScrollView>
-        <ui:Label name="chat-status" class="chat-status chat-hidden"/>
-        <ui:VisualElement name="chat-input-row" class="chat-input-row">
-            <ui:TextField name="chat-input" class="chat-input"/>
-            <ui:Button name="chat-send-button" class="chat-send-button"/>
+    <Style src="Hud.uss"/>
+    <ui:Instance template="Hud" name="hud-root" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
+    <!-- Left column, clear of the igloos: the local player's card (GameHudController) above the chat. -->
+    <ui:VisualElement name="game-left-column" class="game-left-column" picking-mode="Ignore">
+        <ui:VisualElement name="hud-self" class="hud-self" picking-mode="Ignore">
+            <ui:VisualElement name="hud-badge-slot" class="hud-badge" picking-mode="Ignore"/>
+            <ui:Label name="hud-role" class="hud-role"/>
+            <ui:VisualElement name="hud-fish" class="hud-fish" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="chat-panel" class="chat-panel">
+            <ui:Label name="chat-title" class="chat-title"/>
+            <ui:ScrollView name="chat-messages" class="chat-messages" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                <ui:Label name="chat-empty" class="chat-empty"/>
+            </ui:ScrollView>
+            <ui:Label name="chat-status" class="chat-status chat-hidden"/>
+            <ui:VisualElement name="chat-input-row" class="chat-input-row">
+                <ui:TextField name="chat-input" class="chat-input"/>
+                <ui:Button name="chat-send-button" class="chat-send-button"/>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
+    <!-- Last, so its windows sit above the chat and HUD. -->
+    <ui:Instance template="Help" name="help-root" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
 </ui:UXML>

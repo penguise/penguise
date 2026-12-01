@@ -43,6 +43,350 @@ MonoBehaviour:
     m_Key: chat.error.unavailable
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187200
+    m_Key: hud.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187201
+    m_Key: hud.night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187202
+    m_Key: hud.step.see_role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187205
+    m_Key: hud.step.choose_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187206
+    m_Key: hud.step.use_role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187210
+    m_Key: role.doctor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187211
+    m_Key: role.watchman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187212
+    m_Key: role.trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187213
+    m_Key: role.detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187214
+    m_Key: role.tracker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187215
+    m_Key: role.lookout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187216
+    m_Key: role.cleaner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187217
+    m_Key: role.framer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187218
+    m_Key: role.poisoner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187219
+    m_Key: role.hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187220
+    m_Key: role.thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187300
+    m_Key: hud.get_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187301
+    m_Key: hud.step.night_falls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187302
+    m_Key: hud.step.morning_comes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187303
+    m_Key: hud.step.talk_vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187400
+    m_Key: role.fool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187401
+    m_Key: role.survivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187600
+    m_Key: help.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187601
+    m_Key: help.tab.overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187602
+    m_Key: help.tab.night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187603
+    m_Key: help.tab.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187604
+    m_Key: help.tab.fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187605
+    m_Key: help.tab.roles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187606
+    m_Key: help.tab.win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187607
+    m_Key: help.overview.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187608
+    m_Key: help.overview.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187609
+    m_Key: help.overview.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187610
+    m_Key: help.overview.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187611
+    m_Key: help.overview.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187612
+    m_Key: help.night.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187613
+    m_Key: help.night.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187614
+    m_Key: help.night.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187615
+    m_Key: help.night.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187616
+    m_Key: help.night.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187617
+    m_Key: help.night.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187618
+    m_Key: help.night.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187619
+    m_Key: help.day.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187620
+    m_Key: help.day.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187621
+    m_Key: help.day.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187622
+    m_Key: help.day.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187623
+    m_Key: help.day.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187624
+    m_Key: help.day.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187625
+    m_Key: help.fish.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187626
+    m_Key: help.fish.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187627
+    m_Key: help.fish.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187628
+    m_Key: help.fish.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187629
+    m_Key: help.fish.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187630
+    m_Key: help.fish.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187631
+    m_Key: help.fish.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187632
+    m_Key: help.fish.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187633
+    m_Key: help.roles.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187634
+    m_Key: help.side.innocent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187635
+    m_Key: help.side.traitor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187636
+    m_Key: help.side.neutral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187637
+    m_Key: help.side.either
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187638
+    m_Key: help.traitor_form
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187639
+    m_Key: help.role.doctor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187640
+    m_Key: help.role.fool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187641
+    m_Key: help.role.watchman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187642
+    m_Key: help.role.trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187643
+    m_Key: help.role.detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187644
+    m_Key: help.role.tracker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187645
+    m_Key: help.role.lookout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187646
+    m_Key: help.role.cleaner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187647
+    m_Key: help.role.framer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187648
+    m_Key: help.role.poisoner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187649
+    m_Key: help.role.survivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187650
+    m_Key: help.role.hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187651
+    m_Key: help.role.thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187652
+    m_Key: help.goal.innocent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187653
+    m_Key: help.goal.traitor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187654
+    m_Key: help.goal.hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187655
+    m_Key: help.goal.survive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187656
+    m_Key: help.win.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187657
+    m_Key: help.win.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187658
+    m_Key: help.win.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187659
+    m_Key: help.win.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187660
+    m_Key: help.win.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187661
+    m_Key: help.win.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187700
+    m_Key: help.traitor_form_self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187710
+    m_Key: help.or
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

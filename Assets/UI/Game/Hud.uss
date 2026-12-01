@@ -1,0 +1,142 @@
+/* Match HUD: phase sign (top right) and the local player's card (top of the left column, above the chat). Same palette as Chat.uss and Theme.uss; flat fills only. */
+.hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Crooked wooden sign holding the countdown clock. */
+.hud-phase {
+    position: absolute;
+    top: 28px;
+    right: 24px;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 18px 11px 10px;
+    background-color: rgb(176, 116, 61);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: rgb(110, 67, 32);
+    border-radius: 14px;
+    rotate: 2deg;
+}
+
+/* Drawn by PhaseClock: countdown ring around a sun or a moon. */
+.hud-clock {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    margin: -22px 12px -22px -30px;
+}
+
+.hud-phase-text {
+    min-width: 175px;
+}
+
+.hud-phase-title-row {
+    flex-direction: row;
+}
+
+.hud-phase-word {
+    margin: 0 5px 0 0;
+    padding: 0;
+    color: rgb(255, 244, 222);
+    font-size: 27px;
+    -unity-font-style: bold;
+}
+
+.hud-phase-step {
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 222, 170);
+    font-size: 18px;
+}
+
+/* Carved inset with the seconds left. */
+.hud-phase-time {
+    min-width: 76px;
+    margin: 0 0 0 10px;
+    padding: 2px 8px 3px 8px;
+    color: rgb(255, 244, 222);
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgb(110, 67, 32);
+    border-top-width: 3px;
+    border-color: rgb(74, 42, 16);
+    border-radius: 9px;
+}
+
+.hud-phase-time-low {
+    color: rgb(255, 120, 110);
+}
+
+/* One row on an ice slab like the chat panel: penguin, role sign, fish at home. The margin leaves room for the chat's snow cap. */
+.hud-self {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 18px 12px 10px 12px;
+    background-color: rgb(227, 244, 252);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: rgb(43, 93, 138);
+    border-radius: 18px;
+}
+
+.hud-snow-cap {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -16px;
+    height: 38px;
+}
+
+.hud-badge {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    margin-right: 6px;
+}
+
+/* Small wooden sign with the role name. */
+.hud-role {
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 10px 4px 10px;
+    color: rgb(255, 244, 222);
+    font-size: 22px;
+    -unity-font-style: bold;
+    overflow: hidden;
+    background-color: rgb(176, 116, 61);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: rgb(110, 67, 32);
+    border-radius: 9px;
+    rotate: -2deg;
+}
+
+/* Carved inset holding the fish slots, pushed to the right end. */
+.hud-fish {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 4px 6px 4px 2px;
+    background-color: rgb(191, 225, 243);
+    border-width: 2px;
+    border-top-width: 4px;
+    border-color: rgb(127, 181, 217);
+    border-top-color: rgb(96, 152, 196);
+    border-radius: 12px;
+}
+
+/* Drawn by FishSlot. */
+.hud-fish-slot {
+    width: 40px;
+    height: 28px;
+    margin-left: 4px;
+}

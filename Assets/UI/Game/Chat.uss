@@ -1,5 +1,6 @@
 /* Ice slab with a snow cap, a wooden title sign, and snow speech bubbles. Flat fills only. */
-.chat-panel {
+/* Left column, equal 24 px margins; the player card (Hud.uss) sits above the chat slab. */
+.game-left-column {
     position: absolute;
     left: 24px;
     top: 24px;
@@ -7,6 +8,11 @@
     width: 20%;
     min-width: 280px;
     max-width: 440px;
+}
+
+.chat-panel {
+    flex-grow: 1;
+    min-height: 0;
     padding: 30px 12px 12px 12px;
     background-color: rgb(227, 244, 252);
     border-width: 4px;

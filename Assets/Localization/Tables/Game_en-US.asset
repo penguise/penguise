@@ -46,6 +46,350 @@ MonoBehaviour:
     m_Localized: Chat isn't available right now.
     m_Metadata:
       m_Items: []
+  - m_Id: 15606573187200
+    m_Localized: Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187201
+    m_Localized: Night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187202
+    m_Localized: See your role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187205
+    m_Localized: Choose a target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187206
+    m_Localized: Use your role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187210
+    m_Localized: Doctor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187211
+    m_Localized: Watchman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187212
+    m_Localized: Trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187213
+    m_Localized: Detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187214
+    m_Localized: Tracker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187215
+    m_Localized: Lookout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187216
+    m_Localized: Cleaner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187217
+    m_Localized: Framer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187218
+    m_Localized: Poisoner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187219
+    m_Localized: Hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187220
+    m_Localized: Thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187300
+    m_Localized: Get ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187301
+    m_Localized: Night is falling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187302
+    m_Localized: Morning is coming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187303
+    m_Localized: Talk and vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187400
+    m_Localized: Fool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187401
+    m_Localized: Survivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187600
+    m_Localized: "How to play"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187601
+    m_Localized: "Overview"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187602
+    m_Localized: "Night"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187603
+    m_Localized: "Day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187604
+    m_Localized: "Fish"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187605
+    m_Localized: "Roles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187606
+    m_Localized: "Winning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187607
+    m_Localized: "Every penguin lives in an igloo and hides a secret role. At night quiet things happen between the igloos; by day everyone talks and votes out the one they suspect."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187608
+    m_Localized: "<b>Sides:</b> Innocents try to find the traitors and the Hunter. The traitors and the Hunter hide among them and take players out one by one."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187609
+    m_Localized: "<b>Secrets:</b> Nobody knows anyone else's role. Even traitors do not know each other, and they have no private chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187610
+    m_Localized: "<b>Nobody dies:</b> A penguin hit at night or left hungry faints. Fainted and voted-out players stay out until the end: they watch, but cannot chat or vote."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187611
+    m_Localized: "<b>Rounds:</b> Get ready, then night and day in turn until one side wins. Anyone can lie: what you learn is worth sharing, or keeping for the right moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187612
+    m_Localized: "At night everyone heads back to their igloo, and each player does exactly one thing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187613
+    m_Localized: "<b>Choose (30 s):</b> Use your role on a player or an igloo, or go fishing at the ice hole. Never both."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187614
+    m_Localized: "<b>Act (15 s):</b> Your choice is carried out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187615
+    m_Localized: "<b>You only see yourself:</b> At night you watch only your own penguin. If someone visits your igloo you never see who, only what happens: it shakes, the lamp goes out, and so on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187616
+    m_Localized: "<b>Stuck in your igloo:</b> If the Watchman keeps you in your igloo or you slip on the Trapper's banana peel, you cannot use your role that night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187617
+    m_Localized: "<b>Who goes first:</b> Everyone moves at once, but results are settled in this order: Survivor's shield, Hunter, Watchman and Trapper, traitor knock-outs, Poisoner then Thief, fishing, eating, Doctor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187618
+    m_Localized: "<b>Morning:</b> Whoever fainted in the night lies at their door, and their role is shown to everyone, unless the Cleaner hid it or the Framer disguised it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187619
+    m_Localized: "By day everyone comes out. You have 3 minutes to talk, listen and decide."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187620
+    m_Localized: "<b>Talk:</b> Tell the chat what you saw at night and question the others' stories. Contradictions give liars away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187621
+    m_Localized: "<b>Vote:</b> Vote for the player you want out, or skip."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187622
+    m_Localized: "<b>Most votes:</b> That player jumps into the ice hole and their role is shown at once (as a traitor role if the Framer chose them)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187623
+    m_Localized: "<b>Tie:</b> Nobody is voted out and the game goes on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187624
+    m_Localized: "<b>First day:</b> Get ready has no vote. Learn your role and say hello; night falls by itself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187625
+    m_Localized: "Every penguin eats 1 fish every night. Run out of fish and you faint from hunger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187626
+    m_Localized: "<b>Start:</b> Everyone starts with 3 fish in their igloo (top left). An igloo holds at most 3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187627
+    m_Localized: "<b>Role night:</b> On a night you use your role, or are kept in your igloo, you eat 1 fish from your igloo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187628
+    m_Localized: "<b>Fishing night:</b> At the ice hole you usually make a catch: you eat one there and bring one back to your igloo (+1). If you miss, you eat one from your igloo (−1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187629
+    m_Localized: "<b>Hunger:</b> If your igloo has no fish left and you catch nothing, you faint. The Doctor cannot heal hunger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187630
+    m_Localized: "<b>Poison:</b> The Poisoner can poison a fish in your igloo; whoever eats it that night faints. A fresh catch is never poisoned."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187631
+    m_Localized: "<b>Theft:</b> The Thief can steal a fish from your igloo. If it was your last, you go hungry that night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187632
+    m_Localized: "<b>Bluff:</b> You can go fishing even when your igloo is full. You gain nothing, but it can be a good cover."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187633
+    m_Localized: "Everyone gets a secret role at the start. The same role can appear more than once in a game."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187634
+    m_Localized: "Innocent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187635
+    m_Localized: "Traitor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187636
+    m_Localized: "Neutral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187637
+    m_Localized: "Innocent or traitor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187638
+    m_Localized: "These five are dealt as innocent or as traitor. As a traitor, each night you either use the role or enter an igloo and knock out whoever is inside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187639
+    m_Localized: "Pick an igloo at night. If someone there faints from a blow or poison that night, you bring them back. You cannot heal hunger or pick yourself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187640
+    m_Localized: "You never learn you are the Fool: you think you have another innocent role and play it. But your actions do nothing, and what you see is made up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187641
+    m_Localized: "Pick a player at night: they cannot leave their igloo or use their role. If you walk into a trapped igloo, you slip."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187642
+    m_Localized: "Put a banana peel at an igloo's door. Whoever comes that night slips and goes back to their igloo without doing anything."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187643
+    m_Localized: "Pick a player: you are shown two roles, and one of them is theirs. Working out which is up to you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187644
+    m_Localized: "Pick a player and see where they went that night: to an igloo, to the ice hole, or nowhere."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187645
+    m_Localized: "Pick an igloo and see who came to it that night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187646
+    m_Localized: "Pick an igloo. If someone there faints that night, their role stays hidden in the morning."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187647
+    m_Localized: "Pick a player. If they faint that night or are voted out, their role shows as a traitor role."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187648
+    m_Localized: "Enter an igloo and poison one of its fish. Whoever eats it that night faints."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187649
+    m_Localized: "Three times a game you can shield your igloo: nobody gets in that night, not even the Hunter. On a shield night you cannot fish."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187650
+    m_Localized: "You play alone. Every night you move first: enter an igloo and knock out whoever is inside. Neither the Watchman nor the Trapper can stop you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187651
+    m_Localized: "Enter an igloo and steal 1 fish. Then you eat a random fish from your own stock; if it is poisoned, you faint."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187652
+    m_Localized: "Your goal: get every traitor and the Hunter out of the game."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187653
+    m_Localized: "Your goal: get the innocents out. You win when there are as many traitors as innocents, or more, and the Hunter is out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187654
+    m_Localized: "Your goal: be one of the last two players left."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187655
+    m_Localized: "Your goal: stay in until the game ends. If you do, you win along with the winning side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187656
+    m_Localized: "After every night and every vote, the game checks whether a side has won. When one has, the game ends and everyone's real role is shown."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187657
+    m_Localized: "<b>Innocents</b> win once every traitor and the Hunter are out of the game."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187658
+    m_Localized: "<b>Traitors</b> win when there are as many traitors as innocents, or more, and the Hunter is out. They win together even though they never knew each other."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187659
+    m_Localized: "<b>The Hunter</b> wins when only the Hunter and at most one other player are left."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187660
+    m_Localized: "<b>Survivor and Thief</b> cannot end the game themselves. If they are still in when it ends, they win along with the winning side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187661
+    m_Localized: "<b>Players who are out</b> still win if their side wins. If everyone faints, nobody wins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187700
+    m_Localized: "You got the traitor form: each night either use your role or enter an igloo and knock out whoever is inside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15606573187710
+    m_Localized: "or"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

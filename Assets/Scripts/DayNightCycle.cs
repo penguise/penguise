@@ -71,6 +71,13 @@ public static class DayNightCycle
         return tint;
     }
 
+    // Darkness at `hour` for screen UI: turns its dark text light, like the names.
+    public static float InterfaceDarkness(float hour)
+    {
+        Evaluate(hour, out _, out float intensity);
+        return Darkness(intensity);
+    }
+
     // 0 in full daylight, 1 at full night; drives igloo window lights and name contrast.
     public static float Darkness(float intensity) =>
         Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.9f, NightIntensity + 0.05f, intensity));
