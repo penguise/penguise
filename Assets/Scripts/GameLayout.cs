@@ -68,6 +68,7 @@ public sealed class GameLayout : MonoBehaviour
     [SerializeField, HideInInspector] private Sprite trackerPrint, trackerGlint, trackerDash, trackerArrow,
         trackerQuestion;
     [SerializeField, HideInInspector] private Material spriteMaterial;
+    // Player names and vote counts: DynaPuff Bold (the UI heading font), already bold, so no bold style.
     [SerializeField, HideInInspector] private Font nameFont;
     private Transform generated;
     [SerializeField, HideInInspector] private Camera layoutCamera;
@@ -834,7 +835,6 @@ public sealed class GameLayout : MonoBehaviour
         text.font = nameFont;
         text.fontSize = 96;
         text.characterSize = 0.043f;
-        text.fontStyle = FontStyle.Bold;
         text.anchor = TextAnchor.MiddleCenter;
         text.alignment = TextAlignment.Center;
         text.richText = false;

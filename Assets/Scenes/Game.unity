@@ -3671,7 +3671,7 @@ MonoBehaviour:
   trackerArrow: {fileID: 21300000, guid: b470a5b9f99e2c348adf61d19f9425ac, type: 3}
   trackerQuestion: {fileID: 21300000, guid: 8dbb6a5c7d0dbb44886ebf7d9ed084d6, type: 3}
   spriteMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  nameFont: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  nameFont: {fileID: 12800000, guid: 04eb19db1bd87ec4ca2f62480277fa8c, type: 3}
   layoutCamera: {fileID: 2127360230}
   background: {fileID: 1119477836}
   timeOfDay: 12
