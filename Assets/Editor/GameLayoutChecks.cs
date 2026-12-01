@@ -16,6 +16,11 @@ public static class GameLayoutChecks
         var serialized = new SerializedObject(layout);
         var countProperty = serialized.FindProperty("playerCount");
         int original = countProperty.intValue;
+        // The run, visit and fishing checks time plain runs; belly slides are checked on their own.
+        var slideProperty = serialized.FindProperty("slideOnLongRuns");
+        bool slides = slideProperty.boolValue;
+        slideProperty.boolValue = false;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
         try
         {
             for (int count = 4; count <= 8; count++)
@@ -106,6 +111,7 @@ public static class GameLayoutChecks
                 CheckPoison(layout, root, count);
                 CheckKnockOut(layout, root, count);
                 CheckFishing(layout, root, count);
+                CheckSlide(layout, root, count);
             }
             CheckKnockOutPreview(layout, serialized);
         }
@@ -113,6 +119,7 @@ public static class GameLayoutChecks
         {
             serialized.Update();
             countProperty.intValue = original;
+            slideProperty.boolValue = slides;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             layout.Rebuild();
         }
@@ -662,6 +669,103 @@ public static class GameLayoutChecks
         {
             layout.TimeOfDay = hour;
         }
+    }
+
+    // Belly slide: a long visit dives once, slides the whole way in the open (slide sheets only, outfit on
+    // the body, name upright, no jumps), is up again before the visited door and gets there sooner than
+    // running; a short visit is run all the way. Every penguin is upright again afterwards.
+    private static void CheckSlide(GameLayout layout, Transform root, int count)
+    {
+        int longSlot = -1, longTarget = -1, shortSlot = -1, shortTarget = -1;
+        for (int a = 0; a < count; a++)
+            for (int b = 0; b < count; b++)
+            {
+                if (a == b)
+                    continue;
+                bool fits = PenguinRunner.SlidesAlong(layout.VisitRoute(a, b, true));
+                if (fits && longSlot < 0)
+                    (longSlot, longTarget) = (a, b);
+                if (!fits && shortSlot < 0)
+                    (shortSlot, shortTarget) = (a, b);
+            }
+        Require(longSlot >= 0, $"Some visit of {count} players is long enough to slide");
+        foreach (PenguinRunner each in layout.Runners)
+            each.Slides = true;
+        try
+        {
+            SlideVisit(layout, root, longSlot, longTarget, true);
+            if (shortSlot >= 0)
+                SlideVisit(layout, root, shortSlot, shortTarget, false);
+        }
+        finally
+        {
+            foreach (PenguinRunner each in layout.Runners)
+                each.Slides = false;
+        }
+    }
+
+    private static void SlideVisit(GameLayout layout, Transform root, int slot, int target, bool slides)
+    {
+        string label = $"{slot + 1} to {target + 1}";
+        PenguinRunner runner = layout.Runners[slot];
+        Transform character = root.Find("Character " + (slot + 1));
+        var body = character.GetComponent<SpriteRenderer>();
+        var outfit = character.Find("Outfit").GetComponent<SpriteRenderer>();
+        Transform name = character.GetComponentInChildren<TextMesh>().transform;
+        PenguinRunner.Route route = layout.VisitRoute(slot, target, true);
+        float length = route.Length;
+        PenguinRunner.SlideSpan(route, out float spanFrom, out _);
+        float slidFrom = float.MaxValue, slidTo = 0f;
+        Require(layout.Visit(slot, target), $"Slide visit {label} starts");
+        float step = 1f / 50f, seconds = 0f, jump = 0f;
+        int slid = 0, starts = 0;
+        bool wasSliding = false, clean = true;
+        Vector3 last = character.localPosition;
+        while (runner.Current == PenguinRunner.State.Visiting && seconds < 60f)
+        {
+            runner.Tick(step);
+            seconds += step;
+            if (runner.Current != PenguinRunner.State.Visiting)
+                break;
+            if (body.enabled)
+                jump = Mathf.Max(jump, Vector3.Distance(character.localPosition, last));
+            last = character.localPosition;
+            if (runner.Sliding)
+            {
+                slidFrom = Mathf.Min(slidFrom, seconds);
+                slidTo = seconds;
+                slid++;
+                starts += wasSliding ? 0 : 1;
+                clean &= body.sprite.name.StartsWith("PenguinSlide_")
+                    && outfit.sprite.name == "PenguinOutfitSlide_" + body.sprite.name.Substring("PenguinSlide_".Length)
+                    && body.flipX == outfit.flipX && outfit.sortingOrder == body.sortingOrder + 1
+                    && Quaternion.Angle(Quaternion.identity, name.rotation) < 0.01f;
+            }
+            else
+                clean &= character.localRotation == Quaternion.identity && !body.sprite.name.Contains("Slide");
+            wasSliding = runner.Sliding;
+        }
+        Require(runner.Current == PenguinRunner.State.Guest, $"Slide visit {label} reaches the visited igloo");
+        Require(jump < 0.06f * runner.SlidePace,$"Slide visit {label} never jumps ({jump:F3} units in one step)");
+        Require(clean, $"Slide visit {label} shows slide frames only while sliding, outfit on the body, name upright");
+        if (slides)
+        {
+            float runIn = spanFrom / layout.RunSpeed;
+            Require(starts == 1 && slidFrom < runIn + 0.5f && slidTo < seconds - 0.05f,
+                $"Slide visit {label} dives once, soon after it is out ({slidFrom:F2} s), and is up before it arrives");
+            Require(slid * step > (PenguinSlideClip.IntroSeconds + PenguinSlideClip.OutroSeconds) / runner.SlidePace,
+                $"Slide visit {label} slides on its belly in between ({slid * step:F2} s)");
+            Require(seconds < length / layout.RunSpeed, $"Slide visit {label} arrives sooner than running ({seconds:F2} s)");
+        }
+        else
+            Require(starts == 0, $"Short visit {label} is run all the way");
+        for (int frame = 0; frame < 20000 && runner.Current != PenguinRunner.State.Inside; frame++)
+            runner.Tick(step);
+        layout.RunOutOfIgloo(slot);
+        for (int frame = 0; frame < 20000 && runner.Current != PenguinRunner.State.Idle; frame++)
+            runner.Tick(step);
+        Require(runner.Current == PenguinRunner.State.Idle && character.localRotation == Quaternion.identity
+            && name.localRotation == Quaternion.identity, $"After visit {label} the penguin stands upright on its slot");
     }
 
     // Knocked out inside its igloo, a penguin walks out dizzy (dizzy frames only) just past the point its

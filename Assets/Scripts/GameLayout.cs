@@ -24,6 +24,7 @@ public sealed class GameLayout : MonoBehaviour
     // Knocked-out clips (PenguinDizzy/Faint/Down and their outfit sheets, same pivot), see PenguinRunner.
     [SerializeField, HideInInspector] private Sprite[] dizzyFrames, dizzyOutfitFrames;
     [SerializeField, HideInInspector] private Sprite[] faintFrames, faintOutfitFrames;
+    [SerializeField, HideInInspector] private Sprite[] slideFrames, slideOutfitFrames;
     [SerializeField, HideInInspector] private Sprite[] downFrames, downOutfitFrames;
     // Fishing clips (Tools/ArtGen/penguin/export_fishing.py): body and outfit (same pivot as the others), the
     // tackle in front, and the catch's unlit sparkles and "+1" (a pre-mirrored sheet for flipped penguins).
@@ -41,6 +42,24 @@ public sealed class GameLayout : MonoBehaviour
     // action: the flashlight spot (unlit, in the window) and the fish with "-1". All centre pivot, igloo scale.
     [SerializeField, HideInInspector] private Sprite windowPoison, poisonBubble, poisonPop, torchSpot, stealFish;
     [SerializeField, HideInInspector] private Material effectMaterial;
+    // Role action previews (Tools/ArtGen/penguin/export_roles.py): body and outfit frames per clip, named
+    // after RolePreview, same pivot and scale as the other penguin art. The shield is an igloo cue
+    // (Tools/ArtGen/igloo/export_shield.py), drawn unlit over the igloo from its base pivot.
+    [System.Serializable]
+    public sealed class RoleClipArt
+    {
+        public string Name;
+        public Sprite[] Body, Outfit;
+        public float Fps = 20f;
+    }
+    [SerializeField, HideInInspector] private RoleClipArt[] roleClips;
+    [SerializeField, HideInInspector] private Sprite[] shieldFrames;
+    // The trapper's peel left on the snow (same pivot as the Trapper clip, placed where it plays).
+    [SerializeField, HideInInspector] private Sprite trapPeel;
+    // Tracker trail (Tools/ArtGen/penguin/tracker.py --export, 600 px/unit): a print (heel pivot), the glint
+    // as one is spotted, a dash (start pivot), the arrowhead (tip pivot) and the "?" of the TrackerLost clip.
+    [SerializeField, HideInInspector] private Sprite trackerPrint, trackerGlint, trackerDash, trackerArrow,
+        trackerQuestion;
     [SerializeField, HideInInspector] private Material spriteMaterial;
     [SerializeField, HideInInspector] private Font nameFont;
     private Transform generated;
@@ -83,6 +102,7 @@ public sealed class GameLayout : MonoBehaviour
     [SerializeField] private bool runIntoIgloos;
     // Ground speed in layout units per second; the run cycle keeps pace (0.55 matches the art's stride).
     [SerializeField, Range(0.3f, 3f)] private float runSpeed = 1.1f;
+    public float RunSpeed => runSpeed;
     // Idle animation of penguins standing on their slots (breathing plus random fidgets); off shows the
     // still pose. Also animates in Edit mode.
     [SerializeField] private bool idleAnimation = true;
@@ -102,6 +122,28 @@ public sealed class GameLayout : MonoBehaviour
     // Ground speed of a knocked-out penguin's dizzy walk out (units/s); the art's own pace is
     // PenguinRunner.DizzyArtSpeed, and frames follow distance, so faster plays the loop faster.
     [SerializeField, Range(0.2f, 1.5f)] private float dizzySpeed = 0.6f;
+    // Belly slide: on a long enough way in the open a penguin dives once it is out, slides on its belly the
+    // whole way and gets up where it arrives; shorter ways are run.
+    [SerializeField] private bool slideOnLongRuns = true;
+    // Preview of the role actions (not wired to the match): Role Preview Slot's penguin plays the chosen role
+    // over and over, the whole way: out of its igloo, to its spot at the next igloo clockwise (Plunge: the
+    // ice hole; Shield: stays home), the clip, back home. See ApplyRolePreview.
+    public enum RolePreview
+    {
+        None, Watchman, Startle, Trapper, TrapSlip, Detective, Lookout, Tracker, Cleaner, Framer, Plunge, Shield,
+        TrackerLost,
+    }
+    [SerializeField] private RolePreview rolePreview;
+    [SerializeField, Range(1, 8)] private int rolePreviewSlot = 1;
+    // Tracker preview: where the watched player (the target's owner) went, which its trail shows: into the
+    // igloo after the target (clockwise), or to the ice hole. TrackerLost: it never left.
+    public enum TrackerWay { NextIgloo, IceHole }
+    [SerializeField] private TrackerWay trackerWentTo;
+    private TrackerTrail trackerTrail;
+    private RolePreview renderedRole;
+    private int renderedRoleSlot;
+    private readonly List<SpriteFlipbook> shields = new List<SpriteFlipbook>();
+    private readonly List<SpriteRenderer> trapPeels = new List<SpriteRenderer>();
     private int renderedKnockOut;
     public float CharacterGap => characterGap;
     public float IglooGap => iglooGap;
@@ -818,6 +860,417 @@ public sealed class GameLayout : MonoBehaviour
             return;
         ApplyRunSetting();
         ApplyIdleSetting();
+        ApplyRolePreview();
+    }
+#endif
+
+    // Role preview stand points in front of an igloo (texture fractions, feet). Side: just left of the door,
+    // facing it (framer.py's IGLOO_FEET, so the paint hits the door). Trap: the trapper, whose peel lands in
+    // front of the door's left edge; TrapVictim: the visitor who slips on that peel (slip.py's peel 600
+    // canvas px ahead of trapper.py's). DoorFront: in front of the door's middle, where its owner comes out.
+    private static readonly Vector2 RoleSideStand = new Vector2(0.430622f, 0.142743f);
+    private static readonly Vector2 RoleTrapStand = new Vector2(0.510367f, 0.142743f);
+    private static readonly Vector2 RoleTrapVictim = new Vector2(0.625199f, 0.142743f);
+    private static readonly Vector2 RoleDoorFront = new Vector2(0.695375f, 0.140351f);
+    // Lookout: behind the dome at its right edge, where it peeks out toward the ice (lookout.py's STAND, feet);
+    // igloos whose ice lies to their left use the mirrored left edge. It hides LookoutHide units further in
+    // (lookout.py's HIDE) and comes and goes there straight from LookoutApproach behind the dome, unseen.
+    private static readonly Vector2 RoleLookoutStand = new Vector2(0.885167f, 0.441786f);
+    private const float LookoutHide = 0.264f;
+    private static readonly Vector2 LookoutApproach = new Vector2(0f, 0.6f);
+    // Detective: below the window, in front of the dome (detective.py's STAND); it hops up to peek in, as
+    // high as RoleWindowHop (detective.py's APEX, units), so its name stays above the window.
+    private static readonly Vector2 RoleWindowStand = new Vector2(0.216906f, 0.222488f);
+    private const float RoleWindowHop = 0.3f;
+
+    private RoleClipArt RoleArt(RolePreview role)
+    {
+        if (roleClips != null)
+            foreach (RoleClipArt clip in roleClips)
+                if (clip != null && clip.Name == role.ToString())
+                    return clip;
+        Debug.LogWarning($"GameLayout: no art for the {role} preview.", this);
+        return null;
+    }
+
+    // Inspector role preview, run on every Update (and every Editor tick in Edit mode while one is chosen).
+    // Night roles start inside igloos: a penguin standing on its slot first runs into its igloo, then comes
+    // out, runs to its spot at the target's igloo (the next one clockwise), plays the clip, runs home into
+    // its igloo, waits RolePause and goes again. The target's owner is sent inside too; for the Watchman it
+    // comes out to its door front as the watchman arrives, startles and goes back in. Startle alone: the
+    // penguin comes out to its own door front. Plunge: from its slot (or out of its igloo) to the ice hole
+    // and into the water. Shield: into its own igloo, then the shield plays over it. Tracker: beside the
+    // target's door; TrackerTrail draws the way the owner went (trackerWentTo) with the clip, TrackerLost a "?".
+    // Penguins the preview sent in come back out to their slots once it is set to None.
+    private const float RolePause = 1f;
+    // Feet offset (layout units, facing right) of the TrapSlip clip's first frame from its pivot: the front
+    // foot landing on the peel (slip.py run_x(RUN)); its last frame stands about on the pivot. The victim's
+    // route ends with a straight run of TrapSlipRunUp from the left into that pose.
+    private static readonly Vector2 TrapSlipStart = new Vector2(-0.267f, 0f);
+    private const float TrapSlipRunUp = 0.6f;
+    private readonly HashSet<int> rolePreviewSlots = new HashSet<int>();
+    private double roleInsideSince = -1;
+
+    private static double PreviewNow =>
+#if UNITY_EDITOR
+        Application.isPlaying ? Time.timeAsDouble : UnityEditor.EditorApplication.timeSinceStartup;
+#else
+        Time.timeAsDouble;
+#endif
+
+    private void ApplyRolePreview()
+    {
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+        {
+            UnityEditor.EditorApplication.update -= RolePreviewEditorTick;
+            if (rolePreview != RolePreview.None || rolePreviewSlots.Count > 0)
+                UnityEditor.EditorApplication.update += RolePreviewEditorTick;
+        }
+#endif
+        if (generated == null || iglooPositions == null)
+            return;
+        if (rolePreview != renderedRole || rolePreviewSlot != renderedRoleSlot)
+        {
+            renderedRole = rolePreview;
+            renderedRoleSlot = rolePreviewSlot;
+            roleInsideSince = -1;
+            foreach (SpriteFlipbook shield in shields)
+                if (shield != null)
+                    shield.Stop();
+            foreach (SpriteRenderer peel in trapPeels)
+                if (peel != null)
+                    peel.enabled = false;
+            if (trackerTrail != null)
+                trackerTrail.Stop();
+            // The victim's trap is already laid when the preview starts.
+            int victim = rolePreviewSlot - 1;
+            if (rolePreview == RolePreview.TrapSlip && victim >= 0 && victim < trapPeels.Count)
+                ShowTrapPeel((victim + 1) % trapPeels.Count, true);
+        }
+        int slot = rolePreviewSlot - 1;
+        if (rolePreview == RolePreview.None || slot < 0 || slot >= runners.Count || runners[slot] == null)
+        {
+            // Back out to their slots once they are home.
+            rolePreviewSlots.RemoveWhere(i => i < 0 || i >= runners.Count || runners[i] == null
+                || runners[i].Current == PenguinRunner.State.Idle);
+            foreach (int i in rolePreviewSlots)
+                if (runners[i].Current == PenguinRunner.State.Inside)
+                    runners[i].RunOutOfIgloo(runSpeed);
+            return;
+        }
+        int target = (slot + 1) % iglooPositions.Length;
+        bool needsTarget = rolePreview != RolePreview.Startle && rolePreview != RolePreview.Plunge
+            && rolePreview != RolePreview.Shield;
+        if (needsTarget)
+            SendInside(target);
+        PenguinRunner actor = runners[slot];
+        if (rolePreview == RolePreview.Plunge && actor.Current == PenguinRunner.State.Idle)
+        {
+            StartRoleAct(slot, target);
+            return;
+        }
+        SendInside(slot);
+        if (actor.Current != PenguinRunner.State.Inside
+            || needsTarget && runners[target].Current != PenguinRunner.State.Inside)
+        {
+            roleInsideSince = -1;
+            return;
+        }
+        if (rolePreview == RolePreview.Shield)
+        {
+            if (slot < shields.Count && shields[slot] != null && !shields[slot].Playing)
+                shields[slot].Play(shieldFrames, 20f, 1f);
+            return;
+        }
+        if (roleInsideSince < 0)
+            roleInsideSince = PreviewNow;
+        if (PreviewNow - roleInsideSince >= RolePause)
+        {
+            roleInsideSince = -1;
+            StartRoleAct(slot, target);
+        }
+    }
+
+    // A penguin standing on its slot runs into its igloo (and comes back out once the preview ends).
+    private void SendInside(int slot)
+    {
+        PenguinRunner runner = runners[slot];
+        if (runner == null || runner.KnockedOut)
+            return;
+        rolePreviewSlots.Add(slot);
+        if (runner.Current == PenguinRunner.State.Idle)
+            runner.RunIntoIgloo(runSpeed);
+    }
+
+    private void StartRoleAct(int slot, int target)
+    {
+        PenguinRunner actor = runners[slot];
+        bool inside = actor.Current == PenguinRunner.State.Inside;
+        RoleClipArt art = RoleArt(rolePreview);
+        if (art == null)
+            return;
+        Vector2 position = iglooPositions[target] + IglooPoint(RoleSideStand);
+        Vector2 start = position;
+        bool flip = false, loop = false, wait = false;
+        float sortY = float.NaN, labelLift = 0f;
+        PenguinRunner.Route go, back;
+        switch (rolePreview)
+        {
+            case RolePreview.Plunge:
+                int side = FishingSide(slot, !inside);
+                if (side == 0)
+                    return;
+                position = start = FishingStandPoint(side);
+                flip = side > 0;
+                go = FishingRoute(slot, side, !inside);
+                back = null;
+                break;
+            case RolePreview.Startle:
+                position = start = iglooPositions[slot] + IglooPoint(RoleDoorFront);
+                flip = true;
+                go = PointRoute(slot, slot, start, false);
+                back = PointRoute(slot, slot, position, null);
+                break;
+            default:
+                if (rolePreview == RolePreview.Trapper)
+                    position = start = iglooPositions[target] + IglooPoint(RoleTrapStand);
+                else if (rolePreview == RolePreview.Detective)
+                {
+                    // Right against the dome: drawn in front of the igloo it peeks into.
+                    position = start = iglooPositions[target] + IglooPoint(RoleWindowStand);
+                    sortY = iglooPositions[target].y + domeCenter.y - 0.1f;
+                    labelLift = RoleWindowHop;
+                }
+                else if (rolePreview == RolePreview.Lookout)
+                {
+                    // At the dome's edge on the ice's side, facing the ice; the clip starts and ends hidden.
+                    Vector2 stand = IglooPoint(RoleLookoutStand);
+                    flip = LayoutCenter.x < iglooPositions[target].x + domeCenter.x;
+                    if (flip)
+                        stand.x = 2f * domeCenter.x - stand.x;
+                    position = iglooPositions[target] + stand;
+                    start = position + new Vector2(flip ? LookoutHide : -LookoutHide, 0f);
+                    Vector2 approach = start + LookoutApproach;
+                    go = WithStraightEnd(PointRoute(slot, target, approach, false), start);
+                    back = WithStraightStart(start, PointRoute(slot, target, approach, null));
+                    break;
+                }
+                else if (rolePreview == RolePreview.TrapSlip)
+                {
+                    position = iglooPositions[target] + IglooPoint(RoleTrapVictim);
+                    start = position + TrapSlipStart;
+                }
+                if (rolePreview == RolePreview.TrapSlip)
+                    go = WithStraightEnd(PointRoute(slot, target, start - new Vector2(TrapSlipRunUp, 0f), false), start);
+                else
+                    go = PointRoute(slot, target, start, false);
+                back = PointRoute(slot, target, position, null);
+                break;
+        }
+        if (go == null || rolePreview != RolePreview.Plunge && back == null)
+        {
+            Debug.LogWarning($"GameLayout: no route for the {rolePreview} preview of slot {slot + 1}.", this);
+            return;
+        }
+        if (rolePreview == RolePreview.Watchman)
+        {
+            // The watchman holds the target's door: once it is in place (standing still) the owner comes out to
+            // its door; the watchman's clip and the owner's startle start together, and the watchman keeps blocking
+            // until the owner has turned back.
+            loop = wait = true;
+            void OwnerComesOut()
+            {
+                actor.ActStarted -= OwnerComesOut;
+                RoleClipArt startle = RoleArt(RolePreview.Startle);
+                Vector2 door = iglooPositions[target] + IglooPoint(RoleDoorFront);
+                PenguinRunner owner = runners[target];
+                void OwnerAtDoor()
+                {
+                    owner.ActStarted -= OwnerAtDoor;
+                    actor.BeginActClip();
+                }
+                void OwnerTurnsBack()
+                {
+                    owner.ActFinished -= OwnerTurnsBack;
+                    actor.ReleaseAct();
+                }
+                if (startle != null && owner != null)
+                {
+                    owner.ActStarted += OwnerAtDoor;
+                    owner.ActFinished += OwnerTurnsBack;
+                }
+                if (startle == null || owner == null || owner.Current != PenguinRunner.State.Inside
+                    || !owner.GoAct(PointRoute(target, target, door, false), PointRoute(target, target, door, null),
+                        runSpeed, startle.Body, startle.Outfit, startle.Fps, door, true))
+                {
+                    if (owner != null)
+                    {
+                        owner.ActStarted -= OwnerAtDoor;
+                        owner.ActFinished -= OwnerTurnsBack;
+                    }
+                    actor.BeginActClip();
+                    actor.ReleaseAct();
+                }
+            }
+            actor.ActStarted += OwnerComesOut;
+        }
+        else if (rolePreview == RolePreview.Trapper)
+        {
+            // The peel stays on the snow once the trapper has laid it.
+            void PeelLaid()
+            {
+                actor.ActFinished -= PeelLaid;
+                if (rolePreview == RolePreview.Trapper)
+                    ShowTrapPeel(target, true);
+            }
+            actor.ActFinished += PeelLaid;
+        }
+        else if (rolePreview == RolePreview.TrapSlip)
+        {
+            // The peel lies there until the victim steps on it (the clip draws it from then on).
+            ShowTrapPeel(target, true);
+            void SteppedOn()
+            {
+                actor.ActStarted -= SteppedOn;
+                ShowTrapPeel(target, false);
+            }
+            actor.ActStarted += SteppedOn;
+        }
+        bool going = actor.GoAct(go, back, runSpeed, art.Body, art.Outfit, art.Fps, position, flip, loop, sortY,
+            labelLift, wait);
+        if (going && trackerTrail != null
+            && (rolePreview == RolePreview.Tracker || rolePreview == RolePreview.TrackerLost))
+        {
+            Transform wentInto = null;
+            List<Vector2> trail = rolePreview == RolePreview.Tracker ? TrackerTrailPoints(target, out wentInto) : null;
+            trackerTrail.Play(actor, trail, wentInto, position);
+        }
+    }
+
+    // The way the owner of igloo `target` went in the Tracker preview (trackerWentTo), from where it comes out
+    // of its door to where it goes in (or stands at the hole): the route's points outside the tunnels. Null if
+    // there is no route.
+    private List<Vector2> TrackerTrailPoints(int target, out Transform wentInto)
+    {
+        wentInto = null;
+        PenguinRunner.Route route;
+        if (trackerWentTo == TrackerWay.IceHole)
+        {
+            int side = FishingSide(target, false);
+            route = side == 0 ? null : FishingRoute(target, side, false);
+        }
+        else
+        {
+            int to = (target + 1) % iglooPositions.Length;
+            route = VisitRoute(target, to, false);
+            if (to < actions.Count && actions[to] != null)
+                wentInto = actions[to].transform;
+        }
+        if (route == null || !route.Valid)
+            return null;
+        var points = new List<Vector2>();
+        for (int i = 0; i < route.Points.Length; i++)
+            if (!route.Masked[i])
+                points.Add(route.Points[i]);
+        return points.Count >= 2 ? points : null;
+    }
+
+    // `route` with a straight stretch on the ground from `start` (layout units) before it, or null.
+    private static PenguinRunner.Route WithStraightStart(Vector2 start, PenguinRunner.Route route)
+    {
+        if (route == null || !route.Valid)
+            return null;
+        int n = route.Points.Length;
+        var points = new Vector2[n + 1];
+        var distances = new float[n + 1];
+        var masked = new bool[n + 1];
+        var shades = new float[n + 1];
+        System.Array.Copy(route.Points, 0, points, 1, n);
+        System.Array.Copy(route.Masked, 0, masked, 1, n);
+        System.Array.Copy(route.Shades, 0, shades, 1, n);
+        points[0] = start;
+        masked[0] = route.Masked[0];
+        shades[0] = route.Shades[0];
+        float lead = Vector2.Distance(start, route.Points[0]);
+        for (int i = 0; i < n; i++)
+            distances[i + 1] = route.Distances[i] + lead;
+        return new PenguinRunner.Route
+        {
+            Points = points, Distances = distances, Masked = masked, Shades = shades,
+            StartDoor = route.StartDoor, StartClear = route.StartClear + lead, EndDoor = route.EndDoor,
+            EndClear = route.EndClear + lead,
+        };
+    }
+
+    // `route` with one more straight stretch on the ground to `end` (layout units), or null.
+    private static PenguinRunner.Route WithStraightEnd(PenguinRunner.Route route, Vector2 end)
+    {
+        if (route == null || !route.Valid)
+            return null;
+        int n = route.Points.Length;
+        var points = new Vector2[n + 1];
+        var distances = new float[n + 1];
+        var masked = new bool[n + 1];
+        var shades = new float[n + 1];
+        System.Array.Copy(route.Points, points, n);
+        System.Array.Copy(route.Distances, distances, n);
+        System.Array.Copy(route.Masked, masked, n);
+        System.Array.Copy(route.Shades, shades, n);
+        points[n] = end;
+        distances[n] = distances[n - 1] + Vector2.Distance(points[n - 1], end);
+        return new PenguinRunner.Route
+        {
+            Points = points, Distances = distances, Masked = masked, Shades = shades,
+            StartDoor = route.StartDoor, StartClear = route.StartClear, EndDoor = route.EndDoor, EndClear = route.EndClear,
+        };
+    }
+
+    private void ShowTrapPeel(int igloo, bool shown)
+    {
+        if (igloo >= 0 && igloo < trapPeels.Count && trapPeels[igloo] != null)
+            trapPeels[igloo].enabled = shown && trapPeel != null;
+    }
+
+    // Route between igloo `slot` and `point` (layout units) beside igloo `near` (which keeps its full
+    // clearance): `fromSlot` true from the penguin's slot, false out of its own igloo, null from the point
+    // back into its own igloo. Null when no way keeps clear of the igloos.
+    public PenguinRunner.Route PointRoute(int slot, int near, Vector2 point, bool? fromSlot)
+    {
+        if (iglooPositions == null || slot < 0 || slot >= iglooPositions.Length || near < 0
+            || near >= iglooPositions.Length || doors.Count != iglooPositions.Length)
+            return null;
+        Vector2 origin = iglooPositions[slot] + domeCenter;
+        var domes = new List<Vector2>();
+        foreach (Vector2 position in iglooPositions)
+            domes.Add((position - iglooPositions[slot]) / unitsPerPixel);
+        Rect area = Rect.MinMaxRect((WalkArea.xMin - origin.x) / unitsPerPixel, (WalkArea.yMin - origin.y) / unitsPerPixel,
+            (WalkArea.xMax - origin.x) / unitsPerPixel, (WalkArea.yMax - origin.y) / unitsPerPixel);
+        var hole = new[] { ((IceHole - origin) / unitsPerPixel, IceHoleClearance / unitsPerPixel) };
+        Vector2 offset = (point - origin) / unitsPerPixel;
+        if (fromSlot.HasValue)
+        {
+            Vector2? start = fromSlot.Value ? (feet[slot] - origin) / unitsPerPixel : (Vector2?)null;
+            List<IglooGround.Waypoint> path = IglooGround.PathBetween(start, slot, near, domes, area, hole, offset);
+            PenguinRunner.Route route = path == null ? null : MakeRoute(path, origin, fromSlot.Value ? null : doors[slot],
+                null, fromSlot.Value ? feet[slot] : (Vector2?)null);
+            if (route != null)
+                route.Points[route.Points.Length - 1] = point;
+            return route;
+        }
+        List<IglooGround.Waypoint> home = IglooGround.PathBetween(offset, near, slot, domes, area, hole);
+        return home == null ? null : MakeRoute(home, origin, null, doors[slot], point);
+    }
+
+#if UNITY_EDITOR
+    private void RolePreviewEditorTick()
+    {
+        if (this == null || Application.isPlaying)
+        {
+            UnityEditor.EditorApplication.update -= RolePreviewEditorTick;
+            return;
+        }
+        ApplyRolePreview();
     }
 #endif
 
@@ -865,6 +1318,17 @@ public sealed class GameLayout : MonoBehaviour
                 runner.DizzySpeed = dizzySpeed;
     }
 
+    private void ApplySlideSetting()
+    {
+        foreach (PenguinRunner runner in runners)
+        {
+            if (runner == null)
+                continue;
+            if (runner.Slides != slideOnLongRuns)
+                runner.Slides = slideOnLongRuns;
+        }
+    }
+
     // Applies the inspector door slider when it changes, so runtime door control is left alone otherwise.
     private void ApplyDoors()
     {
@@ -910,8 +1374,10 @@ public sealed class GameLayout : MonoBehaviour
         AlignWithBackground();
         ApplyRunSetting();
         ApplyDizzySpeed();
+        ApplySlideSetting();
         ApplyKnockOutSetting();
         ApplyIdleSetting();
+        ApplyRolePreview();
         HandleClick();
 
         if (layoutCamera != null && background != null)
@@ -970,6 +1436,12 @@ public sealed class GameLayout : MonoBehaviour
         iglooPositions = feet = null;
         renderedRun = false;
         renderedKnockOut = 0;
+        renderedRole = RolePreview.None;
+        rolePreviewSlots.Clear();
+        roleInsideSince = -1;
+        shields.Clear();
+        trapPeels.Clear();
+        trackerTrail = null;
         renderedCharacterGap = characterGap;
         renderedIglooGap = iglooGap;
         generated = new GameObject("Layout").transform;
@@ -992,6 +1464,17 @@ public sealed class GameLayout : MonoBehaviour
         AlignWithBackground();
         iglooOutline = IglooOutline(igloo);
         float[] angles = SlotAngles(count, iglooGap, iglooOutline);
+        if (trackerPrint != null && trackerGlint != null && trackerDash != null && trackerArrow != null
+            && trackerQuestion != null)
+        {
+            trackerTrail = new GameObject("Tracker Trail").AddComponent<TrackerTrail>();
+            trackerTrail.transform.SetParent(generated, false);
+            trackerTrail.Setup(new TrackerTrail.Art
+            {
+                Print = trackerPrint, Glint = trackerGlint, Dash = trackerDash, Arrow = trackerArrow,
+                Question = trackerQuestion, Lit = spriteMaterial, Unlit = effectMaterial, OverlayOrder = NameOrder - 1,
+            });
+        }
         domeCenter = IglooPoint(IglooGround.DomeCenter);
         unitsPerPixel = 1f / IglooCanvasPixelsPerUnit(igloo);
         iglooPositions = new Vector2[count];
@@ -1080,6 +1563,24 @@ public sealed class GameLayout : MonoBehaviour
                 Material = effectMaterial, SortingOrder = NameOrder - 1,
             }, particles, iglooPosition, IglooPoint(IglooApex), IglooPoint(IglooWindow));
             actions.Add(action);
+            // Shield preview: frames over the whole igloo, unlit, in front of its door within its group.
+            var shield = new GameObject("Shield").AddComponent<SpriteRenderer>();
+            shield.transform.SetParent(iglooRenderer.transform, false);
+            shield.sharedMaterial = effectMaterial;
+            shield.sortingOrder = 10;
+            var flipbook = shield.gameObject.AddComponent<SpriteFlipbook>();
+            flipbook.Setup(shield);
+            shields.Add(flipbook);
+            // Trap preview: the peel left in front of this igloo's door (behind penguins at the same depth).
+            var peel = new GameObject("Trap Peel " + (i + 1)).AddComponent<SpriteRenderer>();
+            peel.transform.SetParent(generated, false);
+            Vector2 peelAt = iglooPosition + IglooPoint(RoleTrapStand);
+            peel.transform.localPosition = peelAt;
+            peel.sprite = trapPeel;
+            peel.sharedMaterial = spriteMaterial;
+            peel.sortingOrder = PenguinRunner.DepthOrder(peelAt.y) - 1;
+            peel.enabled = false;
+            trapPeels.Add(peel);
             // Penguin pivot is its feet; the penguin stays untinted and its outfit carries the player color.
             Vector2 foot = FootPosition(angles[i], characterGap);
             var penguin = MakeSprite("Character " + (i + 1), character, foot,
@@ -1124,6 +1625,8 @@ public sealed class GameLayout : MonoBehaviour
             runner.SetupKnockOut(dizzyFrames, dizzyOutfitFrames, faintFrames, faintOutfitFrames, downFrames,
                 downOutfitFrames);
             runner.DizzySpeed = dizzySpeed;
+            runner.SetupSlide(slideFrames, slideOutfitFrames);
+            runner.Slides = slideOnLongRuns;
             // Fishing: the tackle in front of the outfit (lit, by depth), the catch's sparkles and "+1" unlit
             // above every igloo and penguin.
             var tackle = new GameObject("Tackle").AddComponent<SpriteRenderer>();

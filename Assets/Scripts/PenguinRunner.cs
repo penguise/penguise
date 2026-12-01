@@ -17,6 +17,13 @@ using UnityEngine;
 // Fishing (GoFishing): out of its own igloo (or from its slot) along a route to a stand point beside the ice
 // hole, a catch or miss clip there facing the hole (rod, line and fish on a Tackle renderer in front; the
 // catch's sparkles and "+1" unlit on a Fish Effect renderer), then back into its own igloo.
+// Belly slide (SetupSlide, PenguinSlideClip): on a run whose way in the open (past the start door's leaf, up
+// to the end door's leaf or the route's end) is long enough, it dives once it is out (intro, by time), slides
+// on its belly the whole way along the route's bends (loop, frames by distance; the loop is stretched so a
+// whole number of loops fits), then slows down and gets up where it arrives (outro, by time) and runs the last
+// bit; shorter routes are run all the way. Lying, the sprite turns about PenguinSlideClip.PivotLift toward the
+// way it slides on screen, following bends smoothly; it flips between facing right and left only once the way
+// has turned well past straight up or down.
 // In Edit mode it ticks from EditorApplication.update, so previews animate while the Editor is unfocused.
 [ExecuteAlways]
 public sealed class PenguinRunner : MonoBehaviour
@@ -51,13 +58,26 @@ public sealed class PenguinRunner : MonoBehaviour
     public const int CatchTackleFirst = 3, CatchTackleFrames = 74, MissTackleFirst = 3, MissTackleFrames = 71;
     public const int CatchEffectFirst = 61, CatchEffectFrames = 16;
 
+    // Belly slide: run at least this far into the open before the dive, and keep the lying penguin's nose
+    // (SlideNose ahead of the reference) this far short of where the way in the open ends.
+    public const float SlideStartMargin = 0.1f, SlideEndMargin = 0.1f, SlideNose = 0.4f;
+    // Shortest loop part worth a slide (units); shorter ways are run.
+    public const float SlideMinLoop = 0.8f;
+    // How fast a sliding penguin turns toward a bend (degrees per second), and how far past straight up or
+    // down the way must turn before it flips to face the other side.
+    private const float SlideTurnSpeed = 270f, SlideFlipMargin = 15f;
+    // The name drops over the lying penguin.
+    private const float SlideNameLift = -0.25f;
+
     // Visiting: on the way to another igloo; Guest: inside it; Returning: on the way back.
     // Fainting: falling over on its slot; Down: lying there, knocked out for good.
     // GoingFishing: on the way to the ice hole; Fishing: the clip there; FishReturning: on the way home.
+    // GoingToAct: on the way to a spot to play a clip there (GoAct, e.g. a role action); Acting: the clip;
+    // ActReturning: on the way home.
     public enum State
     {
         Idle, RunningIn, Inside, RunningOut, Visiting, Guest, Returning, Fainting, Down, GoingFishing, Fishing,
-        FishReturning,
+        FishReturning, GoingToAct, Acting, ActReturning,
     }
 
     // A ground route in the parent's local units. A door at either end belongs to the tunnel that end of
@@ -99,6 +119,15 @@ public sealed class PenguinRunner : MonoBehaviour
     [SerializeField, HideInInspector] private Sprite[] catchBody, catchClothes, catchTackle, catchEffect, catchEffectFlipped;
     [SerializeField, HideInInspector] private Sprite[] missBody, missClothes, missTackle;
     private bool fishCatch, fishFlip;
+    [SerializeField, HideInInspector] private Sprite[] slideBody, slideClothes;
+    [SerializeField, HideInInspector] private bool slides = true;
+    private enum SlidePart { None, Intro, Loop, Outro }
+    private SlidePart slidePart;
+    // Progress is the distance covered in the way the penguin runs (travelled, or Length - travelled walking
+    // a route backwards). A planned slide dives once progress passes slideFrom on the run frame the intro
+    // comes out of, and starts its outro at slideOutroAt.
+    private bool slidePlanned, slideForward, slideFlip;
+    private float slideFrom, slideOutroAt, slideOrigin, slideTime, slideLoop, slideLoopScale, slideHeading;
 
     private Route route, returnRoute;
     private State state;
@@ -106,12 +135,32 @@ public sealed class PenguinRunner : MonoBehaviour
     private bool waitingForDoor, knockedOut;
     private float dizzyScale = 1f, clipTime;
     private Vector2 faintPosition;
+    // Act (GoAct): the clip's frames and pace, where it plays (the feet pivot) and its facing.
+    private Sprite[] actBody, actClothes;
+    private float actFps, actSortY = float.NaN, actLabelLift;
+    private Vector2 actPosition;
+    private bool actFlip, actLoop, actWaiting;
+    // Within this ground distance of an act's spot, its depth order may come from actSortY.
+    private const float ActSortReach = 0.8f;
     private bool faintFlip;
     [SerializeField, HideInInspector] private float dizzySpeed = DizzyArtSpeed;
     private DoorDrive startDrive, endDrive;
     private double lastTick;
 
     public State Current => state;
+    // Diving, sliding on its belly or getting up again (part of a run).
+    public bool Sliding => slidePart != SlidePart.None;
+    // Slide on long ways (off: always run).
+    public bool Slides
+    {
+        get => slides;
+        set
+        {
+            slides = value;
+            if (!value)
+                slidePlanned = false;
+        }
+    }
     public bool KnockedOut => knockedOut;
     // Distance along the home route (from the slot) where a dizzy walk out stops and the penguin faints.
     public float FaintDistance => Mathf.Max(0f, DoorClearDistance - FaintPastDoorClear);
@@ -133,13 +182,16 @@ public sealed class PenguinRunner : MonoBehaviour
     public bool IsInside => state == State.Inside;
     public bool IsRunning => state == State.RunningIn || state == State.RunningOut
         || state == State.Visiting || state == State.Returning || state == State.GoingFishing
-        || state == State.FishReturning;
+        || state == State.FishReturning || state == State.GoingToAct || state == State.ActReturning;
+    public bool IsActing => state == State.GoingToAct || state == State.Acting || state == State.ActReturning;
     public bool IsVisiting => state == State.Visiting || state == State.Guest || state == State.Returning;
     public bool IsFishing => state == State.GoingFishing || state == State.Fishing || state == State.FishReturning;
     // The clip played at the hole: true a catch, false a miss (meaningful while IsFishing).
     public bool FishCatch => fishCatch;
     // Seconds into the clip at the hole (while Fishing).
     public float FishingTime => state == State.Fishing ? clipTime : 0f;
+    // Seconds into the act's clip at its spot (0 while it waits there), or -1 when it is not acting.
+    public float ActTime => state == State.Acting ? clipTime : -1f;
     public static float FishingSeconds(bool caught) => (caught ? CatchFrames : MissFrames) / FishFramesPerSecond;
     // Home route: own door, its length and clear distance, and its points (slot first).
     public IglooDoor Door => home?.EndDoor;
@@ -223,6 +275,183 @@ public sealed class PenguinRunner : MonoBehaviour
         return true;
     }
 
+    // Belly slide art (PenguinSlide/PenguinOutfitSlide sheets, PenguinSlideClip.Frames each).
+    public void SetupSlide(Sprite[] slideBody, Sprite[] slideClothes)
+    {
+        this.slideBody = slideBody;
+        this.slideClothes = slideClothes;
+    }
+
+    // The part of `route` in the open a penguin may slide along (route distances): from past the start door's
+    // leaf (or the start) to short of the end door's leaf (or the end).
+    public static void SlideSpan(Route route, out float from, out float to)
+    {
+        from = route.StartDoor != null ? route.StartClear : 0f;
+        to = route.EndDoor != null ? route.EndClear : route.Length;
+    }
+
+    // Farthest the outro's reference gets from where the outro starts (it comes back a little as it gets up).
+    private static float OutroReach
+    {
+        get
+        {
+            float reach = 0f;
+            foreach (float d in PenguinSlideClip.OutroDistance)
+                reach = Mathf.Max(reach, d);
+            return reach;
+        }
+    }
+
+    // Shortest way in the open that a penguin slides along rather than runs (units).
+    public static float SlideMinSpan => SlideStartMargin + CycleDistance + PenguinSlideClip.IntroLength
+        + SlideMinLoop + OutroReach + SlideNose + SlideEndMargin;
+
+    // Whether a penguin running all of `route` slides along it.
+    public static bool SlidesAlong(Route route)
+    {
+        if (route == null || !route.Valid)
+            return false;
+        SlideSpan(route, out float from, out float to);
+        return to - from >= SlideMinSpan;
+    }
+
+    private float Progress(float distance) => slideForward ? distance : route.Length - distance;
+
+    // Plans a slide along the rest of the current route's way in the open, ahead of the penguin.
+    private void PlanSlide(bool forward)
+    {
+        slidePlanned = false;
+        if (!slides || knockedOut || slideBody == null || slideBody.Length != PenguinSlideClip.Frames
+            || slideClothes == null || slideClothes.Length != PenguinSlideClip.Frames || !route.Valid)
+            return;
+        slideForward = forward;
+        SlideSpan(route, out float from, out float to);
+        float start = forward ? from : route.Length - to, end = forward ? to : route.Length - from;
+        slideFrom = Mathf.Max(start + SlideStartMargin, Progress(travelled));
+        slideOutroAt = end - SlideEndMargin - SlideNose - OutroReach;
+        slidePlanned = slideOutroAt - (slideFrom + CycleDistance + PenguinSlideClip.IntroLength) >= SlideMinLoop;
+    }
+
+    // Starts the planned slide once the penguin is past slideFrom, on the run frame the intro comes out of
+    // (so the run hands over without a jump).
+    private void TryStartSlide()
+    {
+        if (!slidePlanned)
+            return;
+        float at = Progress(travelled);
+        int frame = Mathf.FloorToInt(stride / CycleDistance * RunFrames) % RunFrames;
+        if (at < slideFrom || frame != PenguinSlideClip.RunEndFrame)
+            return;
+        slidePlanned = false;
+        if (slideOutroAt - (at + PenguinSlideClip.IntroLength) < SlideMinLoop)
+            return;
+        slidePart = SlidePart.Intro;
+        slideTime = 0f;
+        slideOrigin = at;
+        slideFlip = body.flipX;
+        slideHeading = WayHeading(travelled);
+    }
+
+    // Moves a slide on by `seconds` and puts the penguin where it is (travelled).
+    private void TickSlide(float seconds)
+    {
+        float at, pace = SlidePace;
+        if (slidePart == SlidePart.Intro)
+        {
+            slideTime += seconds * pace;
+            if (slideTime < PenguinSlideClip.IntroSeconds)
+                at = slideOrigin + ClipDistance(PenguinSlideClip.IntroDistance, slideTime);
+            else
+            {
+                // On the belly: a whole number of loops up to the outro, each stretched a little to fit.
+                float loopStart = slideOrigin + PenguinSlideClip.IntroLength;
+                float length = Mathf.Max(0.01f, slideOutroAt - loopStart);
+                int loops = Mathf.Max(1, Mathf.RoundToInt(length / PenguinSlideClip.LoopDistance));
+                slideLoopScale = length / (loops * PenguinSlideClip.LoopDistance);
+                slideLoop = (slideTime - PenguinSlideClip.IntroSeconds) * PenguinSlideClip.SlideSpeed;
+                slideOrigin = loopStart;
+                slidePart = SlidePart.Loop;
+                at = loopStart + slideLoop;
+            }
+        }
+        else if (slidePart == SlidePart.Loop)
+        {
+            slideLoop += PenguinSlideClip.SlideSpeed * pace * seconds;
+            at = slideOrigin + slideLoop;
+        }
+        else
+        {
+            slideTime = AdvanceOutro(slideTime, seconds, pace);
+            at = slideOrigin + ClipDistance(PenguinSlideClip.OutroDistance, slideTime);
+        }
+        if (slidePart == SlidePart.Loop && slideOrigin + slideLoop >= slideOutroAt)
+        {
+            slideTime = (slideOrigin + slideLoop - slideOutroAt) / PenguinSlideClip.SlideSpeed;
+            slideOrigin = slideOutroAt;
+            slidePart = SlidePart.Outro;
+            at = slideOrigin + ClipDistance(PenguinSlideClip.OutroDistance, slideTime);
+        }
+        if (slidePart == SlidePart.Outro && slideTime >= PenguinSlideClip.OutroSeconds)
+        {
+            // Up again: the run goes on from the top of its cycle.
+            slidePart = SlidePart.None;
+            stride = 0f;
+        }
+        travelled = Mathf.Clamp(slideForward ? at : route.Length - at, 0f, route.Length);
+        // Turn toward the way it goes; flip only well past straight up or down.
+        slideHeading = Mathf.MoveTowardsAngle(slideHeading, WayHeading(travelled), SlideTurnSpeed * seconds);
+        float side = Mathf.Abs(Mathf.DeltaAngle(0f, slideHeading));
+        if (!slideFlip && side > 90f + SlideFlipMargin)
+            slideFlip = true;
+        else if (slideFlip && side < 90f - SlideFlipMargin)
+            slideFlip = false;
+    }
+
+    // The sprite's turn toward the slide's heading: from facing right, or flipped from facing left.
+    // How much faster than the art the slide plays: the intro comes out of the run at the run's speed, so the
+    // belly part goes SlideSpeed / RunSpeed times the run (never slower than the art's own pace).
+    public float SlidePace => Mathf.Max(1f, speed / PenguinSlideClip.RunSpeed);
+
+    // Clip time (s) of the outro's first frame that leaves the belly; the rise plays at the art's own pace.
+    private static readonly float OutroRiseSeconds = FirstRiseFrame() / PenguinSlideClip.FramesPerSecond;
+
+    private static int FirstRiseFrame()
+    {
+        for (int i = 0; i < PenguinSlideClip.OutroLying.Length; i++)
+            if (PenguinSlideClip.OutroLying[i] < 1f)
+                return Mathf.Max(0, i - 1);
+        return PenguinSlideClip.OutroLying.Length;
+    }
+
+    // Moves outro clip time on by `seconds`: at the slide's pace while on the belly, at the art's after.
+    private static float AdvanceOutro(float time, float seconds, float pace)
+    {
+        if (time >= OutroRiseSeconds)
+            return time + seconds;
+        float belly = time + seconds * pace;
+        return belly <= OutroRiseSeconds ? belly : OutroRiseSeconds + (belly - OutroRiseSeconds) / pace;
+    }
+
+    private float SlideAngle => slideFlip ? Mathf.DeltaAngle(180f, slideHeading) : Mathf.DeltaAngle(0f, slideHeading);
+
+    // Screen direction (degrees from right, counterclockwise) of the route at `distance`, the way it runs.
+    private float WayHeading(float distance)
+    {
+        float[] distances = route.Distances;
+        int i = 1;
+        while (i < distances.Length - 1 && distances[i] < distance)
+            i++;
+        Vector2 way = (route.Points[i] - route.Points[i - 1]) * (slideForward ? 1f : -1f);
+        return Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg;
+    }
+
+    private static float ClipDistance(float[] distance, float seconds)
+    {
+        float f = Mathf.Clamp(seconds * PenguinSlideClip.FramesPerSecond, 0f, distance.Length - 1);
+        int i = Mathf.Min(Mathf.FloorToInt(f), distance.Length - 2);
+        return Mathf.Lerp(distance[i], distance[i + 1], f - i);
+    }
+
     // Knocks the penguin out for good. Inside its igloo, it comes out dizzy on its next run out (one
     // already under way turns dizzy); standing on its slot, it faints there. Going in or visiting, it takes
     // effect once it is back inside.
@@ -266,7 +495,7 @@ public sealed class PenguinRunner : MonoBehaviour
     // From the slot (or turning back from a run out) into the igloo.
     public void RunIntoIgloo(float unitsPerSecond)
     {
-        if (knockedOut)
+        if (knockedOut || Sliding)
             return;
         if (state == State.Idle)
             travelled = 0f;
@@ -278,6 +507,8 @@ public sealed class PenguinRunner : MonoBehaviour
     // From inside the igloo (or turning back from a run in) out to the slot.
     public void RunOutOfIgloo(float unitsPerSecond)
     {
+        if (Sliding)
+            return;
         if (state == State.Inside)
             travelled = PathLength;
         else if (state != State.RunningIn)
@@ -320,6 +551,7 @@ public sealed class PenguinRunner : MonoBehaviour
         }
         state = run;
         speed = Mathf.Max(0.01f, unitsPerSecond);
+        slidePart = SlidePart.None;
         if (Dizzy)
         {
             if (travelled <= FaintDistance)
@@ -338,12 +570,13 @@ public sealed class PenguinRunner : MonoBehaviour
         // Setting off from the far end of a tunnel: wait there, hidden, until its door is fully open, then
         // walk out of the dark tunnel.
         bool fromStart = run == State.RunningIn || run == State.Visiting || run == State.GoingFishing
-            || run == State.FishReturning;
+            || run == State.FishReturning || run == State.GoingToAct || run == State.ActReturning;
         IglooDoor exitDoor = fromStart ? route.StartDoor : route.EndDoor;
         waitingForDoor = exitDoor != null && exitDoor.Open < 0.999f
             && (fromStart ? route.Masked[0] && travelled <= 1e-4f
                 : route.Masked[route.Masked.Length - 1] && travelled >= route.Length - 1e-4f);
         SetVisible(!waitingForDoor);
+        PlanSlide(fromStart);
         lastTick = Now;
         Tick(0f);
 #if UNITY_EDITOR
@@ -366,6 +599,55 @@ public sealed class PenguinRunner : MonoBehaviour
             door.Open = 0f;
     }
 
+    // Raised when an act's clip starts at its spot, and when it ends there (before the way home).
+    public event Action ActStarted, ActFinished;
+
+    // Out of its own igloo (or from its slot) along `go` to a spot, the clip there (body and outfit frames,
+    // same pivot as the others, at `fps`) with its feet pivot at `position` facing left if `flip`, then home
+    // along `back` into its own igloo. `back` null: it is gone after the clip (hidden, counted as inside).
+    // `loop`: the clip plays over and over until ReleaseAct, then ends with its current round. `sortY`: the
+    // ground y its depth order follows near the spot (e.g. in front of an igloo it stands right against).
+    // `labelLift`: units the name rises during the clip (over a clip that jumps). `wait`: at the spot it holds
+    // the clip's first frame until BeginActClip (to start together with someone else). False if it is busy
+    // or knocked out, or the routes do not fit.
+    public bool GoAct(Route go, Route back, float unitsPerSecond, Sprite[] bodyFrames, Sprite[] clothesFrames,
+        float fps, Vector2 position, bool flip, bool loop = false, float sortY = float.NaN, float labelLift = 0f,
+        bool wait = false)
+    {
+        if (knockedOut || go == null || !go.Valid || go.EndDoor != null || bodyFrames == null
+            || clothesFrames == null || bodyFrames.Length == 0 || bodyFrames.Length != clothesFrames.Length || fps <= 0f
+            || back != null && (!back.Valid || back.StartDoor != null || back.EndDoor != Door))
+            return false;
+        if (state == State.Inside ? go.StartDoor != Door : state != State.Idle || go.StartDoor != null)
+            return false;
+        returnRoute = back;
+        actBody = bodyFrames;
+        actClothes = clothesFrames;
+        actFps = fps;
+        actPosition = position;
+        actFlip = flip;
+        actLoop = loop;
+        actSortY = sortY;
+        actLabelLift = labelLift;
+        actWaiting = wait;
+        travelled = 0f;
+        Begin(go, State.GoingToAct, unitsPerSecond);
+        return true;
+    }
+
+    // Lets a looping act end with the round it is playing.
+    public void ReleaseAct() => actLoop = false;
+
+    // Starts the clip of an act that waits at its spot (GoAct's `wait`).
+    public void BeginActClip() => actWaiting = false;
+
+    private void ShowAct()
+    {
+        int frame = Mathf.Min(actBody.Length - 1, Mathf.FloorToInt(clipTime * actFps + 1e-4f));
+        Show(actPosition, actBody[frame], actClothes[frame], actFlip, false, 0f);
+        LiftLabel(actLabelLift);
+    }
+
     // Advances the run (or the wait inside) by `seconds`; Update calls it with the frame time.
     public void Tick(float seconds)
     {
@@ -374,7 +656,7 @@ public sealed class PenguinRunner : MonoBehaviour
         if (route == null || !route.Valid)
             return;
         bool forward = state == State.RunningIn || state == State.Visiting || state == State.GoingFishing
-            || state == State.FishReturning;
+            || state == State.FishReturning || state == State.GoingToAct || state == State.ActReturning;
         bool backward = state == State.RunningOut || state == State.Returning;
         if (waitingForDoor && (forward || backward))
         {
@@ -400,6 +682,30 @@ public sealed class PenguinRunner : MonoBehaviour
             }
             ShowKnockedOut();
         }
+        else if (state == State.Acting)
+        {
+            clipTime = actWaiting ? 0f : clipTime + seconds;
+            float length = actBody.Length / actFps;
+            if (actLoop && clipTime >= length)
+                clipTime -= length;
+            if (clipTime >= length)
+            {
+                ActFinished?.Invoke();
+                Route back = returnRoute;
+                returnRoute = null;
+                travelled = 0f;
+                if (back != null)
+                    Begin(back, State.ActReturning, speed);
+                else
+                {
+                    // Gone (e.g. into the water): hidden, counted as inside its igloo.
+                    state = State.Inside;
+                    SetVisible(false);
+                }
+                return;
+            }
+            ShowAct();
+        }
         else if (state == State.Fishing)
         {
             clipTime += seconds;
@@ -415,11 +721,14 @@ public sealed class PenguinRunner : MonoBehaviour
             }
             ShowFishing();
         }
-        if (forward)
+        if (Sliding && (forward || backward))
+            TickSlide(seconds);
+        else if (forward)
         {
             float next = Mathf.Min(travelled + speed * seconds, route.Length);
             stride += next - travelled;
             travelled = next;
+            TryStartSlide();
         }
         else if (backward)
         {
@@ -431,6 +740,8 @@ public sealed class PenguinRunner : MonoBehaviour
             float next = Mathf.Max(travelled - speed * pace * seconds, stop);
             stride += travelled - next;
             travelled = next;
+            if (!Dizzy)
+                TryStartSlide();
         }
         if (forward || backward)
         {
@@ -439,6 +750,13 @@ public sealed class PenguinRunner : MonoBehaviour
             Place(travelled, forward);
             if (backward && Dizzy && travelled <= FaintDistance)
                 StartFaint(transform.localPosition, body.flipX);
+            else if (forward && travelled >= route.Length && state == State.GoingToAct)
+            {
+                state = State.Acting;
+                clipTime = 0f;
+                ShowAct();
+                ActStarted?.Invoke();
+            }
             else if (forward && travelled >= route.Length && state == State.GoingFishing)
             {
                 state = State.Fishing;
@@ -549,7 +867,7 @@ public sealed class PenguinRunner : MonoBehaviour
 #endif
 
     private bool Active => IsRunning || state == State.Guest || state == State.Fainting || state == State.Down
-        || state == State.Fishing || startDrive.Closing || endDrive.Closing;
+        || state == State.Fishing || state == State.Acting || startDrive.Closing || endDrive.Closing;
     private bool Dizzy => knockedOut && state == State.RunningOut;
 
     private void Update()
@@ -603,7 +921,35 @@ public sealed class PenguinRunner : MonoBehaviour
         float dx = (points[i].x - points[i - 1].x) * (forward ? 1f : -1f);
         bool flip = Mathf.Abs(dx) > 1e-4f ? dx < 0f : body.flipX;
         Sprite bodySprite, clothesSprite;
-        if (Dizzy)
+        float lying = 0f;
+        if (Sliding)
+        {
+            int slide;
+            if (slidePart == SlidePart.Intro)
+            {
+                slide = Mathf.Min(PenguinSlideClip.IntroFrames - 1,
+                    Mathf.FloorToInt(slideTime * PenguinSlideClip.FramesPerSecond + 1e-4f));
+                lying = PenguinSlideClip.IntroLying[slide];
+            }
+            else if (slidePart == SlidePart.Loop)
+            {
+                float loop = PenguinSlideClip.LoopDistance * slideLoopScale;
+                slide = PenguinSlideClip.IntroFrames
+                    + Mathf.FloorToInt(slideLoop / loop * PenguinSlideClip.LoopFrames + 1e-4f) % PenguinSlideClip.LoopFrames;
+                lying = 1f;
+            }
+            else
+            {
+                int k = Mathf.Min(PenguinSlideClip.OutroFrames - 1,
+                    Mathf.FloorToInt(slideTime * PenguinSlideClip.FramesPerSecond + 1e-4f));
+                slide = PenguinSlideClip.IntroFrames + PenguinSlideClip.LoopFrames + k;
+                lying = PenguinSlideClip.OutroLying[k];
+            }
+            bodySprite = slideBody[slide];
+            clothesSprite = slideClothes[slide];
+            flip = slideFlip;
+        }
+        else if (Dizzy)
         {
             int dizzy = Mathf.FloorToInt(stride * dizzyScale / DizzyLoopDistance * DizzyFrames + 1e-3f) % DizzyFrames;
             bodySprite = dizzyBody[dizzy];
@@ -620,7 +966,9 @@ public sealed class PenguinRunner : MonoBehaviour
             || route.Masked[i] && t >= 1f || route.Masked[i - 1] && t <= 0f;
         float shade = Mathf.Lerp(route.Shades[i - 1], route.Shades[i], t);
         Show(position, bodySprite, clothesSprite, flip, inside, shade);
-        LiftLabel(Dizzy ? DizzyNameLift : 0f);
+        if (Sliding)
+            Tilt(position, SlideAngle * lying);
+        LiftLabel(Dizzy ? DizzyNameLift : SlideNameLift * lying);
         // The doorway mask draws the penguin in front of the igloo, over a closed or half-open leaf too, so
         // in a tunnel it shows only once that tunnel's door is fully open (e.g. setting off from inside).
         IglooDoor tunnelDoor = distance > route.Length * 0.5f ? route.EndDoor : route.StartDoor;
@@ -630,6 +978,7 @@ public sealed class PenguinRunner : MonoBehaviour
     private void Show(Vector2 position, Sprite bodySprite, Sprite clothesSprite, bool flip, bool inside, float shade)
     {
         transform.localPosition = new Vector3(position.x, position.y, transform.localPosition.z);
+        transform.localRotation = Quaternion.identity;
         var interaction = inside ? SpriteMaskInteraction.VisibleInsideMask : SpriteMaskInteraction.None;
         if (body.maskInteraction != interaction || clothes.maskInteraction != interaction)
         {
@@ -646,7 +995,8 @@ public sealed class PenguinRunner : MonoBehaviour
         Color tint = Color.Lerp(Color.white, InsideTint, shade);
         body.color = tint;
         clothes.color = clothesColor * tint;
-        int order = DepthOrder(position.y);
+        bool near = IsActing && !float.IsNaN(actSortY) && Vector2.Distance(position, actPosition) < ActSortReach;
+        int order = DepthOrder(near ? actSortY : position.y);
         body.sortingOrder = order;
         clothes.sortingOrder = order + 1;
         if (tackle != null)
@@ -719,10 +1069,24 @@ public sealed class PenguinRunner : MonoBehaviour
         effect.flipX = fishFlip;
     }
 
+    // Turns the sprite `degrees` in the picture about PenguinSlideClip.PivotLift above `position` (its feet
+    // or, lying, its middle), so a sliding penguin points the way it goes.
+    private void Tilt(Vector2 position, float degrees)
+    {
+        Quaternion turn = Quaternion.Euler(0f, 0f, degrees);
+        Vector3 lift = Vector3.up * PenguinSlideClip.PivotLift;
+        transform.localPosition = new Vector3(position.x, position.y, transform.localPosition.z) + lift - turn * lift;
+        transform.localRotation = turn;
+    }
+
+    // The name above the penguin, upright whatever the penguin's turn.
     private void LiftLabel(float lift)
     {
-        if (label != null)
-            label.transform.localPosition = labelRest + Vector3.up * lift;
+        if (label == null)
+            return;
+        Quaternion back = Quaternion.Inverse(transform.localRotation);
+        label.transform.localRotation = back;
+        label.transform.localPosition = back * (labelRest + Vector3.up * lift);
     }
 
     private void SetVisible(bool visible)
