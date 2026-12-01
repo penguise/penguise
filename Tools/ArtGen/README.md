@@ -30,6 +30,8 @@ folders you pass, so write to a scratch folder and copy the results into `Assets
 | `preview_faint.py <work> [loops] [color]` | After `export_faint.py`: the dizzy walk, fall and lying as one GIF plus a contact sheet |
 | `fish_catch.py <work> [color] [game]` | Ice fishing clips on the idle rig: catch (fish pops into a "+1") and miss (bare hook, sad). Previews them at a drawn hole, or with `game` at the background hole's geometry |
 | `export_fishing.py <work> <out> [GameGround.png]` | Renders the fishing clips at the game's hole and packs `PenguinFishCatch/Miss` (body with rod), `PenguinOutfitFishCatch/Miss`, `FishTackleCatch/Miss` (line, float, fish; untinted, in front) and `FishEffectCatch` / `FishEffectCatchFlipped` (sparkles and "+1", unlit; the flipped sheet's "+1" is pre-mirrored). Prints cell sizes, pivots and each layer's first frame; with the background, also writes GIFs of both sides on the real hole |
+| `slide.py <work> [color] [pose]` | Belly slide on the idle rig (run, prep, dive, slide, rise, stand); previews it, or only the lying pose |
+| `export_slide.py <work> <out> <cs>` | Renders the game's three slide clips about a moving reference (feet standing, body middle lying): intro (out of the run, dive, one loop on the belly; 25 fps by time), loop (24 frames over one loop distance) and outro (slow-down, rise, settle; by time). Packs `PenguinSlide_<n>` / `PenguinOutfitSlide_<n>` and writes `PenguinSlideClip.cs` (frame counts, lengths, per-frame distance and lying share). Prints cell size and pivot |
 | `check_run_cover.py <work> [frames]` | Run frames: counts body pixels showing where the sweater should cover |
 | `check_face.py <work>` | Run frames: the outfit never covers the beak or the eyes |
 | `check_idle_cover.py <work>` | After `export_idle.py`: counts body pixels showing below the collar in every idle frame |
@@ -50,6 +52,9 @@ Every body and outfit layer shares one canvas and pivot. Unity imports them with
 - Knocked-out sheets: cells cropped per clip (sizes and pivots printed by `export_faint.py`), sliced
   `PenguinDizzy_00..23`, `PenguinFaint_00..28`, `PenguinDown_00..35` (outfit sheets alike), same 312.5 pixels per unit
   and feet pivot.
+- Slide sheets: 255 x 283 px cells, 8 per row, custom pivot (0.470588, 0.053004) (printed by `export_slide.py`), 312.5
+  pixels per unit, sliced `PenguinSlide_0..131` / `PenguinOutfitSlide_0..131` numbered across the three sheets. Copy the
+  generated `PenguinSlideClip.cs` to `Assets/Scripts/`.
 
 ## Igloo (`igloo/`)
 
