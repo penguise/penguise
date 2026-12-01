@@ -20,6 +20,7 @@ public class RoomSessionManager : MonoBehaviour
     public bool IsBusy { get; private set; }
     public LobbyProfiles Profiles { get; private set; }
     public MatchChat Chat { get; private set; }
+    public MatchRoleService Roles { get; private set; }
     public bool CanStartGame => !IsBusy && IsReadyToStart;
 
     // Start eligibility apart from pending room operations, so StartMatchAsync can re-check it
@@ -51,6 +52,9 @@ public class RoomSessionManager : MonoBehaviour
         Chat = GetComponent<MatchChat>();
         if (Chat == null)
             Chat = gameObject.AddComponent<MatchChat>();
+        Roles = GetComponent<MatchRoleService>();
+        if (Roles == null)
+            Roles = gameObject.AddComponent<MatchRoleService>();
         DontDestroyOnLoad(gameObject);
     }
 

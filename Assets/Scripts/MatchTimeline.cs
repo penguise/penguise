@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -17,6 +19,12 @@ using UnityEngine.Serialization;
 // (clicking an igloo votes for it; a counter over each igloo). When every player still in presses Skip
 // (user-approved), the day ends at once: the vote result is skipped (nobody is voted out) and dusk starts,
 // sweeping from the hour the day had reached. Play mode only.
+// Roles: in a live match the host deals them (MatchRoleService) and this client only learns its own (as it
+// believes it) and those revealed to everyone. Without a live match (Game opened in the Editor) every slot
+// is dealt here with RoleDeck, remembering the previous deal as the previous match, and the local slot is
+// GameLayout's Play As. An out player's role is revealed (RoleRevealed): a voted-out player once its jump
+// into the ice hole is over, players knocked out at night when morning comes. In a live match reveals come
+// from the host only (the vote and knock-outs are not networked yet).
 public sealed class MatchTimeline : MonoBehaviour
 {
     public enum Step { GetReady, NightFalls, ChooseTarget, UseRole, MorningComes, TalkAndVote, VoteResult }
@@ -54,10 +62,95 @@ public sealed class MatchTimeline : MonoBehaviour
 
     public static bool IsNight(Step step) => step == Step.NightFalls || step == Step.ChooseTarget || step == Step.UseRole;
 
+    public enum RevealKind { VotedOut, Fainted }
+    // A slot's role shown to everyone because the player is out.
+    public event Action<int, DealtRole, RevealKind> RoleRevealed;
+    // Raised when the local player's role is known (or changes); MatchNumber counts restarts.
+    public event Action LocalRoleChanged;
+    public int MatchNumber { get; private set; }
+
+    private DealtRole[] localDeal;
+    private bool localDealPending;
+    private readonly HashSet<int> revealedSlots = new HashSet<int>();
+    private readonly List<int> pendingVoteReveals = new List<int>();
+    private MatchRoleService roleService;
+
+    private static RoomSessionManager LiveMatch
+    {
+        get
+        {
+            var manager = RoomSessionManager.Instance;
+            return manager != null && manager.Profiles.IsConnected && manager.Profiles.Roster.IsLocked ? manager : null;
+        }
+    }
+
+    // The local player's role as it sees it (a Fool sees its believed role); null until known.
+    public DealtRole? LocalRole
+    {
+        get
+        {
+            if (LiveMatch != null)
+                return roleService != null ? roleService.LocalRole : null;
+            int slot = layout != null ? layout.LocalSlot : -1;
+            if (localDeal == null || slot < 0 || slot >= localDeal.Length)
+                return null;
+            return new DealtRole(localDeal[slot].Seen, localDeal[slot].SeenTraitorForm);
+        }
+    }
+
+    // Without a live match: every slot's real role (checks and previews); null in a live match.
+    public IReadOnlyList<DealtRole> LocalDeal => LiveMatch == null ? localDeal : null;
+
     private void Start()
     {
         layout = FindFirstObjectByType<GameLayout>();
+        var live = LiveMatch;
+        if (live != null && live.Roles != null)
+        {
+            roleService = live.Roles;
+            roleService.LocalRoleChanged += OnServiceRoleChanged;
+            roleService.Revealed += OnServiceRevealed;
+            roleService.RequestRole();
+        }
         Restart();
+    }
+
+    private void OnDestroy()
+    {
+        if (roleService == null)
+            return;
+        roleService.LocalRoleChanged -= OnServiceRoleChanged;
+        roleService.Revealed -= OnServiceRevealed;
+    }
+
+    private void OnServiceRoleChanged() => LocalRoleChanged?.Invoke();
+
+    private void OnServiceRevealed(ulong clientId, DealtRole role)
+    {
+        var players = LiveMatch?.Profiles.Roster.Players;
+        if (players == null)
+            return;
+        for (int slot = 0; slot < players.Count; slot++)
+            if (players[slot].ClientId == clientId && revealedSlots.Add(slot))
+            {
+                bool gone = layout != null && slot < layout.Runners.Count && layout.Runners[slot] != null
+                    && layout.Runners[slot].Gone;
+                RoleRevealed?.Invoke(slot, role, gone ? RevealKind.VotedOut : RevealKind.Fainted);
+            }
+    }
+
+    // No live match: deals every slot here, with the previous deal as each slot's previous match. Waits for
+    // the layout's penguins (they may be built after this clock starts); false until it could deal.
+    private bool DealLocally()
+    {
+        int count = layout != null ? layout.Runners.Count : 0;
+        if (count < RoomSessionManager.MinPlayers || count > RoomSessionManager.MaxPlayers)
+            return false;
+        var previous = new DealtRole?[count];
+        for (int i = 0; localDeal != null && i < count && i < localDeal.Length; i++)
+            previous[i] = localDeal[i];
+        localDeal = RoleDeck.DealMatch(count, previous, new System.Random());
+        return true;
     }
 
     [ContextMenu("Restart")]
@@ -68,6 +161,10 @@ public sealed class MatchTimeline : MonoBehaviour
         started = Time.time;
         wasNight = false;
         skippedDuskRound = -1;
+        MatchNumber++;
+        revealedSlots.Clear();
+        pendingVoteReveals.Clear();
+        localDealPending = LiveMatch == null;
         if (layout != null && layout.ChoosingTarget)
             layout.EndTargetChoice();
         if (layout != null && layout.Voting)
@@ -133,6 +230,11 @@ public sealed class MatchTimeline : MonoBehaviour
         }
         if (layout == null)
             return;
+        if (localDealPending && DealLocally())
+        {
+            localDealPending = false;
+            LocalRoleChanged?.Invoke();
+        }
         if (CurrentStep == Step.TalkAndVote && layout.Voting && layout.EveryoneSkipped)
         {
             // Everyone skipped: jump past the rest of the day and the vote result, straight into dusk.
@@ -153,6 +255,7 @@ public sealed class MatchTimeline : MonoBehaviour
             {
                 layout.ClearNightMarks();
                 layout.RunAllOutOfIgloos();
+                RevealKnockedOut();
             }
         }
         bool voting = CurrentStep == Step.TalkAndVote;
@@ -166,10 +269,11 @@ public sealed class MatchTimeline : MonoBehaviour
                 // otherwise (a tie, Skip level or ahead, or everyone skipped) nobody.
                 int voted = layout.VoteWinner();
                 layout.EndVote();
-                if (voted >= 0)
-                    layout.Eliminate(voted);
+                if (voted >= 0 && layout.Eliminate(voted))
+                    pendingVoteReveals.Add(voted);
             }
         }
+        RevealFinishedJumps();
         bool choosing = CurrentStep == Step.ChooseTarget;
         if (choosing != layout.ChoosingTarget)
         {
@@ -182,6 +286,37 @@ public sealed class MatchTimeline : MonoBehaviour
                     layout.StartNightAction();
             }
         }
+    }
+
+    // A voted-out player's role shows once its jump into the ice hole is over (the dialog would hide it).
+    private void RevealFinishedJumps()
+    {
+        for (int i = pendingVoteReveals.Count - 1; i >= 0; i--)
+        {
+            int slot = pendingVoteReveals[i];
+            PenguinRunner runner = slot < layout.Runners.Count ? layout.Runners[slot] : null;
+            if (runner != null && runner.Current != PenguinRunner.State.Inside)
+                continue;
+            pendingVoteReveals.RemoveAt(i);
+            RevealLocally(slot, RevealKind.VotedOut);
+        }
+    }
+
+    // Morning: players knocked out during the night.
+    private void RevealKnockedOut()
+    {
+        for (int slot = 0; slot < layout.Runners.Count; slot++)
+            if (layout.Runners[slot] != null && layout.Runners[slot].KnockedOut && !layout.Runners[slot].Gone)
+                RevealLocally(slot, RevealKind.Fainted);
+    }
+
+    // Without a live match the real role is known here; a live match waits for the host's reveal.
+    private void RevealLocally(int slot, RevealKind kind)
+    {
+        if (LiveMatch != null || localDeal == null || slot < 0 || slot >= localDeal.Length || !revealedSlots.Add(slot))
+            return;
+        DealtRole real = localDeal[slot];
+        RoleRevealed?.Invoke(slot, new DealtRole(real.Role, real.TraitorForm), kind);
     }
 
     private void Set(Step step, int round, float seconds, float elapsed)

@@ -18,7 +18,9 @@ public sealed class GameHudController : MonoBehaviour
     private const string TableName = "Game";
     private const float LowSeconds = 5;
 
-    [Header("Preview (no roles or fish yet)")]
+    // The role sign shows the dealt role (MatchTimeline.LocalRole); the preview role only stands in before
+    // one is dealt (edit mode). Fish do not exist yet.
+    [Header("Preview (role before dealing; no fish yet)")]
     [SerializeField] private MatchRole previewRole = MatchRole.Detective;
     // Watchman, Trapper, Detective, Tracker and Lookout: dealt in their traitor form.
     [SerializeField] private bool previewTraitorForm;
@@ -179,11 +181,12 @@ public sealed class GameHudController : MonoBehaviour
         float wobble = low ? Mathf.Sin(Time.time * 18f) * 2.5f : 0f;
         phaseSign.style.rotate = new Rotate(Angle.Degrees(2f + wobble));
 
-        if (!roleShown || previewRole != shownRole)
+        MatchRole current = Role;
+        if (!roleShown || current != shownRole)
         {
             roleShown = true;
-            shownRole = previewRole;
-            role.SetBinding(nameof(Label.text), new LocalizedString(TableName, "role." + MatchRoles.Key(previewRole)));
+            shownRole = current;
+            role.SetBinding(nameof(Label.text), new LocalizedString(TableName, "role." + MatchRoles.Key(current)));
         }
 
         var color = PlayerColor;
@@ -245,8 +248,19 @@ public sealed class GameHudController : MonoBehaviour
     }
 
     // The local player's role as they see it (a Fool would see its believed role) and its form.
-    public MatchRole Role => previewRole;
-    public bool TraitorForm => previewTraitorForm && MatchRoles.HasTraitorForm(previewRole);
+    public MatchRole Role => Dealt?.Role ?? previewRole;
+    public bool TraitorForm => Dealt.HasValue ? Dealt.Value.TraitorForm
+        : previewTraitorForm && MatchRoles.HasTraitorForm(previewRole);
+
+    private DealtRole? Dealt
+    {
+        get
+        {
+            if (timeline == null && Application.isPlaying)
+                timeline = FindFirstObjectByType<MatchTimeline>();
+            return timeline != null ? timeline.LocalRole : null;
+        }
+    }
     public LobbyColor PlayerColor => LocalColor();
 
     private LobbyColor LocalColor()
