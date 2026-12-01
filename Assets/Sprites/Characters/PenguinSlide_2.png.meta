@@ -1,0 +1,652 @@
+fileFormatVersion: 2
+guid: 4f7430c735cb6d747966a4d7b48c1d1f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3157630122942164649
+    second: PenguinSlide_2_0
+  - first:
+      213: 3048794584403872200
+    second: PenguinSlide_2_1
+  - first:
+      213: 2703629191643072040
+    second: PenguinSlide_2_2
+  - first:
+      213: -2136046428173969328
+    second: PenguinSlide_2_3
+  - first:
+      213: 8523912131006351664
+    second: PenguinSlide_2_4
+  - first:
+      213: -1598895917040770396
+    second: PenguinSlide_2_5
+  - first:
+      213: 690846277586898251
+    second: PenguinSlide_2_6
+  - first:
+      213: -5550646350214406887
+    second: PenguinSlide_2_7
+  - first:
+      213: -8882306035334501829
+    second: PenguinSlide_2_8
+  - first:
+      213: -4028996146008147827
+    second: PenguinSlide_2_9
+  - first:
+      213: 7134483414992860636
+    second: PenguinSlide_2_10
+  - first:
+      213: -5507076432272710898
+    second: PenguinSlide_2_11
+  - first:
+      213: -2455861193093421239
+    second: PenguinSlide_2_12
+  - first:
+      213: 389495118359612196
+    second: PenguinSlide_2_13
+  - first:
+      213: -5906758557818600776
+    second: PenguinSlide_2_14
+  - first:
+      213: -1921776342012383001
+    second: PenguinSlide_2_15
+  - first:
+      213: -1406274626765444625
+    second: PenguinSlide_2_16
+  - first:
+      213: -4574237193860392391
+    second: PenguinSlide_2_17
+  - first:
+      213: -5580074531075046025
+    second: PenguinSlide_2_18
+  - first:
+      213: -4687226965554679075
+    second: PenguinSlide_2_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PenguinSlide_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 852aeb47228a90643ba3b529a3d72b68
+      internalID: 57336599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_113
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f21dfe549b172804db657ed4d1325403
+      internalID: 1452207870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_114
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a4a52b1be64a044f94ad826b4e2fb70
+      internalID: 1307987634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_115
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0df831174ea057419976485e4133382
+      internalID: 1709546283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_116
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcb32071a991a4243a8cb6ae78ef4bad
+      internalID: 1182622029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_117
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e58126a20c70e4b93da6a24591b4fd
+      internalID: -531389414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_118
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bba499a851bff14c89e38277a94fa31
+      internalID: 1648863847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_119
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5335385c935303e4a895d652ac77aaaf
+      internalID: -69968720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d860a7d63f50a1b45beccdba065d9066
+      internalID: -1916871909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_121
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d6587214a7975a40930a8d56ed36721
+      internalID: 739915074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_122
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d569758401a5d244da1714cd5a5a7aa0
+      internalID: 1066411389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_123
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a336fc67d79b5af4b8a58c12949af373
+      internalID: -442011935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_124
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7637dcb6f58b404a93cc64f3f128341
+      internalID: 1875902806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_125
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b85f4562ebffd74f82c4539406b0708
+      internalID: -1755694427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_126
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4eefac7cee95ca4fb2c8b8003c443ec
+      internalID: 1359849686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_127
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 759fb55b5988f75418a88d73c2beadeb
+      internalID: -1485697769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37fcfa532479fde44a235f153b16683d
+      internalID: -919569534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_129
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 838c26dc950af0a429b91d48411ad5b8
+      internalID: 301770375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_130
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f3e7b9dfbf78446b67742bad542d1a
+      internalID: 1067311774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinSlide_131
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcda7ad7f9711a84abde5d85b7aa5e20
+      internalID: -1760015835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 557df086ad252634384a3330335998f4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PenguinSlide_112: 57336599
+      PenguinSlide_113: 1452207870
+      PenguinSlide_114: 1307987634
+      PenguinSlide_115: 1709546283
+      PenguinSlide_116: 1182622029
+      PenguinSlide_117: -531389414
+      PenguinSlide_118: 1648863847
+      PenguinSlide_119: -69968720
+      PenguinSlide_120: -1916871909
+      PenguinSlide_121: 739915074
+      PenguinSlide_122: 1066411389
+      PenguinSlide_123: -442011935
+      PenguinSlide_124: 1875902806
+      PenguinSlide_125: -1755694427
+      PenguinSlide_126: 1359849686
+      PenguinSlide_127: -1485697769
+      PenguinSlide_128: -919569534
+      PenguinSlide_129: 301770375
+      PenguinSlide_130: 1067311774
+      PenguinSlide_131: -1760015835
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

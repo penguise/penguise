@@ -1,0 +1,1756 @@
+fileFormatVersion: 2
+guid: a03ee2b93a0421047be2787f497d95c6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7678920968998459334
+    second: PenguinOutfitSlide_0_0
+  - first:
+      213: -4194313489340832744
+    second: PenguinOutfitSlide_0_1
+  - first:
+      213: 945148448835424892
+    second: PenguinOutfitSlide_0_2
+  - first:
+      213: -7875188812581528551
+    second: PenguinOutfitSlide_0_3
+  - first:
+      213: -9095121977832522172
+    second: PenguinOutfitSlide_0_4
+  - first:
+      213: -7565949241960593026
+    second: PenguinOutfitSlide_0_5
+  - first:
+      213: -8961036477433659466
+    second: PenguinOutfitSlide_0_6
+  - first:
+      213: -2236101547517799238
+    second: PenguinOutfitSlide_0_7
+  - first:
+      213: 4367520959603004373
+    second: PenguinOutfitSlide_0_8
+  - first:
+      213: -7388635136675825308
+    second: PenguinOutfitSlide_0_9
+  - first:
+      213: -1388610074007092644
+    second: PenguinOutfitSlide_0_10
+  - first:
+      213: -2079067803064050735
+    second: PenguinOutfitSlide_0_11
+  - first:
+      213: -2453311195699392330
+    second: PenguinOutfitSlide_0_12
+  - first:
+      213: -1459358131852467641
+    second: PenguinOutfitSlide_0_13
+  - first:
+      213: -7056357789289310520
+    second: PenguinOutfitSlide_0_14
+  - first:
+      213: -6945525789437957372
+    second: PenguinOutfitSlide_0_15
+  - first:
+      213: -6972356166214681585
+    second: PenguinOutfitSlide_0_16
+  - first:
+      213: 4386470572063308814
+    second: PenguinOutfitSlide_0_17
+  - first:
+      213: -993097465558348081
+    second: PenguinOutfitSlide_0_18
+  - first:
+      213: 8166929667583259664
+    second: PenguinOutfitSlide_0_19
+  - first:
+      213: 1424090654872011390
+    second: PenguinOutfitSlide_0_20
+  - first:
+      213: 3762239859599992646
+    second: PenguinOutfitSlide_0_21
+  - first:
+      213: -1326923918395302698
+    second: PenguinOutfitSlide_0_22
+  - first:
+      213: 2395265324580842238
+    second: PenguinOutfitSlide_0_23
+  - first:
+      213: -6341290271193012300
+    second: PenguinOutfitSlide_0_24
+  - first:
+      213: -3617694974441240554
+    second: PenguinOutfitSlide_0_25
+  - first:
+      213: 3358830851238234985
+    second: PenguinOutfitSlide_0_26
+  - first:
+      213: 8259178836315269498
+    second: PenguinOutfitSlide_0_27
+  - first:
+      213: -3833295654114714773
+    second: PenguinOutfitSlide_0_28
+  - first:
+      213: 1310340230312816893
+    second: PenguinOutfitSlide_0_29
+  - first:
+      213: -1282414453385473184
+    second: PenguinOutfitSlide_0_30
+  - first:
+      213: -6117971343957632439
+    second: PenguinOutfitSlide_0_31
+  - first:
+      213: -68347210240639854
+    second: PenguinOutfitSlide_0_32
+  - first:
+      213: -5424869235072698827
+    second: PenguinOutfitSlide_0_33
+  - first:
+      213: -8584884706310082862
+    second: PenguinOutfitSlide_0_34
+  - first:
+      213: -8201356972277200765
+    second: PenguinOutfitSlide_0_35
+  - first:
+      213: 5741864923738509710
+    second: PenguinOutfitSlide_0_36
+  - first:
+      213: 8582308907038089029
+    second: PenguinOutfitSlide_0_37
+  - first:
+      213: -7247481018554313753
+    second: PenguinOutfitSlide_0_38
+  - first:
+      213: 5194692292473082809
+    second: PenguinOutfitSlide_0_39
+  - first:
+      213: -7930906961032012289
+    second: PenguinOutfitSlide_0_40
+  - first:
+      213: 6354907624343623440
+    second: PenguinOutfitSlide_0_41
+  - first:
+      213: 2862877893313008081
+    second: PenguinOutfitSlide_0_42
+  - first:
+      213: -2277040247956010256
+    second: PenguinOutfitSlide_0_43
+  - first:
+      213: -5998646515435407851
+    second: PenguinOutfitSlide_0_44
+  - first:
+      213: -4612019500177966602
+    second: PenguinOutfitSlide_0_45
+  - first:
+      213: -5157472239499155305
+    second: PenguinOutfitSlide_0_46
+  - first:
+      213: 6256100660550857444
+    second: PenguinOutfitSlide_0_47
+  - first:
+      213: -3273986139125724298
+    second: PenguinOutfitSlide_0_48
+  - first:
+      213: -3151259494594050770
+    second: PenguinOutfitSlide_0_49
+  - first:
+      213: 6810727118250507875
+    second: PenguinOutfitSlide_0_50
+  - first:
+      213: -4624421969643164771
+    second: PenguinOutfitSlide_0_51
+  - first:
+      213: -4427730135658500549
+    second: PenguinOutfitSlide_0_52
+  - first:
+      213: 1940813341099338543
+    second: PenguinOutfitSlide_0_53
+  - first:
+      213: 5348393262359907064
+    second: PenguinOutfitSlide_0_54
+  - first:
+      213: -3274954968558390567
+    second: PenguinOutfitSlide_0_55
+  - first:
+      213: -2475447951286838331
+    second: PenguinOutfitSlide_0_56
+  - first:
+      213: 6036112017902631479
+    second: PenguinOutfitSlide_0_57
+  - first:
+      213: 4899368975983005966
+    second: PenguinOutfitSlide_0_58
+  - first:
+      213: -9199501310501700762
+    second: PenguinOutfitSlide_0_59
+  - first:
+      213: -4733099549405433056
+    second: PenguinOutfitSlide_0_60
+  - first:
+      213: 1926669889383296308
+    second: PenguinOutfitSlide_0_61
+  - first:
+      213: 4186198820272689787
+    second: PenguinOutfitSlide_0_62
+  - first:
+      213: 5794755080370812388
+    second: PenguinOutfitSlide_0_63
+  - first:
+      213: 732462275588645927
+    second: PenguinOutfitSlide_0_64
+  - first:
+      213: 6015484209510000716
+    second: PenguinOutfitSlide_0_65
+  - first:
+      213: 6364143451745213401
+    second: PenguinOutfitSlide_0_66
+  - first:
+      213: -5313033746144435526
+    second: PenguinOutfitSlide_0_67
+  - first:
+      213: -8297900556628891769
+    second: PenguinOutfitSlide_0_68
+  - first:
+      213: -5927491928656506715
+    second: PenguinOutfitSlide_0_69
+  - first:
+      213: 2867430975569331169
+    second: PenguinOutfitSlide_0_70
+  - first:
+      213: -7526997615174586752
+    second: PenguinOutfitSlide_0_71
+  - first:
+      213: 7259816108490507079
+    second: PenguinOutfitSlide_0_72
+  - first:
+      213: 3433689395361117336
+    second: PenguinOutfitSlide_0_73
+  - first:
+      213: -8060659746350768611
+    second: PenguinOutfitSlide_0_74
+  - first:
+      213: -1062139899311366818
+    second: PenguinOutfitSlide_0_75
+  - first:
+      213: -2208043431434245502
+    second: PenguinOutfitSlide_0_76
+  - first:
+      213: 6144985649269085968
+    second: PenguinOutfitSlide_0_77
+  - first:
+      213: 2614452578920661868
+    second: PenguinOutfitSlide_0_78
+  - first:
+      213: 3137401027410943573
+    second: PenguinOutfitSlide_0_79
+  - first:
+      213: 103993961748287629
+    second: PenguinOutfitSlide_0_80
+  - first:
+      213: -658901554496339417
+    second: PenguinOutfitSlide_0_81
+  - first:
+      213: -1554737830560548659
+    second: PenguinOutfitSlide_0_82
+  - first:
+      213: 7754753851217527333
+    second: PenguinOutfitSlide_0_83
+  - first:
+      213: 5476116974784917407
+    second: PenguinOutfitSlide_0_84
+  - first:
+      213: -6583622673507191966
+    second: PenguinOutfitSlide_0_85
+  - first:
+      213: -8567569209303684170
+    second: PenguinOutfitSlide_0_86
+  - first:
+      213: 5118531416635420268
+    second: PenguinOutfitSlide_0_87
+  - first:
+      213: -335989711649210850
+    second: PenguinOutfitSlide_0_88
+  - first:
+      213: -593265488227779252
+    second: PenguinOutfitSlide_0_89
+  - first:
+      213: -4698893444292292145
+    second: PenguinOutfitSlide_0_90
+  - first:
+      213: 3428281350462734237
+    second: PenguinOutfitSlide_0_91
+  - first:
+      213: 4933533297894083109
+    second: PenguinOutfitSlide_0_92
+  - first:
+      213: -2685639400680471449
+    second: PenguinOutfitSlide_0_93
+  - first:
+      213: -7644119287320180950
+    second: PenguinOutfitSlide_0_94
+  - first:
+      213: -6633496525031520873
+    second: PenguinOutfitSlide_0_95
+  - first:
+      213: 5452170299884195775
+    second: PenguinOutfitSlide_0_96
+  - first:
+      213: 372344909494456836
+    second: PenguinOutfitSlide_0_97
+  - first:
+      213: -5125355779251354468
+    second: PenguinOutfitSlide_0_98
+  - first:
+      213: -6645970879813893440
+    second: PenguinOutfitSlide_0_99
+  - first:
+      213: -8407888787069512403
+    second: PenguinOutfitSlide_0_100
+  - first:
+      213: -1797081008339351407
+    second: PenguinOutfitSlide_0_101
+  - first:
+      213: 8892561420128434890
+    second: PenguinOutfitSlide_0_102
+  - first:
+      213: 4524201407277663794
+    second: PenguinOutfitSlide_0_103
+  - first:
+      213: -5900418469198169376
+    second: PenguinOutfitSlide_0_104
+  - first:
+      213: -1489066835377292101
+    second: PenguinOutfitSlide_0_105
+  - first:
+      213: -1161683363906606432
+    second: PenguinOutfitSlide_0_106
+  - first:
+      213: 1628074951023292963
+    second: PenguinOutfitSlide_0_107
+  - first:
+      213: -2840958555757217386
+    second: PenguinOutfitSlide_0_108
+  - first:
+      213: -1785625415445406851
+    second: PenguinOutfitSlide_0_109
+  - first:
+      213: -589999473496569959
+    second: PenguinOutfitSlide_0_110
+  - first:
+      213: -1888297715116057581
+    second: PenguinOutfitSlide_0_111
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea87e2bd79bca7144b2c7e8407062f35
+      internalID: -1038952026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_1
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ee7a62415941f14c8d3e90d97257124
+      internalID: -1265682303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f02385ee9768d4cb11be34fdbe13ab
+      internalID: -1994687019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_3
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd6e79866047ba94b8c15365ee450b4d
+      internalID: 953840997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_4
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731d64262a6512741ae039aa66971567
+      internalID: 976286743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_5
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 342b7dde53c37de41bbe6016b25ff928
+      internalID: -1856330450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_6
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ec1e63ed1540c40a499b0f9f9bc1f4
+      internalID: -1180215371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_7
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 1698
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac6b575649dc1848aab3b7e98d18401
+      internalID: -1614824111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9385fe0bdcda78b45887474c6d0e487a
+      internalID: 1534045914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_9
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc06d5a233f13fb4887401a91ddf1434
+      internalID: 138442325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_10
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da021954876d96645bea614f9c8c7910
+      internalID: 340751419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_11
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de4ec578ce8406f4eb56e8ba0e7814ac
+      internalID: 842941657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_12
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c9b8f6858a6124d8da12d3d3993039
+      internalID: 928515964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_13
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd36e90ae99e04949950570c6c223a40
+      internalID: -1169953305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_14
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39917450d7f4d0348940f456ba0979ad
+      internalID: -130016621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_15
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 1415
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d9372563a860e54d97cdde8a5004de0
+      internalID: 11863303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b88fdceac33bbb447a359eff1d8fbf66
+      internalID: -636293378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_17
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 708befdc849831c40b57bd64a31602d3
+      internalID: 1346533516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_18
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e88c35d64f97454cb6e01714abb6484
+      internalID: 970603553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_19
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73b3e4a2b379da2449a5bd8b289badf0
+      internalID: -622177942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_20
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7d584340559e2c4e9cfa8140c4b2cb2
+      internalID: -1800616188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_21
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86077845ce1cfc4d86959a0a53cfc3a
+      internalID: 568849142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_22
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: febfb8a8b26f5244d8ec8f8eec3f063b
+      internalID: 1051505817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_23
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 1132
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64073b376ecdbd44c9fdb671e6e8af30
+      internalID: 1929551455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aec999e29d73734e8cd77696f12be1e
+      internalID: 1234699314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_25
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 955123f0918233d48975f108bb76b17d
+      internalID: -2138328248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_26
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddafc8d255dbc9c4282c3c23547e6c64
+      internalID: 628483989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_27
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a2ed7228cfeb8644af3395684e34376
+      internalID: 1233688709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_28
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc71e5de66113744aa5c165d76ebbe21
+      internalID: -2133441319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_29
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dec512228d69fa54f87e9df7ecf73b45
+      internalID: 646006041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_30
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc8804a08c794e459a287dde9fc1d69
+      internalID: -878484947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_31
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 849
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 988a9b57b68ab2b4a99375dcf95b11c3
+      internalID: -1479549948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1dd35d920e6dbf42a2490bdd423662d
+      internalID: -643193499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_33
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4ff7e9de3824674da79d5d27077520a
+      internalID: -1859127383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_34
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 101486a7de091b9418ac96a9ae900ddc
+      internalID: -581716974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_35
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f853f47e8754e04d8a05c8d3b550951
+      internalID: 168697256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_36
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e3282a4261f404e97f97d0f29ccd38
+      internalID: 645565068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_37
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd50b1bace3649e4b8432fc3c9d01062
+      internalID: -371487955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_38
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef98d77d2edcb2a4ead48534d14d3549
+      internalID: 1490275135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_39
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 566
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ca0ade85528964eaa4777df5273112
+      internalID: 753886831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8251b57eaccca4444832afe7a404c555
+      internalID: 1964907072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_41
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a82a834c98f39b6409084550f6a5933a
+      internalID: 1942302424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_42
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3def24caceeb312488c8624dfe9f2e3e
+      internalID: -2092298842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_43
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3fe440827d203a48aa9371458c4c6ef
+      internalID: 1472854323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_44
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26fc56f34ffb69040b221630cc24227d
+      internalID: 2055444155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_45
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59418ca6bd1056b458b518757d829d51
+      internalID: -342860552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_46
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c713719b9d3324d4b8dc240b10741a3b
+      internalID: 1916843613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_47
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 283
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36057a02142b3bc43b630d62b3ee0d0e
+      internalID: 801915791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c94eea82a86a72e4e8d9e241b0b941a8
+      internalID: 1035871781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_49
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 910d5d973d1aef441a305b821013316a
+      internalID: -1854184427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_50
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 420cb0f6918f826449aeb432eb4cdfa6
+      internalID: -745401389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_51
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f22c192e64318064aa6ce3c1931c2a5a
+      internalID: 973518559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_52
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7be365b9f8a044842b2fdcbf64a13cc5
+      internalID: 515653650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_53
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f6fe045295d9743860e149db3713a7
+      internalID: -369083678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_54
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9968ec5af7481594783d10936620ed76
+      internalID: -815703749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenguinOutfitSlide_55
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 0
+        width: 255
+        height: 283
+      alignment: 9
+      pivot: {x: 0.470588, y: 0.053004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 237978def183b71469df1cfacab81dde
+      internalID: -1050098212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 296c505a528f27640b4219ab2a24586e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PenguinOutfitSlide_0: -1038952026
+      PenguinOutfitSlide_1: -1265682303
+      PenguinOutfitSlide_10: 340751419
+      PenguinOutfitSlide_11: 842941657
+      PenguinOutfitSlide_12: 928515964
+      PenguinOutfitSlide_13: -1169953305
+      PenguinOutfitSlide_14: -130016621
+      PenguinOutfitSlide_15: 11863303
+      PenguinOutfitSlide_16: -636293378
+      PenguinOutfitSlide_17: 1346533516
+      PenguinOutfitSlide_18: 970603553
+      PenguinOutfitSlide_19: -622177942
+      PenguinOutfitSlide_2: -1994687019
+      PenguinOutfitSlide_20: -1800616188
+      PenguinOutfitSlide_21: 568849142
+      PenguinOutfitSlide_22: 1051505817
+      PenguinOutfitSlide_23: 1929551455
+      PenguinOutfitSlide_24: 1234699314
+      PenguinOutfitSlide_25: -2138328248
+      PenguinOutfitSlide_26: 628483989
+      PenguinOutfitSlide_27: 1233688709
+      PenguinOutfitSlide_28: -2133441319
+      PenguinOutfitSlide_29: 646006041
+      PenguinOutfitSlide_3: 953840997
+      PenguinOutfitSlide_30: -878484947
+      PenguinOutfitSlide_31: -1479549948
+      PenguinOutfitSlide_32: -643193499
+      PenguinOutfitSlide_33: -1859127383
+      PenguinOutfitSlide_34: -581716974
+      PenguinOutfitSlide_35: 168697256
+      PenguinOutfitSlide_36: 645565068
+      PenguinOutfitSlide_37: -371487955
+      PenguinOutfitSlide_38: 1490275135
+      PenguinOutfitSlide_39: 753886831
+      PenguinOutfitSlide_4: 976286743
+      PenguinOutfitSlide_40: 1964907072
+      PenguinOutfitSlide_41: 1942302424
+      PenguinOutfitSlide_42: -2092298842
+      PenguinOutfitSlide_43: 1472854323
+      PenguinOutfitSlide_44: 2055444155
+      PenguinOutfitSlide_45: -342860552
+      PenguinOutfitSlide_46: 1916843613
+      PenguinOutfitSlide_47: 801915791
+      PenguinOutfitSlide_48: 1035871781
+      PenguinOutfitSlide_49: -1854184427
+      PenguinOutfitSlide_5: -1856330450
+      PenguinOutfitSlide_50: -745401389
+      PenguinOutfitSlide_51: 973518559
+      PenguinOutfitSlide_52: 515653650
+      PenguinOutfitSlide_53: -369083678
+      PenguinOutfitSlide_54: -815703749
+      PenguinOutfitSlide_55: -1050098212
+      PenguinOutfitSlide_6: -1180215371
+      PenguinOutfitSlide_7: -1614824111
+      PenguinOutfitSlide_8: 1534045914
+      PenguinOutfitSlide_9: 138442325
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
