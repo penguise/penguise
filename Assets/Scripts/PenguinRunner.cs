@@ -186,6 +186,22 @@ public sealed class PenguinRunner : MonoBehaviour
     }
     // Raised when a visitor has gone in at the end of a visit route: the igloo's door and the stay in seconds.
     public event Action<IglooDoor, float> GuestArrived;
+
+    // A visitor seen by the owner of the igloo it visits: a black shape with no name (who it is stays hidden).
+    private static readonly Color SilhouetteTint = new Color(0.05f, 0.05f, 0.07f);
+    public bool Silhouette { get; set; }
+    // Share of a segment's length that must go sideways before the penguin turns to face that way (~20°).
+    private const float FlipMinSideways = 0.34f;
+    // A silhouette's trip: it sets off from a point in the open while inside its igloo (its own door stays
+    // shut) and, back at that point, vanishes, counted as inside again.
+    public bool Phantom { get; set; }
+
+    // While a guest: stays inside only `seconds` more (an ambush waits until its target is home).
+    public void EndStayIn(float seconds)
+    {
+        if (state == State.Guest)
+            waitLeft = Mathf.Max(0f, seconds);
+    }
     public bool IsInside => state == State.Inside;
     public bool IsRunning => state == State.RunningIn || state == State.RunningOut
         || state == State.Visiting || state == State.Returning || state == State.GoingFishing
@@ -603,7 +619,8 @@ public sealed class PenguinRunner : MonoBehaviour
     {
         if (knockedOut || gone || visit == null || !visit.Valid || visit.EndDoor == null)
             return false;
-        if (state == State.Inside ? visit.StartDoor != Door : state != State.Idle || visit.StartDoor != null)
+        bool fromOpen = Phantom && state == State.Inside && visit.StartDoor == null;
+        if (!fromOpen && (state == State.Inside ? visit.StartDoor != Door : state != State.Idle || visit.StartDoor != null))
             return false;
         if (back != null && (!back.Valid || back.EndDoor != visit.EndDoor))
             return false;
@@ -695,9 +712,10 @@ public sealed class PenguinRunner : MonoBehaviour
     {
         if (knockedOut || gone || go == null || !go.Valid || go.EndDoor != null || bodyFrames == null
             || clothesFrames == null || bodyFrames.Length == 0 || bodyFrames.Length != clothesFrames.Length || fps <= 0f
-            || back != null && (!back.Valid || back.StartDoor != null || back.EndDoor != Door))
+            || back != null && (!back.Valid || back.StartDoor != null || back.EndDoor != (Phantom ? null : Door)))
             return false;
-        if (state == State.Inside ? go.StartDoor != Door : state != State.Idle || go.StartDoor != null)
+        bool fromOpen = Phantom && state == State.Inside && go.StartDoor == null;
+        if (!fromOpen && (state == State.Inside ? go.StartDoor != Door : state != State.Idle || go.StartDoor != null))
             return false;
         returnRoute = back;
         actBody = bodyFrames;
@@ -853,7 +871,7 @@ public sealed class PenguinRunner : MonoBehaviour
             }
             else if (backward && travelled <= 0f)
             {
-                if (route.StartDoor != null)
+                if (route.StartDoor != null || Phantom)
                     Arrive(State.Inside, ref startDrive);
                 else
                 {
@@ -884,6 +902,8 @@ public sealed class PenguinRunner : MonoBehaviour
     private void Arrive(State inside, ref DoorDrive drive)
     {
         state = inside;
+        if (inside == State.Inside)
+            Phantom = false;
         SetVisible(false);
         StartDoor(ref drive, false);
     }
@@ -1000,7 +1020,9 @@ public sealed class PenguinRunner : MonoBehaviour
         float t = span > 0f ? Mathf.Clamp01((distance - distances[i - 1]) / span) : 1f;
         Vector2 position = Vector2.Lerp(points[i - 1], points[i], t);
         float dx = (points[i].x - points[i - 1].x) * (forward ? 1f : -1f);
-        bool flip = Mathf.Abs(dx) > 1e-4f ? dx < 0f : body.flipX;
+        // Turns to face left or right only on a segment that clearly goes sideways: on a nearly vertical way
+        // the small left-right wiggles between route points flipped the penguin back and forth every segment.
+        bool flip = Mathf.Abs(dx) > FlipMinSideways * span ? dx < 0f : body.flipX;
         Sprite bodySprite, clothesSprite;
         float lying = 0f;
         if (Sliding)
@@ -1076,8 +1098,8 @@ public sealed class PenguinRunner : MonoBehaviour
         clothes.sprite = clothesSprite;
         body.flipX = clothes.flipX = flip;
         Color tint = Color.Lerp(Color.white, InsideTint, shade);
-        body.color = tint;
-        clothes.color = clothesColor * tint;
+        body.color = Silhouette ? SilhouetteTint : tint;
+        clothes.color = Silhouette ? SilhouetteTint : clothesColor * tint;
         bool near = IsActing && !float.IsNaN(actSortY) && Vector2.Distance(position, actPosition) < ActSortReach;
         int order = DepthOrder(near ? actSortY : position.y);
         body.sortingOrder = order;
@@ -1085,7 +1107,7 @@ public sealed class PenguinRunner : MonoBehaviour
         if (tackle != null)
             tackle.sortingOrder = order + 2;
         if (label != null)
-            label.enabled = !inside;
+            label.enabled = !inside && !Silhouette;
     }
 
     // Standing on the slot: idle art, facing the middle.
@@ -1176,6 +1198,6 @@ public sealed class PenguinRunner : MonoBehaviour
     {
         body.enabled = clothes.enabled = visible;
         if (label != null)
-            label.enabled = visible;
+            label.enabled = visible && !Silhouette;
     }
 }

@@ -116,19 +116,25 @@ public sealed class GameLayout : MonoBehaviour
     // Preview: the slot (1-based, 0 off) played as "us" when there is no session (Game opened directly in
     // the Editor); with a session the local player's roster slot is used.
     [SerializeField, Range(0, 8)] private int playAs;
-    // What the local player does at night (preview until roles are dealt): once the target choice ends,
-    // the local penguin acts on its pick by itself (see StartNightAction). The first four are igloo cues seen
-    // from outside while the visitor is inside; the others are role clips at the target igloo; Shield plays
-    // over its own igloo whatever was picked. Picking the ice hole goes fishing instead.
+    // A night clip: the first four are igloo cues seen from outside while the visitor is inside; the others
+    // are role clips at the target igloo; Shield plays over its own igloo.
     public enum NightAction
     {
         KnockOut, Heal, Steal, Poison, Watchman, Trapper, TrapSlip, Detective, Lookout, Tracker, TrackerLost,
         Cleaner, Framer, Shield,
     }
-    [FormerlySerializedAs("visitAction"), SerializeField] private NightAction visitAction = NightAction.KnockOut;
-    public NightAction VisitAction { get => visitAction; set => visitAction = value; }
-    // Agreed fishing odds: a catch 75% of the time (tuning value).
-    public const float CatchChance = 0.75f;
+    // Test only (user requirement, temporary): the local player's role in the local preview instead of the
+    // random deal (MatchTimeline puts it on the local slot after RoleDeck dealt; the deal itself is
+    // untouched). Random keeps the dealt role. Changing it in Play mode restarts the match.
+    public enum TestRoleChoice
+    {
+        Random, Doctor, Fool, Watchman, TraitorWatchman, Trapper, TraitorTrapper, Detective, TraitorDetective,
+        Tracker, TraitorTracker, Lookout, TraitorLookout, Cleaner, Framer, Poisoner, Shieldbearer, Hunter, Thief,
+    }
+    [SerializeField] private TestRoleChoice testRole;
+    public TestRoleChoice TestRole => testRole;
+    // Agreed fishing odds (FishRules, tuning value).
+    public const float CatchChance = FishRules.CatchChance;
     private TrackerTrail trackerTrail;
     private readonly List<SpriteFlipbook> shields = new List<SpriteFlipbook>();
     private readonly List<SpriteRenderer> trapPeels = new List<SpriteRenderer>();
@@ -157,6 +163,15 @@ public sealed class GameLayout : MonoBehaviour
     private int chosenTarget = -1;
     public bool ChoosingTarget => choosingTarget;
     public int ChosenTarget => chosenTarget;
+    // Two ways to act on an igloo (user requirement: a red traitor uses its role or knocks out): set for the
+    // choice by MatchTimeline. A click on an igloo then opens a menu over it (MenuTarget, drawn by
+    // GameHudController) and the pick is made there; ChosenKnockOut tells which way was picked.
+    private bool twoWays;
+    private int menuTarget = -1;
+    private bool chosenKnockOut;
+    public bool TwoWays => twoWays;
+    public int MenuTarget => menuTarget;
+    public bool ChosenKnockOut => chosenKnockOut && chosenTarget >= 0;
     public IReadOnlyList<IglooDoor> Doors => doors;
     private readonly List<IglooAction> actions = new List<IglooAction>();
     // Per igloo: what the outside sees while a visitor is inside (knock-out or heal).
@@ -362,7 +377,10 @@ public sealed class GameLayout : MonoBehaviour
     // when standing there), a stay of VisitSeconds while the igloo plays `action` (knock-out: its lamp flickers and
     // it shakes; heal: it beats with a mint glow and sparkles), then back into its own igloo. False if it is
     // busy, the slots are invalid or no route keeps clear of the igloos.
-    public bool Visit(int slot, int target, IglooAction.Kind action = IglooAction.Kind.KnockOut)
+    public bool Visit(int slot, int target, IglooAction.Kind action = IglooAction.Kind.KnockOut) =>
+        VisitFor(slot, target, action, VisitSeconds);
+
+    private bool VisitFor(int slot, int target, IglooAction.Kind action, float stay)
     {
         if (slot < 0 || slot >= runners.Count || target < 0 || target >= runners.Count || slot == target
             || runners[slot] == null)
@@ -371,6 +389,17 @@ public sealed class GameLayout : MonoBehaviour
         bool inside = runner.Current == PenguinRunner.State.Inside;
         if (!inside && runner.Current != PenguinRunner.State.Idle)
             return false;
+        if (phantomRun)
+        {
+            // A silhouette: from beside the ice hole into the igloo and back the same way.
+            PenguinRunner.Route trip = OpenRoute(target, PhantomPoint(target), null);
+            if (trip == null || !runner.Visit(trip, null, GameRunSpeed, stay))
+                return false;
+            visitActions[slot] = action;
+            silentVisitors.Remove(slot);
+            ambushes.Remove(slot);
+            return true;
+        }
         PenguinRunner.Route back = VisitRoute(slot, target, false);
         PenguinRunner.Route visit = inside ? back : VisitRoute(slot, target, true);
         if (back == null || visit == null)
@@ -378,9 +407,11 @@ public sealed class GameLayout : MonoBehaviour
             Debug.LogWarning($"No route from igloo {slot + 1} to igloo {target + 1}.", this);
             return false;
         }
-        if (!runner.Visit(visit, inside ? null : back, GameRunSpeed, VisitSeconds))
+        if (!runner.Visit(visit, inside ? null : back, GameRunSpeed, stay))
             return false;
         visitActions[slot] = action;
+        silentVisitors.Remove(slot);
+        ambushes.Remove(slot);
         return true;
     }
 
@@ -501,35 +532,70 @@ public sealed class GameLayout : MonoBehaviour
         int self = LocalSlot;
         if (slot == IceHoleTarget)
             return !IsOut(self);
+        if (shieldChoice)
+            return slot == self && shieldUsable && !IsOut(self);
         return !IsOut(self) && !IsOut(slot) && slot != self;
     }
 
-    public void BeginTargetChoice()
+    // Shieldbearer (user requirement): it either shields its own igloo or goes fishing, so only its own igloo
+    // (while shields are left) and the ice hole can be picked.
+    private bool shieldChoice, shieldUsable;
+    public bool ShieldChoice => shieldChoice;
+
+    // `twoWays`: a red traitor (role or knock-out, see TwoWays). `shield`: the Shieldbearer's choice, own igloo
+    // (if `shieldsLeft`) or the ice hole.
+    public void BeginTargetChoice(bool twoWays = false, bool shield = false, bool shieldsLeft = true)
     {
         choosingTarget = true;
         chosenTarget = -1;
+        shieldChoice = shield;
+        shieldUsable = shield && shieldsLeft;
+        this.twoWays = twoWays && !shield;
+        menuTarget = -1;
+        chosenKnockOut = false;
         RefreshTargetMarks();
     }
 
     public void EndTargetChoice()
     {
         choosingTarget = false;
+        menuTarget = -1;
         RefreshTargetMarks();
     }
 
     // Picks `slot` or IceHoleTarget (or clears the pick with -1); a target that cannot be picked is ignored.
-    public void ChooseTarget(int slot)
+    // `knockOut`: with two ways to act, the igloo is picked to knock out instead of for the role.
+    public void ChooseTarget(int slot, bool knockOut = false)
     {
         if (!choosingTarget || slot != -1 && !CanTarget(slot))
             return;
         chosenTarget = slot;
+        chosenKnockOut = knockOut && twoWays && slot >= 0;
+        menuTarget = -1;
         RefreshTargetMarks();
+    }
+
+    public void CloseTargetMenu() => menuTarget = -1;
+
+    // Screen point (bottom-left origin) just above the top of igloo `slot`, or null.
+    public Vector2? IglooScreenTop(int slot)
+    {
+        if (layoutCamera == null || generated == null || iglooPositions == null || iglooOutline == null
+            || slot < 0 || slot >= iglooPositions.Length)
+            return null;
+        float top = float.MinValue;
+        foreach (Vector2 point in iglooOutline)
+            top = Mathf.Max(top, point.y);
+        Vector3 world = generated.TransformPoint(iglooPositions[slot] + new Vector2(domeCenter.x, top));
+        return layoutCamera.WorldToScreenPoint(world);
     }
 
     private void RefreshTargetMarks()
     {
         if (chosenTarget != -1 && !CanTarget(chosenTarget))
             chosenTarget = -1;
+        if (menuTarget != -1 && (!choosingTarget || !CanTarget(menuTarget)))
+            menuTarget = -1;
         int self = LocalSlot, vote = LocalVote;
         for (int i = 0; i < iglooMarks.Count; i++)
             SetIglooMark(i, choosingTarget
@@ -581,24 +647,34 @@ public sealed class GameLayout : MonoBehaviour
             return;
         }
         int pick = OnIceHole(point) ? IceHoleTarget : IglooAt(point);
+        if (twoWays && pick >= 0)
+        {
+            // Two ways to act: the menu over the igloo picks (a second click on the igloo closes it).
+            if (CanTarget(pick))
+                menuTarget = menuTarget == pick ? -1 : pick;
+            return;
+        }
+        menuTarget = -1;
         if (pick != -1 && CanTarget(pick))
             ChooseTarget(pick == chosenTarget ? -1 : pick);
     }
 
     // The local player's night action on its pick, started by the match clock when the choice ends: the ice
-    // hole goes fishing (a catch at CatchChance), an igloo gets VisitAction (Shield: over its own igloo,
-    // whatever igloo was picked). No pick: it stays home. False if nothing started.
-    public bool StartNightAction()
+    // hole goes fishing (a catch at CatchChance), an igloo gets `visitAction` (its role's clip; Shield: over
+    // its own igloo, when that was picked). No pick: it stays home. False if nothing started.
+    public bool StartNightAction(NightAction visitAction)
     {
         int slot = LocalSlot;
         if (IsOut(slot))
             return false;
         if (chosenTarget == IceHoleTarget)
             return GoFishing(slot, Random.value < CatchChance);
-        if (visitAction == NightAction.Shield)
-            return PlayShield(slot);
         if (chosenTarget < 0 || !CanTarget(chosenTarget))
             return false;
+        if (visitAction == NightAction.Shield || chosenTarget == slot)
+            return chosenTarget == slot && PlayShield(slot);
+        if (ChosenKnockOut)
+            return Visit(slot, chosenTarget, IglooAction.Kind.KnockOut);
         switch (visitAction)
         {
             case NightAction.KnockOut: return Visit(slot, chosenTarget, IglooAction.Kind.KnockOut);
@@ -606,6 +682,273 @@ public sealed class GameLayout : MonoBehaviour
             case NightAction.Steal: return Visit(slot, chosenTarget, IglooAction.Kind.Steal);
             case NightAction.Poison: return Visit(slot, chosenTarget, IglooAction.Kind.Poison);
             default: return StartRoleAct(slot, chosenTarget, visitAction);
+        }
+    }
+
+    // Night playback (NightPlayback, from NightResolver's result): ways to show a resolved night as the local
+    // player sees it. Visitors to the local igloo show as nameless black shapes (ShowAsSilhouette).
+    private readonly HashSet<int> silentVisitors = new HashSet<int>();
+    private readonly HashSet<int> silhouettes = new HashSet<int>();
+    private readonly Dictionary<int, int> ambushes = new Dictionary<int, int>();
+    // Where the Tracker clip's trail leads: an igloo, IceHoleTarget, or the next igloo (preview).
+    public const int TrackNextIgloo = int.MinValue;
+    private int trackerDestination = TrackNextIgloo;
+    private bool trackerTrailShown = true;
+    // An ambush gives up waiting for its target after this long.
+    private const float AmbushMaxWait = 30f;
+
+    // `clip` by the penguin of `slot` at igloo `target`: the igloo cues (KnockOut, Heal, Steal, Poison) as a
+    // visit, Shield over its own igloo, the others as role clips. `trackedTo` is where the Tracker's trail
+    // leads (see TrackNextIgloo); `trail` false plays the Tracker clip without it. False if nothing started.
+    public bool PlayNightClip(int slot, int target, NightAction clip, int trackedTo = TrackNextIgloo, bool trail = true)
+    {
+        if (slot < 0 || slot >= runners.Count || runners[slot] == null || IsOut(slot))
+            return false;
+        if (clip == NightAction.Shield)
+            return PlayShield(slot);
+        if (target < 0 || target >= runners.Count || target == slot)
+            return false;
+        switch (clip)
+        {
+            case NightAction.KnockOut: return Visit(slot, target, IglooAction.Kind.KnockOut);
+            case NightAction.Heal: return Visit(slot, target, IglooAction.Kind.Heal);
+            case NightAction.Steal: return Visit(slot, target, IglooAction.Kind.Steal);
+            case NightAction.Poison: return Visit(slot, target, IglooAction.Kind.Poison);
+        }
+        trackerDestination = trackedTo;
+        trackerTrailShown = trail;
+        bool started = StartRoleAct(slot, target, clip);
+        trackerDestination = TrackNextIgloo;
+        trackerTrailShown = true;
+        return started;
+    }
+
+    // A visit with no cue at the igloo: seen going in, staying VisitSeconds and coming out.
+    public bool VisitQuietly(int slot, int target)
+    {
+        if (!Visit(slot, target))
+            return false;
+        silentVisitors.Add(slot);
+        return true;
+    }
+
+    // A knock-out that waits for its target (user-approved ambush): the visitor goes in while the owner is out
+    // on its own action and stays until the owner is back inside; then the knock-out cue plays and the
+    // visitor leaves after VisitSeconds.
+    public bool Ambush(int slot, int target)
+    {
+        if (!VisitFor(slot, target, IglooAction.Kind.KnockOut, AmbushMaxWait))
+            return false;
+        silentVisitors.Add(slot);
+        ambushes[slot] = target;
+        return true;
+    }
+
+    // A visitor seen only as someone who came (user-approved: a role used outside the igloo, or a slip on a
+    // peel the owner must not know about): it runs to the door, stands there one breath and runs home.
+    public bool ComeToDoor(int slot, int target)
+    {
+        if (slot < 0 || slot >= runners.Count || target < 0 || target >= runners.Count || slot == target
+            || runners[slot] == null || IsOut(slot) || idleFrames == null || idleOutfitFrames == null
+            || idleFrames.Length < PenguinIdle.FramesPerBreath || idleOutfitFrames.Length < PenguinIdle.FramesPerBreath)
+            return false;
+        PenguinRunner runner = runners[slot];
+        bool inside = runner.Current == PenguinRunner.State.Inside;
+        if (!inside && runner.Current != PenguinRunner.State.Idle)
+            return false;
+        // One breath of the idle sheet (its first clip is Breathe, from the top).
+        var body = new Sprite[PenguinIdle.FramesPerBreath];
+        var outfit = new Sprite[PenguinIdle.FramesPerBreath];
+        System.Array.Copy(idleFrames, body, body.Length);
+        System.Array.Copy(idleOutfitFrames, outfit, outfit.Length);
+        Vector2 door = iglooPositions[target] + IglooPoint(RoleDoorFront);
+        if (phantomRun)
+            door += new Vector2(PhantomSpotOffset * DoorSpotGap, -0.06f * Mathf.Abs(PhantomSpotOffset));
+        PenguinRunner.Route go = ActRoute(slot, target, door, !inside), back = ActRoute(slot, target, door, null);
+        return go != null && back != null
+            && runner.GoAct(go, back, GameRunSpeed, body, outfit, PenguinIdle.FramesPerSecond, door, false);
+    }
+
+    // Starts `start` once `ready` holds (checked every frame), unless `timeout` seconds pass first. Used to
+    // show a slip on the local Trapper's peel only once the peel lies there.
+    public void When(System.Func<bool> ready, System.Func<bool> start, float timeout)
+    {
+        if (ready != null && start != null)
+            pendingStarts.Add((ready, start, Time.time + timeout));
+    }
+
+    private readonly Dictionary<int, float> cueFreeAt = new Dictionary<int, float>();
+    // Pause between two igloo cues at one igloo.
+    public const float CueGap = 0.2f;
+    private readonly List<(System.Func<bool> Ready, System.Func<bool> Start, float Until)> pendingStarts =
+        new List<(System.Func<bool>, System.Func<bool>, float)>();
+
+    // The trapper's peel lies at igloo `igloo`'s door.
+    public bool TrapPeelLaid(int igloo) =>
+        igloo >= 0 && igloo < trapPeels.Count && trapPeels[igloo] != null && trapPeels[igloo].enabled;
+
+    // A visitor stopped by the Shieldbearer's shield: it runs to the door, startles at the shield and runs home;
+    // the shield shows over that igloo.
+    public bool BounceOffShield(int slot, int target)
+    {
+        if (slot < 0 || slot >= runners.Count || target < 0 || target >= runners.Count || slot == target
+            || runners[slot] == null || IsOut(slot))
+            return false;
+        PenguinRunner runner = runners[slot];
+        bool inside = runner.Current == PenguinRunner.State.Inside;
+        if (!inside && runner.Current != PenguinRunner.State.Idle)
+            return false;
+        RoleClipArt startle = RoleArt("Startle");
+        if (startle == null)
+            return false;
+        Vector2 door = iglooPositions[target] + IglooPoint(RoleDoorFront);
+        PenguinRunner.Route go = ActRoute(slot, target, door, !inside), back = ActRoute(slot, target, door, null);
+        if (go == null || back == null || !runner.GoAct(go, back, GameRunSpeed, startle.Body, startle.Outfit,
+                startle.Fps, door, false))
+            return false;
+        PlayShield(target);
+        return true;
+    }
+
+    // Starts `start` for the penguin of `slot` as a silhouette (user requirement: who it is and where it came
+    // from stay hidden): a nameless black shape that appears beside the ice hole, on the side of the igloo it
+    // goes to, and vanishes there again on the way back. False if nothing started.
+    // `spot` of `spots`: several shapes at one igloo appear at their own points along the hole's rim and stand
+    // at their own places by the door, so they never overlap (user-approved).
+    public bool AsSilhouette(int slot, System.Func<bool> start, int spot = 0, int spots = 1)
+    {
+        if (slot < 0 || slot >= runners.Count || runners[slot] == null
+            || runners[slot].Current != PenguinRunner.State.Inside)
+            return false;
+        PenguinRunner runner = runners[slot];
+        runner.Silhouette = runner.Phantom = true;
+        phantomRun = true;
+        phantomSpots = Mathf.Max(1, spots);
+        phantomSpot = Mathf.Clamp(spot, 0, phantomSpots - 1);
+        bool started;
+        try
+        {
+            started = start();
+        }
+        finally
+        {
+            phantomRun = false;
+            phantomSpot = 0;
+            phantomSpots = 1;
+        }
+        if (started)
+            silhouettes.Add(slot);
+        else
+            runner.Silhouette = runner.Phantom = false;
+        return started;
+    }
+
+    private bool phantomRun;
+    private int phantomSpot, phantomSpots = 1;
+    // Where shapes appear around the ice hole (an ellipse on its snow rim, ground perspective) and how far
+    // apart neighbouring spots sit on it (radians); at the door, neighbouring shapes stand this far apart.
+    private static readonly Vector2 PhantomRim = new Vector2(0.72f, 0.45f);
+    private const float PhantomSpread = 0.55f;
+    // The spots of all shapes together span at most this angle (radians), so none starts on the far side.
+    private const float PhantomMaxSpan = 2f;
+    private const float DoorSpotGap = 0.32f;
+
+    // Sideways offset of the current shape's spot from the middle one (-1 .. 1 per neighbour).
+    private float PhantomSpotOffset => phantomSpot - (phantomSpots - 1) * 0.5f;
+
+    // Starts `start` after `seconds` (night playback: several visitors to one igloo set off one after another).
+    public void After(float seconds, System.Func<bool> start)
+    {
+        float at = Time.time + seconds;
+        When(() => Time.time >= at, start, seconds + 30f);
+    }
+
+    // Where a silhouette appears and vanishes: the stand beside the ice hole on the side of igloo `target`.
+    private Vector2 PhantomPoint(int target)
+    {
+        Vector2 toward = iglooPositions[target] + domeCenter - FishingWater;
+        float spread = phantomSpots > 1 ? Mathf.Min(PhantomSpread, PhantomMaxSpan / (phantomSpots - 1)) : 0f;
+        float angle = Mathf.Atan2(toward.y / PhantomRim.y, toward.x / PhantomRim.x) + PhantomSpotOffset * spread;
+        return FishingWater + new Vector2(Mathf.Cos(angle) * PhantomRim.x, Mathf.Sin(angle) * PhantomRim.y);
+    }
+
+    // A route in the open around igloo `target`: from `from` to its tunnel (`to` null) or to the point `to`.
+    // Null when no way keeps clear of the igloos.
+    private PenguinRunner.Route OpenRoute(int target, Vector2 from, Vector2? to)
+    {
+        if (iglooPositions == null || target < 0 || target >= iglooPositions.Length || doors.Count != iglooPositions.Length)
+            return null;
+        Vector2 origin = iglooPositions[target] + domeCenter;
+        var domes = new List<Vector2>();
+        foreach (Vector2 position in iglooPositions)
+            domes.Add((position - iglooPositions[target]) / unitsPerPixel);
+        Rect area = Rect.MinMaxRect((WalkArea.xMin - origin.x) / unitsPerPixel, (WalkArea.yMin - origin.y) / unitsPerPixel,
+            (WalkArea.xMax - origin.x) / unitsPerPixel, (WalkArea.yMax - origin.y) / unitsPerPixel);
+        var hole = new[] { ((IceHole - origin) / unitsPerPixel, IceHoleClearance / unitsPerPixel) };
+        Vector2? end = to.HasValue ? (to.Value - origin) / unitsPerPixel : (Vector2?)null;
+        List<IglooGround.Waypoint> path = IglooGround.PathBetween((from - origin) / unitsPerPixel, target, target,
+            domes, area, hole, end);
+        PenguinRunner.Route route = path == null ? null
+            : MakeRoute(path, origin, null, to.HasValue ? null : doors[target], from);
+        if (route != null && to.HasValue)
+            route.Points[route.Points.Length - 1] = to.Value;
+        return route;
+    }
+
+    // A role clip's way to `point` at igloo `near` (`fromSlot` as PointRoute; null: back home). A silhouette
+    // comes from and goes back to the ice hole instead.
+    private PenguinRunner.Route ActRoute(int slot, int near, Vector2 point, bool? fromSlot)
+    {
+        if (!phantomRun)
+            return PointRoute(slot, near, point, fromSlot);
+        Vector2 phantom = PhantomPoint(near);
+        return fromSlot.HasValue ? OpenRoute(near, phantom, point) : OpenRoute(near, point, phantom);
+    }
+
+    private void TickNightPlayback()
+    {
+        for (int i = pendingStarts.Count - 1; i >= 0; i--)
+        {
+            var (ready, start, until) = pendingStarts[i];
+            if (Time.time > until)
+                pendingStarts.RemoveAt(i);
+            else if (ready())
+            {
+                pendingStarts.RemoveAt(i);
+                start();
+            }
+        }
+        if (silhouettes.Count > 0)
+            foreach (int slot in new List<int>(silhouettes))
+            {
+                PenguinRunner runner = slot < runners.Count ? runners[slot] : null;
+                if (runner != null && runner.Current != PenguinRunner.State.Inside
+                    && runner.Current != PenguinRunner.State.Idle)
+                    continue;
+                if (runner != null)
+                    runner.Silhouette = false;
+                silhouettes.Remove(slot);
+            }
+        if (ambushes.Count == 0)
+            return;
+        foreach (var pair in new List<KeyValuePair<int, int>>(ambushes))
+        {
+            PenguinRunner visitor = pair.Key < runners.Count ? runners[pair.Key] : null;
+            PenguinRunner owner = pair.Value < runners.Count ? runners[pair.Value] : null;
+            if (visitor == null || owner == null || !visitor.IsVisiting)
+            {
+                ambushes.Remove(pair.Key);
+                continue;
+            }
+            if (visitor.Current != PenguinRunner.State.Guest || owner.Current != PenguinRunner.State.Inside
+                || cueFreeAt.TryGetValue(pair.Value, out float free) && Time.time < free)
+                continue;
+            // One cue at a time: a second ambush at the same igloo waits for the first to end.
+            cueFreeAt[pair.Value] = Time.time + VisitSeconds + CueGap;
+            ambushes.Remove(pair.Key);
+            if (pair.Value < actions.Count && actions[pair.Value] != null)
+                actions[pair.Value].Play(VisitSeconds, IglooAction.Kind.KnockOut);
+            visitor.EndStayIn(VisitSeconds);
         }
     }
 
@@ -878,6 +1221,9 @@ public sealed class GameLayout : MonoBehaviour
     // clock calls it when morning comes.
     public void ClearNightMarks()
     {
+        ambushes.Clear();
+        pendingStarts.Clear();
+        cueFreeAt.Clear();
         foreach (SpriteFlipbook shield in shields)
             if (shield != null)
                 shield.Stop();
@@ -1344,13 +1690,14 @@ public sealed class GameLayout : MonoBehaviour
     // route ends with a straight run of TrapSlipRunUp from the left into that pose.
     private static readonly Vector2 TrapSlipStart = new Vector2(-0.267f, 0f);
     private const float TrapSlipRunUp = 0.6f;
-    // The Survivor's shield over its own igloo (it stays inside). False if it is not inside or has no art.
+    // The Shieldbearer's shield over its own igloo (it stays inside). False if it is not inside or has no art.
     private bool PlayShield(int slot)
     {
         if (slot >= shields.Count || shields[slot] == null || shieldFrames == null || shieldFrames.Length == 0
             || runners[slot].Current != PenguinRunner.State.Inside)
             return false;
-        shields[slot].Play(shieldFrames, 20f, 1f);
+        // Once (user requirement): the badge pops, the bubble rises, holds and fades.
+        shields[slot].Play(shieldFrames, 20f, 0f, true);
         return true;
     }
 
@@ -1389,8 +1736,8 @@ public sealed class GameLayout : MonoBehaviour
                     position = iglooPositions[target] + stand;
                     start = position + new Vector2(flip ? LookoutHide : -LookoutHide, 0f);
                     Vector2 approach = start + LookoutApproach;
-                    go = WithStraightEnd(PointRoute(slot, target, approach, false), start);
-                    back = WithStraightStart(start, PointRoute(slot, target, approach, null));
+                    go = WithStraightEnd(ActRoute(slot, target, approach, false), start);
+                    back = WithStraightStart(start, ActRoute(slot, target, approach, null));
                     break;
                 }
                 else if (role == NightAction.TrapSlip)
@@ -1399,10 +1746,10 @@ public sealed class GameLayout : MonoBehaviour
                     start = position + TrapSlipStart;
                 }
                 if (role == NightAction.TrapSlip)
-                    go = WithStraightEnd(PointRoute(slot, target, start - new Vector2(TrapSlipRunUp, 0f), false), start);
+                    go = WithStraightEnd(ActRoute(slot, target, start - new Vector2(TrapSlipRunUp, 0f), false), start);
                 else
-                    go = PointRoute(slot, target, start, false);
-                back = PointRoute(slot, target, position, null);
+                    go = ActRoute(slot, target, start, false);
+                back = ActRoute(slot, target, position, null);
                 break;
         }
         if (go == null || back == null)
@@ -1476,7 +1823,7 @@ public sealed class GameLayout : MonoBehaviour
         }
         bool going = actor.GoAct(go, back, GameRunSpeed, art.Body, art.Outfit, art.Fps, position, flip, loop, sortY,
             labelLift, wait);
-        if (going && trackerTrail != null
+        if (going && trackerTrail != null && trackerTrailShown
             && (role == NightAction.Tracker || role == NightAction.TrackerLost))
         {
             Transform wentInto = null;
@@ -1486,16 +1833,25 @@ public sealed class GameLayout : MonoBehaviour
         return going;
     }
 
-    // The way the owner of igloo `target` went for the Tracker clip (to the next igloo), from where it comes out
-    // of its door to where it goes in (or stands at the hole): the route's points outside the tunnels. Null if
-    // there is no route.
+    // The way the owner of igloo `target` went for the Tracker clip (trackerDestination: an igloo, the ice hole,
+    // or the next igloo as a preview), from where it comes out of its door to where it goes in (or stands at the
+    // hole): the route's points outside the tunnels. Null if there is no route.
     private List<Vector2> TrackerTrailPoints(int target, out Transform wentInto)
     {
         wentInto = null;
-        int to = (target + 1) % iglooPositions.Length;
-        PenguinRunner.Route route = VisitRoute(target, to, false);
-        if (to < actions.Count && actions[to] != null)
-            wentInto = actions[to].transform;
+        int to = trackerDestination == TrackNextIgloo ? (target + 1) % iglooPositions.Length : trackerDestination;
+        PenguinRunner.Route route;
+        if (to == IceHoleTarget)
+        {
+            int side = FishingSide(target, false);
+            route = side == 0 ? null : FishingRoute(target, side, false);
+        }
+        else
+        {
+            route = to >= 0 && to < iglooPositions.Length && to != target ? VisitRoute(target, to, false) : null;
+            if (to >= 0 && to < actions.Count && actions[to] != null)
+                wentInto = actions[to].transform;
+        }
         if (route == null || !route.Valid)
             return null;
         var points = new List<Vector2>();
@@ -1639,6 +1995,7 @@ public sealed class GameLayout : MonoBehaviour
         AlignWithBackground();
         ApplyRunSetting();
         ComeOutWhenHome();
+        TickNightPlayback();
         if (choosingTarget || voting)
             RefreshTargetMarks();
         if (voting)
@@ -1705,6 +2062,11 @@ public sealed class GameLayout : MonoBehaviour
         visitRoutes.Clear();
         fishingRoutes.Clear();
         visitActions.Clear();
+        silentVisitors.Clear();
+        pendingStarts.Clear();
+        cueFreeAt.Clear();
+        silhouettes.Clear();
+        ambushes.Clear();
         iglooPositions = feet = null;
         renderedRun = false;
         shields.Clear();
@@ -1957,6 +2319,8 @@ public sealed class GameLayout : MonoBehaviour
     {
         int igloo = doors.IndexOf(door);
         if (igloo < 0 || igloo >= actions.Count || actions[igloo] == null)
+            return;
+        if (silentVisitors.Remove(visitor))
             return;
         if (!visitActions.TryGetValue(visitor, out IglooAction.Kind action))
             action = IglooAction.Kind.KnockOut;

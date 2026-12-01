@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Plays sprite frames on one SpriteRenderer, over and over with a pause after the last frame, until Stop
-// (hidden while stopped). Used for igloo cues drawn as frames, e.g. the shield preview. Also plays in Edit
+// (hidden while stopped), or once and then hides. Used for igloo cues drawn as frames, e.g. the shield preview. Also plays in Edit
 // mode.
 [ExecuteAlways]
 public sealed class SpriteFlipbook : MonoBehaviour
@@ -9,6 +9,7 @@ public sealed class SpriteFlipbook : MonoBehaviour
     [SerializeField, HideInInspector] private SpriteRenderer target;
     private Sprite[] frames;
     private float fps, hold, time;
+    private bool once;
     private double lastTick;
 
     public bool Playing => frames != null;
@@ -19,8 +20,10 @@ public sealed class SpriteFlipbook : MonoBehaviour
         target.enabled = false;
     }
 
-    public void Play(Sprite[] sprites, float framesPerSecond, float pause)
+    // `playOnce`: plays the frames one time, then hides (no pause, no repeat).
+    public void Play(Sprite[] sprites, float framesPerSecond, float pause, bool playOnce = false)
     {
+        once = playOnce;
         if (target == null || sprites == null || sprites.Length == 0 || framesPerSecond <= 0f)
             return;
         frames = sprites;
@@ -44,6 +47,11 @@ public sealed class SpriteFlipbook : MonoBehaviour
 
     private void Show()
     {
+        if (once && time >= frames.Length / fps)
+        {
+            Stop();
+            return;
+        }
         float t = Mathf.Repeat(time, frames.Length / fps + hold);
         target.sprite = frames[Mathf.Min(frames.Length - 1, Mathf.FloorToInt(t * fps + 1e-4f))];
     }
