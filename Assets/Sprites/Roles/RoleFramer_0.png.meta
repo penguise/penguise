@@ -1,0 +1,964 @@
+fileFormatVersion: 2
+guid: 8ac5732ee0e61234c844af235e32e4c8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3626748344817294571
+    second: RoleFramer_0_0
+  - first:
+      213: 7128664825298008242
+    second: RoleFramer_0_1
+  - first:
+      213: -5099692462998091237
+    second: RoleFramer_0_2
+  - first:
+      213: -5440531931868666223
+    second: RoleFramer_0_3
+  - first:
+      213: -6880659789958536169
+    second: RoleFramer_0_4
+  - first:
+      213: 8120208663331772172
+    second: RoleFramer_0_5
+  - first:
+      213: -5789065330917985577
+    second: RoleFramer_0_6
+  - first:
+      213: 2941285120286041063
+    second: RoleFramer_0_7
+  - first:
+      213: -6745023291997170149
+    second: RoleFramer_0_8
+  - first:
+      213: 2271013046397662769
+    second: RoleFramer_0_9
+  - first:
+      213: 2367952808501295545
+    second: RoleFramer_0_10
+  - first:
+      213: 1586256032959649173
+    second: RoleFramer_0_11
+  - first:
+      213: -3395804573281514888
+    second: RoleFramer_0_12
+  - first:
+      213: -7223078065633099631
+    second: RoleFramer_0_13
+  - first:
+      213: -8517738800731754656
+    second: RoleFramer_0_14
+  - first:
+      213: 8913535228252191368
+    second: RoleFramer_0_15
+  - first:
+      213: 6010703243357084386
+    second: RoleFramer_0_16
+  - first:
+      213: 5187549859854425403
+    second: RoleFramer_0_17
+  - first:
+      213: -1404208886491462942
+    second: RoleFramer_0_18
+  - first:
+      213: 6841319701162222245
+    second: RoleFramer_0_19
+  - first:
+      213: 2043941102511911121
+    second: RoleFramer_0_20
+  - first:
+      213: 3309129677111962195
+    second: RoleFramer_0_21
+  - first:
+      213: -6829942740315936487
+    second: RoleFramer_0_22
+  - first:
+      213: -87268854893740630
+    second: RoleFramer_0_23
+  - first:
+      213: -5560511629709912468
+    second: RoleFramer_0_24
+  - first:
+      213: 9182429009704687061
+    second: RoleFramer_0_25
+  - first:
+      213: 5948447033306196954
+    second: RoleFramer_0_26
+  - first:
+      213: -4493797935808626071
+    second: RoleFramer_0_27
+  - first:
+      213: -1759082842912789392
+    second: RoleFramer_0_28
+  - first:
+      213: -3224966133334438873
+    second: RoleFramer_0_29
+  - first:
+      213: -3734533581228879351
+    second: RoleFramer_0_30
+  - first:
+      213: 1666001384129654351
+    second: RoleFramer_0_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleFramer_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e6d3531148af9e48aba311d85f0892a
+      internalID: -1006970998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_001
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da40d74a36b95ab49a1e7e474e10e0e8
+      internalID: 764896619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_002
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c859f4bce38058449f46f5466ee5e74
+      internalID: 761897028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_003
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf06b90c9886e784bb6d4f39c9075c26
+      internalID: 702045166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86e1d79712b7084fa5abc79b91a451a
+      internalID: 809942717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_005
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31ebff1b5f3c6994d9858e2985d53961
+      internalID: -1650673021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_006
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bb57b84ca1112049bd96f227e76123f
+      internalID: -211172173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_007
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083b4ce25eaca714d9ffc5bfb8915773
+      internalID: 2031103111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e1e40f3ca3ef94285af8bc02482c8c
+      internalID: -2030991232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_009
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6aebcfe614dd9140843606564195fd7
+      internalID: 1814149543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_010
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c248730c6fd1b74aa08fe72c2a42e43
+      internalID: -2040947094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_011
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2893d77cc8735b44d9c6551f60d2ff2d
+      internalID: -698124511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd893f5e15003ab4185dfc6ba47316a6
+      internalID: -632377729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_013
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3c81fc0dafe08545810b41107f133b4
+      internalID: -944239523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_014
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c06d62341406501419d18c944a511161
+      internalID: -1461245780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_015
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2579ef98f08339438a93d9f236c8e7e
+      internalID: 28212308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c9f38510170dc40ac38a816eb3a261
+      internalID: -620293162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_017
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49930a862cf7fdd41a7bdc6683fc38d9
+      internalID: 1844028891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_018
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41b3efaac0b1a414c8d291ff560402c1
+      internalID: 1302987249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_019
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfeecf36e98df22479becb570453e2e3
+      internalID: 91646041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831e7eea0b44bc643834e7955d2a5a50
+      internalID: 1414221594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_021
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b0b09ba180c1744592f685e94205f2e
+      internalID: -35850676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_022
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9cf9d5d96b9f1d4d8bb429d837039cb
+      internalID: 2024701835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_023
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f35bd3b9baf837444812b713cb3c0fd3
+      internalID: -1034382032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6cd8a38e4ae6746b35155b6c327d9b
+      internalID: -1229859192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_025
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1b803e1d97f1e41a0a066d658877db
+      internalID: 2113909085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_026
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d84ff7334518784db5f76a7e7615bbe
+      internalID: -1845699146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_027
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f163f08c1863c9843bb92cfb2214e02a
+      internalID: 1406360743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_028
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7654f48c7f5a8bf49919de91c0d6bd48
+      internalID: 122227469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_029
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dec303601df1ba34dba69097b9c71953
+      internalID: 1631507226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_030
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 638a60f1a0b1d0546af1817c9ec2b6e2
+      internalID: 1119673715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_031
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d893c372432a443a74e0620349f869
+      internalID: -1896140707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b137e029b5fe4c74ca6a32de5f2e1ed3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleFramer_000: -1006970998
+      RoleFramer_001: 764896619
+      RoleFramer_002: 761897028
+      RoleFramer_003: 702045166
+      RoleFramer_004: 809942717
+      RoleFramer_005: -1650673021
+      RoleFramer_006: -211172173
+      RoleFramer_007: 2031103111
+      RoleFramer_008: -2030991232
+      RoleFramer_009: 1814149543
+      RoleFramer_010: -2040947094
+      RoleFramer_011: -698124511
+      RoleFramer_012: -632377729
+      RoleFramer_013: -944239523
+      RoleFramer_014: -1461245780
+      RoleFramer_015: 28212308
+      RoleFramer_016: -620293162
+      RoleFramer_017: 1844028891
+      RoleFramer_018: 1302987249
+      RoleFramer_019: 91646041
+      RoleFramer_020: 1414221594
+      RoleFramer_021: -35850676
+      RoleFramer_022: 2024701835
+      RoleFramer_023: -1034382032
+      RoleFramer_024: -1229859192
+      RoleFramer_025: 2113909085
+      RoleFramer_026: -1845699146
+      RoleFramer_027: 1406360743
+      RoleFramer_028: 122227469
+      RoleFramer_029: 1631507226
+      RoleFramer_030: 1119673715
+      RoleFramer_031: -1896140707
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

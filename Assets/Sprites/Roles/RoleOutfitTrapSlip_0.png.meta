@@ -1,0 +1,792 @@
+fileFormatVersion: 2
+guid: 44c456034e33ada488ca74a43699ef7d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2630308684942807508
+    second: RoleOutfitTrapSlip_0_0
+  - first:
+      213: -7742995661860090272
+    second: RoleOutfitTrapSlip_0_1
+  - first:
+      213: 2579792982032061365
+    second: RoleOutfitTrapSlip_0_2
+  - first:
+      213: 8067682418807055806
+    second: RoleOutfitTrapSlip_0_3
+  - first:
+      213: -7220729457831350360
+    second: RoleOutfitTrapSlip_0_4
+  - first:
+      213: -4609825676729721165
+    second: RoleOutfitTrapSlip_0_5
+  - first:
+      213: -7374135043538746361
+    second: RoleOutfitTrapSlip_0_6
+  - first:
+      213: 3209342669365116383
+    second: RoleOutfitTrapSlip_0_7
+  - first:
+      213: -1084162237176564571
+    second: RoleOutfitTrapSlip_0_8
+  - first:
+      213: -586792293065753734
+    second: RoleOutfitTrapSlip_0_9
+  - first:
+      213: -8016529659764752970
+    second: RoleOutfitTrapSlip_0_10
+  - first:
+      213: -6314077950637332168
+    second: RoleOutfitTrapSlip_0_11
+  - first:
+      213: -2758873277368495254
+    second: RoleOutfitTrapSlip_0_12
+  - first:
+      213: -6818207678547347063
+    second: RoleOutfitTrapSlip_0_13
+  - first:
+      213: 4404143202563999268
+    second: RoleOutfitTrapSlip_0_14
+  - first:
+      213: 4626600832690128410
+    second: RoleOutfitTrapSlip_0_15
+  - first:
+      213: -3063534748034860596
+    second: RoleOutfitTrapSlip_0_16
+  - first:
+      213: -6397957832705487539
+    second: RoleOutfitTrapSlip_0_17
+  - first:
+      213: -2486044707876944470
+    second: RoleOutfitTrapSlip_0_18
+  - first:
+      213: -5321721997292950897
+    second: RoleOutfitTrapSlip_0_19
+  - first:
+      213: -9174892324254416272
+    second: RoleOutfitTrapSlip_0_20
+  - first:
+      213: -8953738697578099777
+    second: RoleOutfitTrapSlip_0_21
+  - first:
+      213: 4503606249311283710
+    second: RoleOutfitTrapSlip_0_22
+  - first:
+      213: -2100595503396691420
+    second: RoleOutfitTrapSlip_0_23
+  - first:
+      213: 8876522466725782267
+    second: RoleOutfitTrapSlip_0_24
+  - first:
+      213: -1416490981194576070
+    second: RoleOutfitTrapSlip_0_25
+  - first:
+      213: -8083828228825180805
+    second: RoleOutfitTrapSlip_0_26
+  - first:
+      213: -4823951931084725971
+    second: RoleOutfitTrapSlip_0_27
+  - first:
+      213: -8800319590710823427
+    second: RoleOutfitTrapSlip_0_28
+  - first:
+      213: -7646081904801128334
+    second: RoleOutfitTrapSlip_0_29
+  - first:
+      213: -8349376551383502302
+    second: RoleOutfitTrapSlip_0_30
+  - first:
+      213: -1487531043932154393
+    second: RoleOutfitTrapSlip_0_31
+  - first:
+      213: 8169627828764973651
+    second: RoleOutfitTrapSlip_0_32
+  - first:
+      213: -6137931368491054969
+    second: RoleOutfitTrapSlip_0_33
+  - first:
+      213: 8404833086493858578
+    second: RoleOutfitTrapSlip_0_34
+  - first:
+      213: -116148835140898765
+    second: RoleOutfitTrapSlip_0_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1505
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 454f67d935c08b6419dc3a3f467fd0a1
+      internalID: 1969863262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_001
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1505
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25ab3d3d22c8be34d8cf9d9806eacb54
+      internalID: -1061623223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_002
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1505
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5992d4d5eb2b70e4d95bb24310665f24
+      internalID: 1935935684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_003
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 1505
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ddaa103a6bdf4e44966dbabcf9a8a5e
+      internalID: -398417936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1204
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e115d300fad06e24898b525f8e88ded6
+      internalID: -485579165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_005
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1204
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 217591fa80a436c4885f39087a89f3ae
+      internalID: 1065457909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_006
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1204
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9a09fb23a0f6ef4bb4e8b6a96dd288a
+      internalID: -1333260150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_007
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 1204
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca9551e40982a0548a72b3bb1eb3f616
+      internalID: 1164951817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 903
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad32fc704ddf92e448ebbfd4ad738181
+      internalID: -1690865269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_009
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 903
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808815d8f3495f64fb80340fc4a131ed
+      internalID: 250203301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_010
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 903
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9059878cfdb6e742b53012b55057024
+      internalID: 1846196921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_011
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 903
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef288cd9f5e644d48b8544325e2aec00
+      internalID: -1192040463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 602
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0af55e4130e02f44be59a92d7afc4fd
+      internalID: 2019216062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_013
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 602
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3960c7daaf38cbf4fbabc4b17bfd0155
+      internalID: -1970973742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_014
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 602
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c33402cc19493a4e9c0fd836cdeed19
+      internalID: -1735679921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_015
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 602
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d157ea4d5f7850c408286420c781ce2b
+      internalID: -1252646545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 301
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dd29afcfdf7a3d47ad2d60f228b6eb0
+      internalID: 24593120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_017
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 301
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c340e12f6d716f48b8a25a123363433
+      internalID: -1425918729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_018
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 301
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5062a6371e30b8a4f956d53ac86e2702
+      internalID: 1675117887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_019
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 301
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51ae0bb64e3a494b932ea88e3749b26
+      internalID: 2091591992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c500d57a50a26c4d88ddfb3df125c52
+      internalID: -1144529641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_021
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 0
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dcc889762faef04d83fbec9439f3e08
+      internalID: 1625182371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_022
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 0
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e022c31f8a9f8042a2b2236c001a2da
+      internalID: 73161922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapSlip_023
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 0
+        width: 422
+        height: 301
+      alignment: 9
+      pivot: {x: 0.658768, y: 0.036545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bca1c87abecf5e498c145c1cbb08228
+      internalID: -595137874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9196c76dbee40634783fbcafbd16ab47
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleOutfitTrapSlip_000: 1969863262
+      RoleOutfitTrapSlip_001: -1061623223
+      RoleOutfitTrapSlip_002: 1935935684
+      RoleOutfitTrapSlip_003: -398417936
+      RoleOutfitTrapSlip_004: -485579165
+      RoleOutfitTrapSlip_005: 1065457909
+      RoleOutfitTrapSlip_006: -1333260150
+      RoleOutfitTrapSlip_007: 1164951817
+      RoleOutfitTrapSlip_008: -1690865269
+      RoleOutfitTrapSlip_009: 250203301
+      RoleOutfitTrapSlip_010: 1846196921
+      RoleOutfitTrapSlip_011: -1192040463
+      RoleOutfitTrapSlip_012: 2019216062
+      RoleOutfitTrapSlip_013: -1970973742
+      RoleOutfitTrapSlip_014: -1735679921
+      RoleOutfitTrapSlip_015: -1252646545
+      RoleOutfitTrapSlip_016: 24593120
+      RoleOutfitTrapSlip_017: -1425918729
+      RoleOutfitTrapSlip_018: 1675117887
+      RoleOutfitTrapSlip_019: 2091591992
+      RoleOutfitTrapSlip_020: -1144529641
+      RoleOutfitTrapSlip_021: 1625182371
+      RoleOutfitTrapSlip_022: 73161922
+      RoleOutfitTrapSlip_023: -595137874
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

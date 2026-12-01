@@ -1,0 +1,1068 @@
+fileFormatVersion: 2
+guid: 543ad6c19f62a1d4fb3d65185b53f7dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2121216482897024808
+    second: IglooShield_1_0
+  - first:
+      213: 8972904203802393430
+    second: IglooShield_1_1
+  - first:
+      213: -8143987140912850241
+    second: IglooShield_1_2
+  - first:
+      213: -9049470331239882312
+    second: IglooShield_1_3
+  - first:
+      213: -2429580016566182461
+    second: IglooShield_1_4
+  - first:
+      213: 3400889219401148754
+    second: IglooShield_1_5
+  - first:
+      213: 8250226914958264500
+    second: IglooShield_1_6
+  - first:
+      213: 3388350507040559413
+    second: IglooShield_1_7
+  - first:
+      213: 3659965625979124449
+    second: IglooShield_1_8
+  - first:
+      213: 7184031915965530958
+    second: IglooShield_1_9
+  - first:
+      213: 5390921668646833043
+    second: IglooShield_1_10
+  - first:
+      213: 2211638784518094465
+    second: IglooShield_1_11
+  - first:
+      213: -6757688429105072309
+    second: IglooShield_1_12
+  - first:
+      213: 4679512866149904566
+    second: IglooShield_1_13
+  - first:
+      213: -8295291018052425317
+    second: IglooShield_1_14
+  - first:
+      213: -8885621475723723517
+    second: IglooShield_1_15
+  - first:
+      213: 4507021896922206542
+    second: IglooShield_1_16
+  - first:
+      213: 5854804000456906635
+    second: IglooShield_1_17
+  - first:
+      213: 7780321529742306700
+    second: IglooShield_1_18
+  - first:
+      213: 6898462201356420105
+    second: IglooShield_1_19
+  - first:
+      213: 6445162296907008069
+    second: IglooShield_1_20
+  - first:
+      213: 2680020029493166846
+    second: IglooShield_1_21
+  - first:
+      213: 3197385881824933239
+    second: IglooShield_1_22
+  - first:
+      213: 6423628674555642116
+    second: IglooShield_1_23
+  - first:
+      213: 4020415130753934142
+    second: IglooShield_1_24
+  - first:
+      213: -6675946642463916555
+    second: IglooShield_1_25
+  - first:
+      213: 6603726735547500001
+    second: IglooShield_1_26
+  - first:
+      213: -685545659367750231
+    second: IglooShield_1_27
+  - first:
+      213: 6008241999218710957
+    second: IglooShield_1_28
+  - first:
+      213: 1323530724854362860
+    second: IglooShield_1_29
+  - first:
+      213: -2274189841321316489
+    second: IglooShield_1_30
+  - first:
+      213: -5233994034235384372
+    second: IglooShield_1_31
+  - first:
+      213: 3354648833271410432
+    second: IglooShield_1_32
+  - first:
+      213: -2723323477981649160
+    second: IglooShield_1_33
+  - first:
+      213: 8936227269148242999
+    second: IglooShield_1_34
+  - first:
+      213: 402050548985492584
+    second: IglooShield_1_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IglooShield_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb8b145e23cde04499b0821b762f393
+      internalID: 131368864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_037
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66d7367cba8dfd9439f23a1657a355c9
+      internalID: -1005719073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_038
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59b2db3f53e97314dab41d91d1589a1d
+      internalID: -322766152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_039
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13ab0973987541449d3358a8d94775b
+      internalID: -1878717732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_040
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28ce02141f5e3a84f85cdfa9aa4b0321
+      internalID: 883269706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_041
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 1465
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d018512d768872e4aa1aa81c1da8e367
+      internalID: 785137789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d412cf244de8374a889b75e9f092d96
+      internalID: 499859008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_043
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6981884cddc585a4795cbd95d7f6a25d
+      internalID: -451754803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_044
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864fa2aa9f1f62741af51619b2d644b5
+      internalID: -1302624505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_045
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 273bd5f0b6e4485438d6479c28cb6eae
+      internalID: -1509502252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_046
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38e434dbc8fde1845b3630cf70f48942
+      internalID: -1164663339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_047
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 1172
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b654313d1e587ca45b991b035d020e4f
+      internalID: 201303410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc7b1a2dc1e1814582b75197229397b
+      internalID: 1502445069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_049
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7526c10c3718afc40bc866b6e191535a
+      internalID: 310733174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_050
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0451656dc9e6d294b9ea7a42f1b53400
+      internalID: 1536609236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_051
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6caf0b4b7cb69142ac0a3e20d5aee70
+      internalID: -2118319810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_052
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a92053f91d9ac9c48b1743dc2b3f1a4e
+      internalID: -1665530975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_053
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 879
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3054bc5a31352dd459ed3380ab13b4aa
+      internalID: 1101557959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_054
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c09451eddd9074b95b18a992284e8e
+      internalID: 379367086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_055
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 085c0587d20c76940af1b56cc7ca37d3
+      internalID: -9425623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_056
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d004106e016dc7747b5fb37763e14e03
+      internalID: 112606876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_057
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f04e85a1fe7252499788edbef449b21
+      internalID: -1354858565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_058
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04e22fb3912d4204eac8dd3a91d99888
+      internalID: -1275631818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_059
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 586
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a79c164b83410040b197336df085486
+      internalID: -388729068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_060
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a020cc67ddf307146a7a2c6525df0e1b
+      internalID: 1264477347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_061
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4667c404a6081a4f8854c76c1d61fc1
+      internalID: -898286537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_062
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a4361ef0ab40b44a9fa9d31ac721a1a
+      internalID: 1724921910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_063
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feb3364a6dd6f2c4fae84c998f6b5e57
+      internalID: 1487506878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_064
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b051f5426a4da7489c4d21875ea823b
+      internalID: 1326896600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_065
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 293
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dfb6dcd2778f8e4c9690d2c7447a237
+      internalID: -1183056151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_066
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2e4d40fe661d04ea1edf05cca2eafa
+      internalID: -1388338173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_067
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d91a40e132fc8a340818652ed3b4664b
+      internalID: 753055191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_068
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 350d29679bced714b8a530ae8fd6bb7e
+      internalID: -1341640607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_069
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64928a16f4ebd1444b5db25b37e215f5
+      internalID: 1814511446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_070
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7aea5bbcfae26240a5d16c67a2b27df
+      internalID: -1598646038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IglooShield_071
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 0
+        width: 307
+        height: 293
+      alignment: 9
+      pivot: {x: 0.504072, y: 0.120307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2217f228631632947832e267fdc3cea4
+      internalID: -1295856000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8e0b808d41eb9a46861af94f0a2c24e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IglooShield_036: 131368864
+      IglooShield_037: -1005719073
+      IglooShield_038: -322766152
+      IglooShield_039: -1878717732
+      IglooShield_040: 883269706
+      IglooShield_041: 785137789
+      IglooShield_042: 499859008
+      IglooShield_043: -451754803
+      IglooShield_044: -1302624505
+      IglooShield_045: -1509502252
+      IglooShield_046: -1164663339
+      IglooShield_047: 201303410
+      IglooShield_048: 1502445069
+      IglooShield_049: 310733174
+      IglooShield_050: 1536609236
+      IglooShield_051: -2118319810
+      IglooShield_052: -1665530975
+      IglooShield_053: 1101557959
+      IglooShield_054: 379367086
+      IglooShield_055: -9425623
+      IglooShield_056: 112606876
+      IglooShield_057: -1354858565
+      IglooShield_058: -1275631818
+      IglooShield_059: -388729068
+      IglooShield_060: 1264477347
+      IglooShield_061: -898286537
+      IglooShield_062: 1724921910
+      IglooShield_063: 1487506878
+      IglooShield_064: 1326896600
+      IglooShield_065: -1183056151
+      IglooShield_066: -1388338173
+      IglooShield_067: 753055191
+      IglooShield_068: -1341640607
+      IglooShield_069: 1814511446
+      IglooShield_070: -1598646038
+      IglooShield_071: -1295856000
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

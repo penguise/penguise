@@ -1,0 +1,712 @@
+fileFormatVersion: 2
+guid: 57ff0992119d8bf45970d47725fffa07
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3839931031725764471
+    second: RoleOutfitPlunge_0_0
+  - first:
+      213: 337012438391556990
+    second: RoleOutfitPlunge_0_1
+  - first:
+      213: -8560661023247680118
+    second: RoleOutfitPlunge_0_2
+  - first:
+      213: -7538770278469779557
+    second: RoleOutfitPlunge_0_3
+  - first:
+      213: -9015742466385138969
+    second: RoleOutfitPlunge_0_4
+  - first:
+      213: 5503097314371842950
+    second: RoleOutfitPlunge_0_5
+  - first:
+      213: 8859667457464651823
+    second: RoleOutfitPlunge_0_6
+  - first:
+      213: 2358849418569094998
+    second: RoleOutfitPlunge_0_7
+  - first:
+      213: 4653405313777736422
+    second: RoleOutfitPlunge_0_8
+  - first:
+      213: -4554008179859820746
+    second: RoleOutfitPlunge_0_9
+  - first:
+      213: 6907053100576276377
+    second: RoleOutfitPlunge_0_10
+  - first:
+      213: 3450052397676391810
+    second: RoleOutfitPlunge_0_11
+  - first:
+      213: 4264124121025524717
+    second: RoleOutfitPlunge_0_12
+  - first:
+      213: -956694443262231731
+    second: RoleOutfitPlunge_0_13
+  - first:
+      213: -5638194706512910241
+    second: RoleOutfitPlunge_0_14
+  - first:
+      213: 8536242956909909886
+    second: RoleOutfitPlunge_0_15
+  - first:
+      213: 2090126104938320557
+    second: RoleOutfitPlunge_0_16
+  - first:
+      213: 159014951299372685
+    second: RoleOutfitPlunge_0_17
+  - first:
+      213: -11701569769817396
+    second: RoleOutfitPlunge_0_18
+  - first:
+      213: -541896305387503398
+    second: RoleOutfitPlunge_0_19
+  - first:
+      213: -7981938705349701764
+    second: RoleOutfitPlunge_0_20
+  - first:
+      213: -6860866120920783059
+    second: RoleOutfitPlunge_0_21
+  - first:
+      213: 6772076427261460649
+    second: RoleOutfitPlunge_0_22
+  - first:
+      213: -7806538566378182379
+    second: RoleOutfitPlunge_0_23
+  - first:
+      213: -8188179492858398676
+    second: RoleOutfitPlunge_0_24
+  - first:
+      213: -765632445939971208
+    second: RoleOutfitPlunge_0_25
+  - first:
+      213: -4944267884165612902
+    second: RoleOutfitPlunge_0_26
+  - first:
+      213: 8871464063346608561
+    second: RoleOutfitPlunge_0_27
+  - first:
+      213: 6976911154963013779
+    second: RoleOutfitPlunge_0_28
+  - first:
+      213: 852127961002089450
+    second: RoleOutfitPlunge_0_29
+  - first:
+      213: 794355531065180869
+    second: RoleOutfitPlunge_0_30
+  - first:
+      213: 327318059972003096
+    second: RoleOutfitPlunge_0_31
+  - first:
+      213: 2569404499821833956
+    second: RoleOutfitPlunge_0_32
+  - first:
+      213: -5375512398480086182
+    second: RoleOutfitPlunge_0_33
+  - first:
+      213: 2427844130136270776
+    second: RoleOutfitPlunge_0_34
+  - first:
+      213: 1732394206285421282
+    second: RoleOutfitPlunge_0_35
+  - first:
+      213: 5573975305537237092
+    second: RoleOutfitPlunge_0_36
+  - first:
+      213: -2225492788803361091
+    second: RoleOutfitPlunge_0_37
+  - first:
+      213: 5926515207303852635
+    second: RoleOutfitPlunge_0_38
+  - first:
+      213: 8754503760587958047
+    second: RoleOutfitPlunge_0_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f09175a0468a6428a8dfdbbb96991c
+      internalID: -1020876452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_001
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef58e1e05a52534b92bb7a9ba63120b
+      internalID: -1139208369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_002
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c151dbdacacd6b846b82c26cfe181763
+      internalID: 30761489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_003
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de94e3532e2a8a34da4ad7e00c4482bd
+      internalID: 1670583706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1e7957fd77d2f4e83c1a311bf75715
+      internalID: -286683981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_005
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad50becfed6c82940810f0ca7064f3dc
+      internalID: 1814116139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_006
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8fddf188afb79448138f9420ca98e7
+      internalID: -153883140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_007
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37464abdc68c96a4bb006e7da63fbce1
+      internalID: -1828814946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83743b5a66b770448869c0d3172ef0bf
+      internalID: -851341529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_009
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8082dd25a8c66c4997c0a7d3cb638ec
+      internalID: -1105549425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_010
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1ccdae8cc0dac748a38d391a1fafa02
+      internalID: -1298166433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_011
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a99d789ad647fc48bea331ddee86a54
+      internalID: -439772398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f21497c0ce9b17499eb5127232f55f5
+      internalID: -1991769637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_013
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77aaff4a74d38ea4fba3e54cdec98e9c
+      internalID: 1528616426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_014
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e77a87366c2c8c4f9a54f3f8352ec16
+      internalID: 262062568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_015
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8be1bfe8f5747584db079f2ee794f826
+      internalID: 1873542480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0189c6979253a834884cf0c9a4e18d18
+      internalID: 1354946819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_017
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3afd28d6f505f84482a09c31a52faa1
+      internalID: 371700561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_018
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a65ffb4b9bcbb4aa502a0db91a6809
+      internalID: 1070938499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitPlunge_019
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a56879e6115bb6243940d683c790725d
+      internalID: 927037272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ff2e51bb7c7dabc4e9e3f80b88eeeb48
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleOutfitPlunge_000: -1020876452
+      RoleOutfitPlunge_001: -1139208369
+      RoleOutfitPlunge_002: 30761489
+      RoleOutfitPlunge_003: 1670583706
+      RoleOutfitPlunge_004: -286683981
+      RoleOutfitPlunge_005: 1814116139
+      RoleOutfitPlunge_006: -153883140
+      RoleOutfitPlunge_007: -1828814946
+      RoleOutfitPlunge_008: -851341529
+      RoleOutfitPlunge_009: -1105549425
+      RoleOutfitPlunge_010: -1298166433
+      RoleOutfitPlunge_011: -439772398
+      RoleOutfitPlunge_012: -1991769637
+      RoleOutfitPlunge_013: 1528616426
+      RoleOutfitPlunge_014: 262062568
+      RoleOutfitPlunge_015: 1873542480
+      RoleOutfitPlunge_016: 1354946819
+      RoleOutfitPlunge_017: 371700561
+      RoleOutfitPlunge_018: 1070938499
+      RoleOutfitPlunge_019: 927037272
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

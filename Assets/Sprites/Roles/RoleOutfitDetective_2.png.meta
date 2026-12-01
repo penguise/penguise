@@ -1,0 +1,886 @@
+fileFormatVersion: 2
+guid: a132067fc26411e48b26801e487b6a95
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4833054853855487949
+    second: RoleOutfitDetective_2_0
+  - first:
+      213: -6659018171769472040
+    second: RoleOutfitDetective_2_1
+  - first:
+      213: 6957623519770522302
+    second: RoleOutfitDetective_2_2
+  - first:
+      213: -7662954226224321754
+    second: RoleOutfitDetective_2_3
+  - first:
+      213: -2877669636625022115
+    second: RoleOutfitDetective_2_4
+  - first:
+      213: -2923483285132533810
+    second: RoleOutfitDetective_2_5
+  - first:
+      213: 7487552728763824534
+    second: RoleOutfitDetective_2_6
+  - first:
+      213: 7507812854429209288
+    second: RoleOutfitDetective_2_7
+  - first:
+      213: 4335367301198044745
+    second: RoleOutfitDetective_2_8
+  - first:
+      213: 1752371534284373215
+    second: RoleOutfitDetective_2_9
+  - first:
+      213: -2938886186073604412
+    second: RoleOutfitDetective_2_10
+  - first:
+      213: 4517025890966264941
+    second: RoleOutfitDetective_2_11
+  - first:
+      213: -737558206296532291
+    second: RoleOutfitDetective_2_12
+  - first:
+      213: -4965357430048811043
+    second: RoleOutfitDetective_2_13
+  - first:
+      213: -1509116347332114596
+    second: RoleOutfitDetective_2_14
+  - first:
+      213: -7744908809797609149
+    second: RoleOutfitDetective_2_15
+  - first:
+      213: -8028380800077972903
+    second: RoleOutfitDetective_2_16
+  - first:
+      213: 4747398793235503298
+    second: RoleOutfitDetective_2_17
+  - first:
+      213: 6974715445709108744
+    second: RoleOutfitDetective_2_18
+  - first:
+      213: -2218279579591556318
+    second: RoleOutfitDetective_2_19
+  - first:
+      213: 5136267379627047300
+    second: RoleOutfitDetective_2_20
+  - first:
+      213: 520017006828685527
+    second: RoleOutfitDetective_2_21
+  - first:
+      213: -6506997934773431318
+    second: RoleOutfitDetective_2_22
+  - first:
+      213: -3357015479501932768
+    second: RoleOutfitDetective_2_23
+  - first:
+      213: 5645294580322604550
+    second: RoleOutfitDetective_2_24
+  - first:
+      213: 8105581531342866881
+    second: RoleOutfitDetective_2_25
+  - first:
+      213: -3014874144999484424
+    second: RoleOutfitDetective_2_26
+  - first:
+      213: -8884884042529470031
+    second: RoleOutfitDetective_2_27
+  - first:
+      213: -326644033920690230
+    second: RoleOutfitDetective_2_28
+  - first:
+      213: -6557304148150477020
+    second: RoleOutfitDetective_2_29
+  - first:
+      213: 3728230396405893940
+    second: RoleOutfitDetective_2_30
+  - first:
+      213: -854176519302852796
+    second: RoleOutfitDetective_2_31
+  - first:
+      213: -339940992335282968
+    second: RoleOutfitDetective_2_32
+  - first:
+      213: 6702293285576589376
+    second: RoleOutfitDetective_2_33
+  - first:
+      213: -3213448392143377055
+    second: RoleOutfitDetective_2_34
+  - first:
+      213: -7097662602542152834
+    second: RoleOutfitDetective_2_35
+  - first:
+      213: 3997841530804102174
+    second: RoleOutfitDetective_2_36
+  - first:
+      213: -8742438482896320588
+    second: RoleOutfitDetective_2_37
+  - first:
+      213: -5544829664055167523
+    second: RoleOutfitDetective_2_38
+  - first:
+      213: -4099446267881756450
+    second: RoleOutfitDetective_2_39
+  - first:
+      213: 8790094178888674455
+    second: RoleOutfitDetective_2_40
+  - first:
+      213: -8143343577619629431
+    second: RoleOutfitDetective_2_41
+  - first:
+      213: 8194352562829054596
+    second: RoleOutfitDetective_2_42
+  - first:
+      213: -7689750274437979617
+    second: RoleOutfitDetective_2_43
+  - first:
+      213: -5452235185145426288
+    second: RoleOutfitDetective_2_44
+  - first:
+      213: -5408237366966559690
+    second: RoleOutfitDetective_2_45
+  - first:
+      213: -4012858345906454323
+    second: RoleOutfitDetective_2_46
+  - first:
+      213: -6425293246140326532
+    second: RoleOutfitDetective_2_47
+  - first:
+      213: -7521675551988552655
+    second: RoleOutfitDetective_2_48
+  - first:
+      213: -5874664952617580616
+    second: RoleOutfitDetective_2_49
+  - first:
+      213: -6746993913861467153
+    second: RoleOutfitDetective_2_50
+  - first:
+      213: 5005455169393235040
+    second: RoleOutfitDetective_2_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleOutfitDetective_070
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9c4e6ebfadb9d440af5a58badcd2ae5
+      internalID: -705232538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_071
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27cba584042398d46955971c18814ae4
+      internalID: -471502331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_072
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efeb1daad7e00c64889592515a97a84c
+      internalID: -509822770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_073
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9205917f1919e734196e1da0b518e0ef
+      internalID: 185868474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_074
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ad3e3e50d968cd4a828ed1896247c43
+      internalID: 989637896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_075
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8597d074828e3ba4c8da87e84db9308f
+      internalID: 1821088312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_076
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 1041
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ba0aad4d84f23641a50e1a066397482
+      internalID: 864293718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_077
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b25f1a9fd30206641a159fcd33e6c6f1
+      internalID: -238826244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_078
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c51f349d87efc140a5e4b0c93ed94bd
+      internalID: 545169251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_079
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6249f3cd244ff6645b23e6cec51cacc2
+      internalID: 1167274665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_080
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1e9a0421888064a8ff436baaa53aa2
+      internalID: -728103739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_081
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d29c5df6269ad4b9bd16862e2475f9
+      internalID: -70115618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_082
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4783573be9c98d47bc58056ea197c21
+      internalID: 109683544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_083
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 694
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97ed8027745fa324d9e933bac79c8a1f
+      internalID: 279829319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_084
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 174f32e6ce80dbc45836d537af259dce
+      internalID: -107841214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_085
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a55fe27265d78944a1d438e91d1bf5e
+      internalID: -2131029685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_086
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d85949dea61f9bc439c9f336c3e8a3a7
+      internalID: 1796368472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_087
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0cc17d3ef69a724282635ddff6eea51
+      internalID: -1443936086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_088
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d516d176f8d7f34cb401918e473041c
+      internalID: -814820319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_089
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6502aac6fa86be14a838ca94ce194cde
+      internalID: -1355866201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_090
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 347
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 068ab09e9ce3a4c49b015208d9ec9b1c
+      internalID: -628795487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_091
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 764d7a8b7a77c5f41acdcaa2a27e9d7f
+      internalID: 861991875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_092
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 0
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27bad099b96a21a45a2c57b487ff74d2
+      internalID: 1488406944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_093
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 0
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b89a6afb84078f49bc913da93641993
+      internalID: -802156126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_094
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 0
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a0757c7333b94f42b6072b4bce35c6c
+      internalID: -1648420958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitDetective_095
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 0
+        width: 258
+        height: 347
+      alignment: 9
+      pivot: {x: 0.418605, y: 0.008646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1750693bcec6aa479c8aca1e71b2d0a
+      internalID: 1974354823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 931e0ed9170b6a74da69fe1b5956289f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleOutfitDetective_070: -705232538
+      RoleOutfitDetective_071: -471502331
+      RoleOutfitDetective_072: -509822770
+      RoleOutfitDetective_073: 185868474
+      RoleOutfitDetective_074: 989637896
+      RoleOutfitDetective_075: 1821088312
+      RoleOutfitDetective_076: 864293718
+      RoleOutfitDetective_077: -238826244
+      RoleOutfitDetective_078: 545169251
+      RoleOutfitDetective_079: 1167274665
+      RoleOutfitDetective_080: -728103739
+      RoleOutfitDetective_081: -70115618
+      RoleOutfitDetective_082: 109683544
+      RoleOutfitDetective_083: 279829319
+      RoleOutfitDetective_084: -107841214
+      RoleOutfitDetective_085: -2131029685
+      RoleOutfitDetective_086: 1796368472
+      RoleOutfitDetective_087: -1443936086
+      RoleOutfitDetective_088: -814820319
+      RoleOutfitDetective_089: -1355866201
+      RoleOutfitDetective_090: -628795487
+      RoleOutfitDetective_091: 861991875
+      RoleOutfitDetective_092: 1488406944
+      RoleOutfitDetective_093: -802156126
+      RoleOutfitDetective_094: -1648420958
+      RoleOutfitDetective_095: 1974354823
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

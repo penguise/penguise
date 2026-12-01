@@ -1,0 +1,1212 @@
+fileFormatVersion: 2
+guid: a1745155a72708142a324d625fc0d3b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1357143094682533224
+    second: RoleTracker_1_0
+  - first:
+      213: 4394114930969218059
+    second: RoleTracker_1_1
+  - first:
+      213: -3676839396391816650
+    second: RoleTracker_1_2
+  - first:
+      213: 7678475593763361448
+    second: RoleTracker_1_3
+  - first:
+      213: 6294592586742410034
+    second: RoleTracker_1_4
+  - first:
+      213: -3227084488514805410
+    second: RoleTracker_1_5
+  - first:
+      213: -1802935967155732105
+    second: RoleTracker_1_6
+  - first:
+      213: -3247277647820764117
+    second: RoleTracker_1_7
+  - first:
+      213: -7158662735632838911
+    second: RoleTracker_1_8
+  - first:
+      213: 3596916730309166023
+    second: RoleTracker_1_9
+  - first:
+      213: 7154535092936974807
+    second: RoleTracker_1_10
+  - first:
+      213: 6469716313861914903
+    second: RoleTracker_1_11
+  - first:
+      213: 3744703666575053876
+    second: RoleTracker_1_12
+  - first:
+      213: -89995217084850014
+    second: RoleTracker_1_13
+  - first:
+      213: 4735131286647820273
+    second: RoleTracker_1_14
+  - first:
+      213: 6856038651965767141
+    second: RoleTracker_1_15
+  - first:
+      213: 2128153374119674909
+    second: RoleTracker_1_16
+  - first:
+      213: 5079512537954375301
+    second: RoleTracker_1_17
+  - first:
+      213: 5170545757178898361
+    second: RoleTracker_1_18
+  - first:
+      213: 3946792907027574552
+    second: RoleTracker_1_19
+  - first:
+      213: 8581732505003527639
+    second: RoleTracker_1_20
+  - first:
+      213: 4003115929518273877
+    second: RoleTracker_1_21
+  - first:
+      213: -1801991675534872480
+    second: RoleTracker_1_22
+  - first:
+      213: -3299742614671944185
+    second: RoleTracker_1_23
+  - first:
+      213: -2116856126695565578
+    second: RoleTracker_1_24
+  - first:
+      213: 3204843966350301957
+    second: RoleTracker_1_25
+  - first:
+      213: 2333456716414695125
+    second: RoleTracker_1_26
+  - first:
+      213: 2152748863915466488
+    second: RoleTracker_1_27
+  - first:
+      213: 3840365891630284011
+    second: RoleTracker_1_28
+  - first:
+      213: 8737750054793019782
+    second: RoleTracker_1_29
+  - first:
+      213: -2510366262879026521
+    second: RoleTracker_1_30
+  - first:
+      213: -3247835111095453032
+    second: RoleTracker_1_31
+  - first:
+      213: -178850099023773886
+    second: RoleTracker_1_32
+  - first:
+      213: 7855429304108790644
+    second: RoleTracker_1_33
+  - first:
+      213: -2666481356039046031
+    second: RoleTracker_1_34
+  - first:
+      213: -6736409584747592509
+    second: RoleTracker_1_35
+  - first:
+      213: 6918927204033613043
+    second: RoleTracker_1_36
+  - first:
+      213: 7575654372842119381
+    second: RoleTracker_1_37
+  - first:
+      213: -2860131436789499687
+    second: RoleTracker_1_38
+  - first:
+      213: -7160870270270678792
+    second: RoleTracker_1_39
+  - first:
+      213: -7035609806160993037
+    second: RoleTracker_1_40
+  - first:
+      213: 3361627472180221399
+    second: RoleTracker_1_41
+  - first:
+      213: -4958059650610784474
+    second: RoleTracker_1_42
+  - first:
+      213: -5811311265657634576
+    second: RoleTracker_1_43
+  - first:
+      213: -8424716904890220246
+    second: RoleTracker_1_44
+  - first:
+      213: -7147052332105238756
+    second: RoleTracker_1_45
+  - first:
+      213: -2642945505231313325
+    second: RoleTracker_1_46
+  - first:
+      213: -605104715247597495
+    second: RoleTracker_1_47
+  - first:
+      213: 2522704396096000610
+    second: RoleTracker_1_48
+  - first:
+      213: -1259845458371899530
+    second: RoleTracker_1_49
+  - first:
+      213: -5108365058310243188
+    second: RoleTracker_1_50
+  - first:
+      213: 369243767511519788
+    second: RoleTracker_1_51
+  - first:
+      213: 1101340420901360109
+    second: RoleTracker_1_52
+  - first:
+      213: 4251185731870769096
+    second: RoleTracker_1_53
+  - first:
+      213: 5788780260095505559
+    second: RoleTracker_1_54
+  - first:
+      213: -2500383378959538648
+    second: RoleTracker_1_55
+  - first:
+      213: 8028525349557773041
+    second: RoleTracker_1_56
+  - first:
+      213: -2755109164561406034
+    second: RoleTracker_1_57
+  - first:
+      213: -537108450137161981
+    second: RoleTracker_1_58
+  - first:
+      213: -5912823111083435255
+    second: RoleTracker_1_59
+  - first:
+      213: 1560444933213763046
+    second: RoleTracker_1_60
+  - first:
+      213: -942699052547876925
+    second: RoleTracker_1_61
+  - first:
+      213: 6272755958451265790
+    second: RoleTracker_1_62
+  - first:
+      213: -9031863539881328176
+    second: RoleTracker_1_63
+  - first:
+      213: -3226731252092834310
+    second: RoleTracker_1_64
+  - first:
+      213: 4299968767289668258
+    second: RoleTracker_1_65
+  - first:
+      213: 8452966718799771307
+    second: RoleTracker_1_66
+  - first:
+      213: -3302227047968286029
+    second: RoleTracker_1_67
+  - first:
+      213: 1919792423177138916
+    second: RoleTracker_1_68
+  - first:
+      213: 1798512751395790090
+    second: RoleTracker_1_69
+  - first:
+      213: -5524837779651197992
+    second: RoleTracker_1_70
+  - first:
+      213: 5104832622562495
+    second: RoleTracker_1_71
+  - first:
+      213: 646234304530420831
+    second: RoleTracker_1_72
+  - first:
+      213: -5310268041600476635
+    second: RoleTracker_1_73
+  - first:
+      213: -6760938418805520173
+    second: RoleTracker_1_74
+  - first:
+      213: 1484475223832897652
+    second: RoleTracker_1_75
+  - first:
+      213: 9120312574832624435
+    second: RoleTracker_1_76
+  - first:
+      213: -8022463075674609065
+    second: RoleTracker_1_77
+  - first:
+      213: -4681533469593933906
+    second: RoleTracker_1_78
+  - first:
+      213: 3033131291360705496
+    second: RoleTracker_1_79
+  - first:
+      213: -6566962174366555420
+    second: RoleTracker_1_80
+  - first:
+      213: -9114285388776974320
+    second: RoleTracker_1_81
+  - first:
+      213: -4194125669047548525
+    second: RoleTracker_1_82
+  - first:
+      213: 881013107442908174
+    second: RoleTracker_1_83
+  - first:
+      213: 5427753445217725454
+    second: RoleTracker_1_84
+  - first:
+      213: -7442807224292048516
+    second: RoleTracker_1_85
+  - first:
+      213: -7630626888735283659
+    second: RoleTracker_1_86
+  - first:
+      213: 7505117998821145433
+    second: RoleTracker_1_87
+  - first:
+      213: -5078761668271364165
+    second: RoleTracker_1_88
+  - first:
+      213: 2240015783095484304
+    second: RoleTracker_1_89
+  - first:
+      213: -7937175123005925569
+    second: RoleTracker_1_90
+  - first:
+      213: 8425597000287618487
+    second: RoleTracker_1_91
+  - first:
+      213: 6357551485525448472
+    second: RoleTracker_1_92
+  - first:
+      213: -4789471394318389938
+    second: RoleTracker_1_93
+  - first:
+      213: 1636531188537746199
+    second: RoleTracker_1_94
+  - first:
+      213: -4690499771587286266
+    second: RoleTracker_1_95
+  - first:
+      213: 4961883367522713639
+    second: RoleTracker_1_96
+  - first:
+      213: -1920242600335541071
+    second: RoleTracker_1_97
+  - first:
+      213: -8606121460146802699
+    second: RoleTracker_1_98
+  - first:
+      213: 8445608095773746209
+    second: RoleTracker_1_99
+  - first:
+      213: -4589519694646364153
+    second: RoleTracker_1_100
+  - first:
+      213: 7626878559872686224
+    second: RoleTracker_1_101
+  - first:
+      213: 2461557013240865605
+    second: RoleTracker_1_102
+  - first:
+      213: -7512106310354075433
+    second: RoleTracker_1_103
+  - first:
+      213: -4546389738895622889
+    second: RoleTracker_1_104
+  - first:
+      213: -7297009932407801484
+    second: RoleTracker_1_105
+  - first:
+      213: 5704758939132143109
+    second: RoleTracker_1_106
+  - first:
+      213: -6116069383954793264
+    second: RoleTracker_1_107
+  - first:
+      213: 1250895432304872480
+    second: RoleTracker_1_108
+  - first:
+      213: -3593807547116176580
+    second: RoleTracker_1_109
+  - first:
+      213: -3157648293699112957
+    second: RoleTracker_1_110
+  - first:
+      213: -5904111478125510313
+    second: RoleTracker_1_111
+  - first:
+      213: 1279392403220392633
+    second: RoleTracker_1_112
+  - first:
+      213: 121809832038160024
+    second: RoleTracker_1_113
+  - first:
+      213: 6884153096087641452
+    second: RoleTracker_1_114
+  - first:
+      213: -6967501960627195791
+    second: RoleTracker_1_115
+  - first:
+      213: 6831986984169576397
+    second: RoleTracker_1_116
+  - first:
+      213: 1511872502865003258
+    second: RoleTracker_1_117
+  - first:
+      213: -2798353378495541632
+    second: RoleTracker_1_118
+  - first:
+      213: -5580065214262449919
+    second: RoleTracker_1_119
+  - first:
+      213: 993450404767281412
+    second: RoleTracker_1_120
+  - first:
+      213: -1540703808093821828
+    second: RoleTracker_1_121
+  - first:
+      213: 5200289060086650178
+    second: RoleTracker_1_122
+  - first:
+      213: -2472765781739876874
+    second: RoleTracker_1_123
+  - first:
+      213: -4698015176054002180
+    second: RoleTracker_1_124
+  - first:
+      213: 545539911055668365
+    second: RoleTracker_1_125
+  - first:
+      213: 8169275457850941505
+    second: RoleTracker_1_126
+  - first:
+      213: 1280310246179766240
+    second: RoleTracker_1_127
+  - first:
+      213: 2680350858880292781
+    second: RoleTracker_1_128
+  - first:
+      213: -416993738298439458
+    second: RoleTracker_1_129
+  - first:
+      213: 6528012881845501035
+    second: RoleTracker_1_130
+  - first:
+      213: -2121127991362523591
+    second: RoleTracker_1_131
+  - first:
+      213: 6636650666280355477
+    second: RoleTracker_1_132
+  - first:
+      213: -2294140922830378231
+    second: RoleTracker_1_133
+  - first:
+      213: 3674332261184898198
+    second: RoleTracker_1_134
+  - first:
+      213: 4365041489604608202
+    second: RoleTracker_1_135
+  - first:
+      213: -1595498908900578691
+    second: RoleTracker_1_136
+  - first:
+      213: 8171159957793578484
+    second: RoleTracker_1_137
+  - first:
+      213: 2788179907921097931
+    second: RoleTracker_1_138
+  - first:
+      213: 900932258783313604
+    second: RoleTracker_1_139
+  - first:
+      213: -8537951451052764477
+    second: RoleTracker_1_140
+  - first:
+      213: -4434063337266139147
+    second: RoleTracker_1_141
+  - first:
+      213: 5414444431926110687
+    second: RoleTracker_1_142
+  - first:
+      213: 5490707115001716739
+    second: RoleTracker_1_143
+  - first:
+      213: -5037688700729898328
+    second: RoleTracker_1_144
+  - first:
+      213: 8946173346405762253
+    second: RoleTracker_1_145
+  - first:
+      213: 7890665196684860156
+    second: RoleTracker_1_146
+  - first:
+      213: 6634585714277756839
+    second: RoleTracker_1_147
+  - first:
+      213: 7586893453417116301
+    second: RoleTracker_1_148
+  - first:
+      213: -6787999365469207920
+    second: RoleTracker_1_149
+  - first:
+      213: -2447630633235133779
+    second: RoleTracker_1_150
+  - first:
+      213: 1665107542912669434
+    second: RoleTracker_1_151
+  - first:
+      213: -803043474435030926
+    second: RoleTracker_1_152
+  - first:
+      213: -3665285028132706517
+    second: RoleTracker_1_153
+  - first:
+      213: 2970795259015770106
+    second: RoleTracker_084
+  - first:
+      213: 5425031595433351699
+    second: RoleTracker_085
+  - first:
+      213: -5812327627243158741
+    second: RoleTracker_086
+  - first:
+      213: 6873507398487201179
+    second: RoleTracker_087
+  - first:
+      213: -2780171915847548663
+    second: RoleTracker_088
+  - first:
+      213: 5403383023575328729
+    second: RoleTracker_089
+  - first:
+      213: 3234258673383036635
+    second: RoleTracker_090
+  - first:
+      213: 8451437712670267661
+    second: RoleTracker_091
+  - first:
+      213: -1325919880092918010
+    second: RoleTracker_092
+  - first:
+      213: 8656845107557009617
+    second: RoleTracker_093
+  - first:
+      213: -4544569268347525629
+    second: RoleTracker_094
+  - first:
+      213: -1050702169261691048
+    second: RoleTracker_095
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleTracker_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f350df5000000000800000000000000
+      internalID: 1607488499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_073
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abf1acdffffffff0800000000000000
+      internalID: -593364058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_074
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff50e2c5000000000800000000000000
+      internalID: 1546520063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_075
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e89ee08ffffffff0800000000000000
+      internalID: -2131846937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_076
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4183715000000000800000000000000
+      internalID: 1366524239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_077
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15dd38b0000000000800000000000000
+      internalID: 193191249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_078
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0a8d92000000000800000000000000
+      internalID: 702062844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_079
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056bd4afffffffff0800000000000000
+      internalID: -95570352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_080
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 510
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24eebdbffffffff0800000000000000
+      internalID: -1111563222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_081
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd85387000000000800000000000000
+      internalID: 2016775644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_082
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8d6066000000000800000000000000
+      internalID: 1711724784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_083
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ca322bffffffff0800000000000000
+      internalID: -1306284965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_084
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affac025c826a3920800000000000000
+      internalID: 2970795259015770106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_085
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a53153e75994b40800000000000000
+      internalID: 5425031595433351699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_086
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b238bfb61d6765fa0800000000000000
+      internalID: -5812327627243158741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_087
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9559dfbf8a936f50800000000000000
+      internalID: 6873507398487201179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_088
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901c36d5f58da69d0800000000000000
+      internalID: -2780171915847548663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_089
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 255
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d765994b3cacfa40800000000000000
+      internalID: 5403383023575328729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_090
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6d8baa02562ec20800000000000000
+      internalID: 3234258673383036635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_091
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d091d0172d9894570800000000000000
+      internalID: 8451437712670267661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_092
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fde62e4e2699de0800000000000000
+      internalID: -1325919880092918010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_093
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8838762ca432870800000000000000
+      internalID: 8656845107557009617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_094
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3062dfe14527ee0c0800000000000000
+      internalID: -4544569268347525629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTracker_095
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 0
+        width: 212
+        height: 255
+      alignment: 9
+      pivot: {x: 0.391509, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fac64a1f72b61f0800000000000000
+      internalID: -1050702169261691048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1541b6d381b09524a9b95e294bef6245
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleTracker_042: 9298239
+      RoleTracker_043: -1732809326
+      RoleTracker_044: -134913861
+      RoleTracker_045: 832565164
+      RoleTracker_046: -821683077
+      RoleTracker_047: 868400801
+      RoleTracker_048: 937635670
+      RoleTracker_049: -1523158707
+      RoleTracker_050: -1279849411
+      RoleTracker_051: -26137767
+      RoleTracker_052: -1257760571
+      RoleTracker_053: 1033666105
+      RoleTracker_054: 1480345656
+      RoleTracker_055: 25694000
+      RoleTracker_056: -602907556
+      RoleTracker_057: -1077554828
+      RoleTracker_058: -1618951100
+      RoleTracker_059: 994085255
+      RoleTracker_060: -834857205
+      RoleTracker_061: -1757857713
+      RoleTracker_062: 1082956480
+      RoleTracker_063: 2070047110
+      RoleTracker_064: 1722540808
+      RoleTracker_065: 215098346
+      RoleTracker_066: -1104323179
+      RoleTracker_067: -1648733957
+      RoleTracker_068: 1638538172
+      RoleTracker_069: 808819820
+      RoleTracker_070: -1059420703
+      RoleTracker_071: -1405575698
+      RoleTracker_072: 1607488499
+      RoleTracker_073: -593364058
+      RoleTracker_074: 1546520063
+      RoleTracker_075: -2131846937
+      RoleTracker_076: 1366524239
+      RoleTracker_077: 193191249
+      RoleTracker_078: 702062844
+      RoleTracker_079: -95570352
+      RoleTracker_080: -1111563222
+      RoleTracker_081: 2016775644
+      RoleTracker_082: 1711724784
+      RoleTracker_083: -1306284965
+      RoleTracker_084: 2970795259015770106
+      RoleTracker_085: 5425031595433351699
+      RoleTracker_086: -5812327627243158741
+      RoleTracker_087: 6873507398487201179
+      RoleTracker_088: -2780171915847548663
+      RoleTracker_089: 5403383023575328729
+      RoleTracker_090: 3234258673383036635
+      RoleTracker_091: 8451437712670267661
+      RoleTracker_092: -1325919880092918010
+      RoleTracker_093: 8656845107557009617
+      RoleTracker_094: -4544569268347525629
+      RoleTracker_095: -1050702169261691048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

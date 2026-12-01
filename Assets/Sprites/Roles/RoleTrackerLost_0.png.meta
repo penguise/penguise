@@ -1,0 +1,1812 @@
+fileFormatVersion: 2
+guid: 50cb3ddeb01419e42ae395ed5bb74975
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3814640470278704605
+    second: RoleTrackerLost_0_0
+  - first:
+      213: -7202142984070440661
+    second: RoleTrackerLost_0_1
+  - first:
+      213: 5922311282195533329
+    second: RoleTrackerLost_0_2
+  - first:
+      213: -2594576960609554779
+    second: RoleTrackerLost_0_3
+  - first:
+      213: -3867891175302331670
+    second: RoleTrackerLost_0_4
+  - first:
+      213: -9049764159131772526
+    second: RoleTrackerLost_0_5
+  - first:
+      213: -3358107693415792835
+    second: RoleTrackerLost_0_6
+  - first:
+      213: 6120538686278405507
+    second: RoleTrackerLost_0_7
+  - first:
+      213: 1766764443559543342
+    second: RoleTrackerLost_0_8
+  - first:
+      213: -898087979062206068
+    second: RoleTrackerLost_0_9
+  - first:
+      213: -4010222305703499554
+    second: RoleTrackerLost_0_10
+  - first:
+      213: -8516089655222864323
+    second: RoleTrackerLost_0_11
+  - first:
+      213: 6416342091970104195
+    second: RoleTrackerLost_0_12
+  - first:
+      213: 3660117360775672767
+    second: RoleTrackerLost_0_13
+  - first:
+      213: -1063350134194240265
+    second: RoleTrackerLost_0_14
+  - first:
+      213: 6379827226245015077
+    second: RoleTrackerLost_0_15
+  - first:
+      213: -8427106751794299837
+    second: RoleTrackerLost_0_16
+  - first:
+      213: 6172176173542461395
+    second: RoleTrackerLost_0_17
+  - first:
+      213: -1847923732728647887
+    second: RoleTrackerLost_0_18
+  - first:
+      213: 8111049224070380761
+    second: RoleTrackerLost_0_19
+  - first:
+      213: 7931140896902425379
+    second: RoleTrackerLost_0_20
+  - first:
+      213: -5200798808163523582
+    second: RoleTrackerLost_0_21
+  - first:
+      213: 3174090279825648625
+    second: RoleTrackerLost_0_22
+  - first:
+      213: 2306544464892144884
+    second: RoleTrackerLost_0_23
+  - first:
+      213: -9013938024953706490
+    second: RoleTrackerLost_0_24
+  - first:
+      213: 4303539541327906968
+    second: RoleTrackerLost_0_25
+  - first:
+      213: -4347273696810426923
+    second: RoleTrackerLost_0_26
+  - first:
+      213: 4705458941998506504
+    second: RoleTrackerLost_0_27
+  - first:
+      213: 4596834476845456591
+    second: RoleTrackerLost_0_28
+  - first:
+      213: 3204288662945795450
+    second: RoleTrackerLost_0_29
+  - first:
+      213: 5058862814883441499
+    second: RoleTrackerLost_0_30
+  - first:
+      213: 4788923488002265416
+    second: RoleTrackerLost_0_31
+  - first:
+      213: -2812001174584324698
+    second: RoleTrackerLost_0_32
+  - first:
+      213: 5710898230371081512
+    second: RoleTrackerLost_0_33
+  - first:
+      213: -8465317811617509353
+    second: RoleTrackerLost_0_34
+  - first:
+      213: 4391795090975307356
+    second: RoleTrackerLost_0_35
+  - first:
+      213: -542735991108562975
+    second: RoleTrackerLost_0_36
+  - first:
+      213: -5484574784475431456
+    second: RoleTrackerLost_0_37
+  - first:
+      213: 2258837076217731581
+    second: RoleTrackerLost_0_38
+  - first:
+      213: 199820356837090105
+    second: RoleTrackerLost_0_39
+  - first:
+      213: -994001231209103453
+    second: RoleTrackerLost_0_40
+  - first:
+      213: -4918222337072153694
+    second: RoleTrackerLost_0_41
+  - first:
+      213: 3353565396786555801
+    second: RoleTrackerLost_0_42
+  - first:
+      213: -1238586676076302857
+    second: RoleTrackerLost_0_43
+  - first:
+      213: 6840270730142836767
+    second: RoleTrackerLost_0_44
+  - first:
+      213: 4991005484468006208
+    second: RoleTrackerLost_0_45
+  - first:
+      213: 6077130519386512352
+    second: RoleTrackerLost_0_46
+  - first:
+      213: 2817996571243686218
+    second: RoleTrackerLost_0_47
+  - first:
+      213: 4753383440673287307
+    second: RoleTrackerLost_0_48
+  - first:
+      213: -1175561677821668385
+    second: RoleTrackerLost_0_49
+  - first:
+      213: -4381031879009874565
+    second: RoleTrackerLost_0_50
+  - first:
+      213: 3345026391411781624
+    second: RoleTrackerLost_0_51
+  - first:
+      213: 1662571593199084072
+    second: RoleTrackerLost_0_52
+  - first:
+      213: -7411446094218759196
+    second: RoleTrackerLost_0_53
+  - first:
+      213: -6461830742548326887
+    second: RoleTrackerLost_0_54
+  - first:
+      213: 7409862887890123865
+    second: RoleTrackerLost_0_55
+  - first:
+      213: -6932062528929643709
+    second: RoleTrackerLost_000
+  - first:
+      213: 5701182043060581974
+    second: RoleTrackerLost_001
+  - first:
+      213: 2208877991578597491
+    second: RoleTrackerLost_002
+  - first:
+      213: 6214453607069936439
+    second: RoleTrackerLost_003
+  - first:
+      213: 460670158324935928
+    second: RoleTrackerLost_004
+  - first:
+      213: 8897510558899469756
+    second: RoleTrackerLost_005
+  - first:
+      213: -4227564607419891450
+    second: RoleTrackerLost_006
+  - first:
+      213: 4425836668638827804
+    second: RoleTrackerLost_007
+  - first:
+      213: 4779693668320552001
+    second: RoleTrackerLost_008
+  - first:
+      213: -7888082419990134574
+    second: RoleTrackerLost_009
+  - first:
+      213: -8867496401352691285
+    second: RoleTrackerLost_010
+  - first:
+      213: 1271382043852698529
+    second: RoleTrackerLost_011
+  - first:
+      213: -7109393824903135566
+    second: RoleTrackerLost_012
+  - first:
+      213: 5617528934035864068
+    second: RoleTrackerLost_013
+  - first:
+      213: -7258591283357484883
+    second: RoleTrackerLost_014
+  - first:
+      213: 3260347674970055892
+    second: RoleTrackerLost_015
+  - first:
+      213: -3980131868833054044
+    second: RoleTrackerLost_016
+  - first:
+      213: -6125226364176826319
+    second: RoleTrackerLost_017
+  - first:
+      213: -3558999000128036514
+    second: RoleTrackerLost_018
+  - first:
+      213: 4850495172405501809
+    second: RoleTrackerLost_019
+  - first:
+      213: -5512246994738725531
+    second: RoleTrackerLost_020
+  - first:
+      213: -231702362079857714
+    second: RoleTrackerLost_021
+  - first:
+      213: 394299024701639745
+    second: RoleTrackerLost_022
+  - first:
+      213: -1024152021498335832
+    second: RoleTrackerLost_023
+  - first:
+      213: 2587800774817603240
+    second: RoleTrackerLost_024
+  - first:
+      213: -2988579599061632279
+    second: RoleTrackerLost_025
+  - first:
+      213: -4202866836899411642
+    second: RoleTrackerLost_026
+  - first:
+      213: -2575731922160039976
+    second: RoleTrackerLost_027
+  - first:
+      213: -9077028932480893942
+    second: RoleTrackerLost_028
+  - first:
+      213: 5516968614927783945
+    second: RoleTrackerLost_029
+  - first:
+      213: 5281069562019988068
+    second: RoleTrackerLost_030
+  - first:
+      213: -3776367325973557642
+    second: RoleTrackerLost_031
+  - first:
+      213: 319654808966057394
+    second: RoleTrackerLost_032
+  - first:
+      213: 8338779784669523564
+    second: RoleTrackerLost_033
+  - first:
+      213: -551390036062906696
+    second: RoleTrackerLost_034
+  - first:
+      213: 6563648087357984851
+    second: RoleTrackerLost_035
+  - first:
+      213: 3611095482596978579
+    second: RoleTrackerLost_036
+  - first:
+      213: 5756980226872084855
+    second: RoleTrackerLost_037
+  - first:
+      213: -8032531492209784506
+    second: RoleTrackerLost_038
+  - first:
+      213: -6206774092375397841
+    second: RoleTrackerLost_039
+  - first:
+      213: -34256210625924974
+    second: RoleTrackerLost_040
+  - first:
+      213: 4620936020021343397
+    second: RoleTrackerLost_041
+  - first:
+      213: 2384604011858794089
+    second: RoleTrackerLost_042
+  - first:
+      213: -2444606738996046784
+    second: RoleTrackerLost_043
+  - first:
+      213: -2921248577595457477
+    second: RoleTrackerLost_044
+  - first:
+      213: -2456946159596959558
+    second: RoleTrackerLost_045
+  - first:
+      213: -4841593373918798227
+    second: RoleTrackerLost_046
+  - first:
+      213: 8532059507652579824
+    second: RoleTrackerLost_047
+  - first:
+      213: 3863883818428311795
+    second: RoleTrackerLost_048
+  - first:
+      213: 8902730711036394179
+    second: RoleTrackerLost_049
+  - first:
+      213: 3962345016787093523
+    second: RoleTrackerLost_050
+  - first:
+      213: 3914595017631296128
+    second: RoleTrackerLost_051
+  - first:
+      213: 8111938712067667521
+    second: RoleTrackerLost_052
+  - first:
+      213: -500558116996982909
+    second: RoleTrackerLost_053
+  - first:
+      213: -1312929024466851360
+    second: RoleTrackerLost_054
+  - first:
+      213: -2596995310361090824
+    second: RoleTrackerLost_055
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleTrackerLost_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3434a5a8bdd5ccf90800000000000000
+      internalID: -6932062528929643709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_001
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656367cacdaae1f40800000000000000
+      internalID: 5701182043060581974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_002
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378783884d287ae10800000000000000
+      internalID: 2208877991578597491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_003
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b6c8a41ac2e3650800000000000000
+      internalID: 6214453607069936439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_004
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca4997111a46600800000000000000
+      internalID: 460670158324935928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_005
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd7d7856be4a7b70800000000000000
+      internalID: 8897510558899469756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_006
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60149bd536ca455c0800000000000000
+      internalID: -4227564607419891450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_007
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1572
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c159d14400bbb6d30800000000000000
+      internalID: 4425836668638827804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1442e634112e45240800000000000000
+      internalID: 4779693668320552001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_009
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d00c75f4d6e78290800000000000000
+      internalID: -7888082419990134574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_010
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba17156410350f480800000000000000
+      internalID: -8867496401352691285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_011
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a376a99b3bd4a110800000000000000
+      internalID: 1271382043852698529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_012
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2befa42cbfb565d90800000000000000
+      internalID: -7109393824903135566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_013
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40abfa47dc875fd40800000000000000
+      internalID: 5617528934035864068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_014
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8fab97fad444b90800000000000000
+      internalID: -7258591283357484883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_015
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1310
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d46cd2bfe41f3d20800000000000000
+      internalID: 3260347674970055892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a28ef6272bb3c8c0800000000000000
+      internalID: -3980131868833054044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_017
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130026a1313defaa0800000000000000
+      internalID: -6125226364176826319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_018
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51e5690445eb9ec0800000000000000
+      internalID: -3558999000128036514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_019
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f1af709ab605340800000000000000
+      internalID: 4850495172405501809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_020
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d326c30909083b0800000000000000
+      internalID: -5512246994738725531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_021
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec37c96ede3d8ccf0800000000000000
+      internalID: -231702362079857714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_022
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ccf96bfd4d87500800000000000000
+      internalID: 394299024701639745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_023
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1048
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ade792a92b79c1f0800000000000000
+      internalID: -1024152021498335832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aedb7c0817b9e320800000000000000
+      internalID: 2587800774817603240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_025
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eab3f650be6686d0800000000000000
+      internalID: -2988579599061632279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_026
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649475c21ea6ca5c0800000000000000
+      internalID: -4202866836899411642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_027
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7440fa679214cd0800000000000000
+      internalID: -2575731922160039976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_028
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c788f274ae70280800000000000000
+      internalID: -9077028932480893942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_029
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908dfb1a9b5309c40800000000000000
+      internalID: 5516968614927783945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_030
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 462445e49c02a4940800000000000000
+      internalID: 5281069562019988068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_031
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 786
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e44f1dce5a79bc0800000000000000
+      internalID: -3776367325973557642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdca2bea54af6400800000000000000
+      internalID: 319654808966057394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_033
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e6f6d880c49b370800000000000000
+      internalID: 8338779784669523564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_034
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6d7cffea11958f0800000000000000
+      internalID: -551390036062906696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_035
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35015a5e823c61b50800000000000000
+      internalID: 6563648087357984851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_036
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fe53285303d1230800000000000000
+      internalID: 3611095482596978579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_037
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77988a9b307e4ef40800000000000000
+      internalID: 5756980226872084855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_038
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64982bf7a27b68090800000000000000
+      internalID: -8032531492209784506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_039
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 524
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2aedde09db1dd9a0800000000000000
+      internalID: -6206774092375397841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2907a4e682c468ff0800000000000000
+      internalID: -34256210625924974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_041
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4fd23d3dcd02040800000000000000
+      internalID: 4620936020021343397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_042
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96690d0f6b0d71120800000000000000
+      internalID: 2384604011858794089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_043
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0445d9a7f13031ed0800000000000000
+      internalID: -2444606738996046784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_044
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30cec765e3a577d0800000000000000
+      internalID: -2921248577595457477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_045
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab886fc3c7c27edd0800000000000000
+      internalID: -2456946159596959558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_046
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e5fa07a743fccb0800000000000000
+      internalID: -4841593373918798227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_047
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 262
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1502cdae6f76670800000000000000
+      internalID: 8532059507652579824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f8acc27cd54f9530800000000000000
+      internalID: 3863883818428311795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_049
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3caf84ab96adc8b70800000000000000
+      internalID: 8902730711036394179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_050
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3184223acc31df630800000000000000
+      internalID: 3962345016787093523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_051
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a6d699d6f635630800000000000000
+      internalID: 3914595017631296128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_052
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146788c9745639070800000000000000
+      internalID: 8111938712067667521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_053
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387d4fe6b09ad09f0800000000000000
+      internalID: -500558116996982909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_054
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e96a59220a87cde0800000000000000
+      internalID: -1312929024466851360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrackerLost_055
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 0
+        width: 235
+        height: 262
+      alignment: 9
+      pivot: {x: 0.442553, y: 0.01145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f46292568e95fbd0800000000000000
+      internalID: -2596995310361090824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleTrackerLost_000: -6932062528929643709
+      RoleTrackerLost_001: 5701182043060581974
+      RoleTrackerLost_002: 2208877991578597491
+      RoleTrackerLost_003: 6214453607069936439
+      RoleTrackerLost_004: 460670158324935928
+      RoleTrackerLost_005: 8897510558899469756
+      RoleTrackerLost_006: -4227564607419891450
+      RoleTrackerLost_007: 4425836668638827804
+      RoleTrackerLost_008: 4779693668320552001
+      RoleTrackerLost_009: -7888082419990134574
+      RoleTrackerLost_010: -8867496401352691285
+      RoleTrackerLost_011: 1271382043852698529
+      RoleTrackerLost_012: -7109393824903135566
+      RoleTrackerLost_013: 5617528934035864068
+      RoleTrackerLost_014: -7258591283357484883
+      RoleTrackerLost_015: 3260347674970055892
+      RoleTrackerLost_016: -3980131868833054044
+      RoleTrackerLost_017: -6125226364176826319
+      RoleTrackerLost_018: -3558999000128036514
+      RoleTrackerLost_019: 4850495172405501809
+      RoleTrackerLost_020: -5512246994738725531
+      RoleTrackerLost_021: -231702362079857714
+      RoleTrackerLost_022: 394299024701639745
+      RoleTrackerLost_023: -1024152021498335832
+      RoleTrackerLost_024: 2587800774817603240
+      RoleTrackerLost_025: -2988579599061632279
+      RoleTrackerLost_026: -4202866836899411642
+      RoleTrackerLost_027: -2575731922160039976
+      RoleTrackerLost_028: -9077028932480893942
+      RoleTrackerLost_029: 5516968614927783945
+      RoleTrackerLost_030: 5281069562019988068
+      RoleTrackerLost_031: -3776367325973557642
+      RoleTrackerLost_032: 319654808966057394
+      RoleTrackerLost_033: 8338779784669523564
+      RoleTrackerLost_034: -551390036062906696
+      RoleTrackerLost_035: 6563648087357984851
+      RoleTrackerLost_036: 3611095482596978579
+      RoleTrackerLost_037: 5756980226872084855
+      RoleTrackerLost_038: -8032531492209784506
+      RoleTrackerLost_039: -6206774092375397841
+      RoleTrackerLost_040: -34256210625924974
+      RoleTrackerLost_041: 4620936020021343397
+      RoleTrackerLost_042: 2384604011858794089
+      RoleTrackerLost_043: -2444606738996046784
+      RoleTrackerLost_044: -2921248577595457477
+      RoleTrackerLost_045: -2456946159596959558
+      RoleTrackerLost_046: -4841593373918798227
+      RoleTrackerLost_047: 8532059507652579824
+      RoleTrackerLost_048: 3863883818428311795
+      RoleTrackerLost_049: 8902730711036394179
+      RoleTrackerLost_050: 3962345016787093523
+      RoleTrackerLost_051: 3914595017631296128
+      RoleTrackerLost_052: 8111938712067667521
+      RoleTrackerLost_053: -500558116996982909
+      RoleTrackerLost_054: -1312929024466851360
+      RoleTrackerLost_055: -2596995310361090824
+      RoleTrackerLost_0_0: 3814640470278704605
+      RoleTrackerLost_0_1: -7202142984070440661
+      RoleTrackerLost_0_10: -4010222305703499554
+      RoleTrackerLost_0_11: -8516089655222864323
+      RoleTrackerLost_0_12: 6416342091970104195
+      RoleTrackerLost_0_13: 3660117360775672767
+      RoleTrackerLost_0_14: -1063350134194240265
+      RoleTrackerLost_0_15: 6379827226245015077
+      RoleTrackerLost_0_16: -8427106751794299837
+      RoleTrackerLost_0_17: 6172176173542461395
+      RoleTrackerLost_0_18: -1847923732728647887
+      RoleTrackerLost_0_19: 8111049224070380761
+      RoleTrackerLost_0_2: 5922311282195533329
+      RoleTrackerLost_0_20: 7931140896902425379
+      RoleTrackerLost_0_21: -5200798808163523582
+      RoleTrackerLost_0_22: 3174090279825648625
+      RoleTrackerLost_0_23: 2306544464892144884
+      RoleTrackerLost_0_24: -9013938024953706490
+      RoleTrackerLost_0_25: 4303539541327906968
+      RoleTrackerLost_0_26: -4347273696810426923
+      RoleTrackerLost_0_27: 4705458941998506504
+      RoleTrackerLost_0_28: 4596834476845456591
+      RoleTrackerLost_0_29: 3204288662945795450
+      RoleTrackerLost_0_3: -2594576960609554779
+      RoleTrackerLost_0_30: 5058862814883441499
+      RoleTrackerLost_0_31: 4788923488002265416
+      RoleTrackerLost_0_32: -2812001174584324698
+      RoleTrackerLost_0_33: 5710898230371081512
+      RoleTrackerLost_0_34: -8465317811617509353
+      RoleTrackerLost_0_35: 4391795090975307356
+      RoleTrackerLost_0_36: -542735991108562975
+      RoleTrackerLost_0_37: -5484574784475431456
+      RoleTrackerLost_0_38: 2258837076217731581
+      RoleTrackerLost_0_39: 199820356837090105
+      RoleTrackerLost_0_4: -3867891175302331670
+      RoleTrackerLost_0_40: -994001231209103453
+      RoleTrackerLost_0_41: -4918222337072153694
+      RoleTrackerLost_0_42: 3353565396786555801
+      RoleTrackerLost_0_43: -1238586676076302857
+      RoleTrackerLost_0_44: 6840270730142836767
+      RoleTrackerLost_0_45: 4991005484468006208
+      RoleTrackerLost_0_46: 6077130519386512352
+      RoleTrackerLost_0_47: 2817996571243686218
+      RoleTrackerLost_0_48: 4753383440673287307
+      RoleTrackerLost_0_49: -1175561677821668385
+      RoleTrackerLost_0_5: -9049764159131772526
+      RoleTrackerLost_0_50: -4381031879009874565
+      RoleTrackerLost_0_51: 3345026391411781624
+      RoleTrackerLost_0_52: 1662571593199084072
+      RoleTrackerLost_0_53: -7411446094218759196
+      RoleTrackerLost_0_54: -6461830742548326887
+      RoleTrackerLost_0_55: 7409862887890123865
+      RoleTrackerLost_0_6: -3358107693415792835
+      RoleTrackerLost_0_7: 6120538686278405507
+      RoleTrackerLost_0_8: 1766764443559543342
+      RoleTrackerLost_0_9: -898087979062206068
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

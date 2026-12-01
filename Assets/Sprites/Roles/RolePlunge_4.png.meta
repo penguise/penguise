@@ -1,0 +1,775 @@
+fileFormatVersion: 2
+guid: cffa054dbfe7d7441bc618614d4f2d71
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5229848656412680110
+    second: RolePlunge_4_0
+  - first:
+      213: -8953483338707406329
+    second: RolePlunge_4_1
+  - first:
+      213: -7030401066293126910
+    second: RolePlunge_4_2
+  - first:
+      213: 9091838802559284069
+    second: RolePlunge_4_3
+  - first:
+      213: -6771011551157597643
+    second: RolePlunge_4_4
+  - first:
+      213: 2346974668099188904
+    second: RolePlunge_4_5
+  - first:
+      213: -9009882934730670339
+    second: RolePlunge_4_6
+  - first:
+      213: 6658450776155102025
+    second: RolePlunge_4_7
+  - first:
+      213: 78152900393516512
+    second: RolePlunge_4_8
+  - first:
+      213: 1640311110157837257
+    second: RolePlunge_4_9
+  - first:
+      213: -5131708765079184087
+    second: RolePlunge_4_10
+  - first:
+      213: -6469035275234657011
+    second: RolePlunge_4_11
+  - first:
+      213: -4112064255568747485
+    second: RolePlunge_4_12
+  - first:
+      213: 2065509342456677364
+    second: RolePlunge_4_13
+  - first:
+      213: 3722339908053598974
+    second: RolePlunge_4_14
+  - first:
+      213: -8768221768300458075
+    second: RolePlunge_4_15
+  - first:
+      213: 1684224339511836727
+    second: RolePlunge_4_16
+  - first:
+      213: 4849702544931317247
+    second: RolePlunge_4_17
+  - first:
+      213: 4895505022236773986
+    second: RolePlunge_4_18
+  - first:
+      213: 8337407064511645448
+    second: RolePlunge_4_19
+  - first:
+      213: -3856178392866992369
+    second: RolePlunge_4_20
+  - first:
+      213: 4088895178404937413
+    second: RolePlunge_4_21
+  - first:
+      213: 2173655612219072156
+    second: RolePlunge_4_22
+  - first:
+      213: 6397539322818415996
+    second: RolePlunge_4_23
+  - first:
+      213: 5693071299053340621
+    second: RolePlunge_4_24
+  - first:
+      213: 6966044762001860429
+    second: RolePlunge_4_25
+  - first:
+      213: -5356224672041528417
+    second: RolePlunge_4_26
+  - first:
+      213: 6616814913182446902
+    second: RolePlunge_4_27
+  - first:
+      213: 7973147990025850776
+    second: RolePlunge_4_28
+  - first:
+      213: -4717685994863864722
+    second: RolePlunge_4_29
+  - first:
+      213: -3812722299013789558
+    second: RolePlunge_4_30
+  - first:
+      213: 465547916805916514
+    second: RolePlunge_4_31
+  - first:
+      213: 8471843842791792755
+    second: RolePlunge_4_32
+  - first:
+      213: -8418332735512669779
+    second: RolePlunge_4_33
+  - first:
+      213: -3515059052986605752
+    second: RolePlunge_4_34
+  - first:
+      213: -6149216343831312599
+    second: RolePlunge_4_35
+  - first:
+      213: 4387553557067646622
+    second: RolePlunge_4_36
+  - first:
+      213: -8937474038718440862
+    second: RolePlunge_4_37
+  - first:
+      213: -3984988876371901731
+    second: RolePlunge_4_38
+  - first:
+      213: -6661331581386422516
+    second: RolePlunge_4_39
+  - first:
+      213: 3316292477849447153
+    second: RolePlunge_4_40
+  - first:
+      213: 8869679843175013342
+    second: RolePlunge_4_41
+  - first:
+      213: 2406949251020231373
+    second: RolePlunge_4_42
+  - first:
+      213: 6960028297482701335
+    second: RolePlunge_4_43
+  - first:
+      213: 502016023059256556
+    second: RolePlunge_4_44
+  - first:
+      213: -5565366643533392067
+    second: RolePlunge_4_45
+  - first:
+      213: 6100445030608514186
+    second: RolePlunge_4_46
+  - first:
+      213: -6209159827859294273
+    second: RolePlunge_4_47
+  - first:
+      213: 460706664321299280
+    second: RolePlunge_4_48
+  - first:
+      213: -2593270953072542391
+    second: RolePlunge_4_49
+  - first:
+      213: 918506294974785721
+    second: RolePlunge_4_50
+  - first:
+      213: 2974551763912253314
+    second: RolePlunge_4_51
+  - first:
+      213: 3506449545563480548
+    second: RolePlunge_4_52
+  - first:
+      213: 8491259653922953139
+    second: RolePlunge_4_53
+  - first:
+      213: -7094302466234767678
+    second: RolePlunge_4_54
+  - first:
+      213: 7273496681954635086
+    second: RolePlunge_4_55
+  - first:
+      213: -6170387185255081179
+    second: RolePlunge_4_56
+  - first:
+      213: -158350477162401537
+    second: RolePlunge_4_57
+  - first:
+      213: 3838393792383917807
+    second: RolePlunge_4_58
+  - first:
+      213: -2145301110251335192
+    second: RolePlunge_4_59
+  - first:
+      213: -5535040692793248216
+    second: RolePlunge_4_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RolePlunge_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 229e6f343c61b8549922529fd12c5573
+      internalID: 877665041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_081
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a201b778cd04445827b0abe42be700
+      internalID: -1708923350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_082
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92e3ddbc421aaa640abb3fc376c40917
+      internalID: -281730082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_083
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1576
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab913a417e6d3bf4884954b8c22ab3a3
+      internalID: -860492439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_084
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3e7247d9ec9bd46976e758946482eb
+      internalID: 773830827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_085
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7d0817d79fb55840b4e3de64b2bb83b
+      internalID: -1173786839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_086
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20a43538596af22459afc8f8ee499d52
+      internalID: -1781522512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_087
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1182
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 549143650feffdf42bd79bc5f59460ae
+      internalID: -867697636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_088
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b515634d4bf646740a6b7339ffe0f364
+      internalID: -1234933956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_089
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5071a8090035c0d408fdfa89491942be
+      internalID: -1312470659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_090
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b47b360e9c2cf0478b2434abc4aeefb
+      internalID: 1245228307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_091
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 788
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9460f0a41fde97a42931baff4d6bc397
+      internalID: 536467194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_092
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36666e764e84d924bb688ac6cc3680a1
+      internalID: -1241445184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_093
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56f80dff63b37da42b7dac32951d02d0
+      internalID: -1776135396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_094
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc060e9a6efb294ca7a6b1f52bf2b84
+      internalID: 1115935962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_095
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 394
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16da629ba243ce14e80148e2a52b2119
+      internalID: 770073163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_096
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1be90832a11c7ca4498f26e3599b3fd3
+      internalID: -857551498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_097
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5860afae44d775c40aeaa64e9a2b9392
+      internalID: 1917590212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_098
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 080784ba89fa53646986a9badc14780d
+      internalID: 1276225051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RolePlunge_099
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 0
+        width: 450
+        height: 394
+      alignment: 9
+      pivot: {x: 0.217778, y: 0.164975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8ef46386afab8489c5a1024a010803
+      internalID: 1784488322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 830c53caf40ba44419e3b5e78fa17d32
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RolePlunge_080: 877665041
+      RolePlunge_081: -1708923350
+      RolePlunge_082: -281730082
+      RolePlunge_083: -860492439
+      RolePlunge_084: 773830827
+      RolePlunge_085: -1173786839
+      RolePlunge_086: -1781522512
+      RolePlunge_087: -867697636
+      RolePlunge_088: -1234933956
+      RolePlunge_089: -1312470659
+      RolePlunge_090: 1245228307
+      RolePlunge_091: 536467194
+      RolePlunge_092: -1241445184
+      RolePlunge_093: -1776135396
+      RolePlunge_094: 1115935962
+      RolePlunge_095: 770073163
+      RolePlunge_096: -857551498
+      RolePlunge_097: 1917590212
+      RolePlunge_098: 1276225051
+      RolePlunge_099: 1784488322
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

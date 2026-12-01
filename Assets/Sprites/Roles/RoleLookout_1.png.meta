@@ -1,0 +1,1270 @@
+fileFormatVersion: 2
+guid: f2663d3d0601bb74789ed49f12049059
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2685298783896690627
+    second: RoleLookout_1_0
+  - first:
+      213: -1598576382281215799
+    second: RoleLookout_1_1
+  - first:
+      213: 5525886688254814083
+    second: RoleLookout_1_2
+  - first:
+      213: -7163995908162627194
+    second: RoleLookout_1_3
+  - first:
+      213: -3116934029395782205
+    second: RoleLookout_1_4
+  - first:
+      213: -4437511914332230626
+    second: RoleLookout_1_5
+  - first:
+      213: -2307897574261536887
+    second: RoleLookout_1_6
+  - first:
+      213: -4665966659358235638
+    second: RoleLookout_1_7
+  - first:
+      213: -4852346408032517070
+    second: RoleLookout_1_8
+  - first:
+      213: -5057801952065236090
+    second: RoleLookout_1_9
+  - first:
+      213: -8852136480519611262
+    second: RoleLookout_1_10
+  - first:
+      213: -460809556783259196
+    second: RoleLookout_1_11
+  - first:
+      213: 8801558385023064875
+    second: RoleLookout_1_12
+  - first:
+      213: -6001156946823401734
+    second: RoleLookout_1_13
+  - first:
+      213: -8619861349498382418
+    second: RoleLookout_1_14
+  - first:
+      213: 1261686284480608557
+    second: RoleLookout_1_15
+  - first:
+      213: 362713419808137580
+    second: RoleLookout_1_16
+  - first:
+      213: -4858798449431755315
+    second: RoleLookout_1_17
+  - first:
+      213: -1921476481095558663
+    second: RoleLookout_1_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleLookout_049
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a7f75d936d82a4b88161c1ada98c00
+      internalID: 1608677846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_050
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a35818a9eb92140834d001235d9d72
+      internalID: 981028715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_051
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f24f44c36d3eb4c82001a04d3f3538
+      internalID: -447111612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_052
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4052bc53f8061f1409bbd666b796c7e8
+      internalID: 388221480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_053
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f35b7fcdc53e3438aab106d9aceb14
+      internalID: 990702708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_054
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eee623e9199118140b03f424d35283b4
+      internalID: 1934325145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_055
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1542
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa0ada848ee87e347a6b4393740c8bb7
+      internalID: 1696832463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610516541a75d6547bb55499a4147d7c
+      internalID: -11025374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_057
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fab75cc8b4d0e544b3e7bbb17b358db
+      internalID: 1297491902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_058
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d29cc9ed880d9c84eae464b6c95a9e95
+      internalID: -1451425469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_059
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a45f5801dfb95043a02ffc56420559d
+      internalID: -191358257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_060
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1308dccf0502a814d8591020ab5ffe4d
+      internalID: -382230397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_061
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f706bbfc517c748aa3f2ff73f53930
+      internalID: -624412125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_062
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1285
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0372865fee91e245afa684be77d45d5
+      internalID: -2081103686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_063
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8b89c4e60bd77d408ee9c0563907ad8
+      internalID: 78646514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_064
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd7d970dcfe6a7469be80b6c83ee4b2
+      internalID: -2098790700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_065
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce16a7141edb9143800071f7712ae7f
+      internalID: 1860900927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_066
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a25b15176ef9147b5d8f79f8ada16a
+      internalID: -953731953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_067
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 840c90d2a24b5a2419c40c960648b530
+      internalID: 1505532906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_068
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b38d91aea18dd0045bf48704e96507d2
+      internalID: 721868629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_069
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1028
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96d6fb28ccb58e47ab1b82c9b07f7fa
+      internalID: 1117989094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_070
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26d9e19feb6802040a16306ffda11a0d
+      internalID: -688423576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_071
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c836a5351df90d245959e2f4c191d5a0
+      internalID: 1645509494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_072
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f365729c112a5e44a91502d205c81131
+      internalID: 55569257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_073
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf7c3103b14830c468f9daa90be8dd7f
+      internalID: 340972388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_074
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0947aac86b8ca5a4eb550cee95b70016
+      internalID: -320190739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_075
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4de4f2d9e8117a46837ae2b1765a22e
+      internalID: 127891521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_076
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 771
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc547f1059acc944b1ea6781303d5b3
+      internalID: 489994228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_077
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3a5c809e97cd747ab793ac69b6eec2
+      internalID: -1901657414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_078
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93c3179371f1aad4fa328b05641efbfe
+      internalID: 942581721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_079
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da85f7ee280007469afb09ff7935195
+      internalID: -1207132376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_080
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c90dfc3200ef1b7488e63224b0b09eb8
+      internalID: -913743121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_081
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c4a3c705c978e4abe6cca482ed257d
+      internalID: 1593262012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_082
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1eed1102152904f9352a5bcbead3da
+      internalID: -310941783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_083
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 514
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b888de1d6bc764c838265e1c4cb69c
+      internalID: -206699892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_084
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a63aa59bc59663845be0b659ee5078f0
+      internalID: -430128615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_085
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15d57f22e31c4d49b53db3afb1bb6d0
+      internalID: 2111286908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_086
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16228317d6deb6d45aa27775e316a77f
+      internalID: 2019456991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_087
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d92ed1cfe68b29f47afba2a5986e80cb
+      internalID: -1012922603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_088
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8988f2e934cc254a801e07d9a9bc0c5
+      internalID: 1737275533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_089
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd248ddb509036946a865b512414cffc
+      internalID: 1023363674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_090
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 257
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d31b2157df8a24c9a898039b2b0089
+      internalID: 1416832232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_091
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd6f2b06ee32c540825abed26cd9735
+      internalID: -1182323293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_092
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 0
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7927776d296550845809f36ca12f3994
+      internalID: 785911546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_093
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 0
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b7ffc7191af34a41a10d95d8c7ab57b
+      internalID: 1882017204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_094
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 0
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 970647b9a8c08e045acc8d79ea8e19dd
+      internalID: -1448446176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleLookout_095
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 266
+        height: 257
+      alignment: 9
+      pivot: {x: 0.62782, y: 0.011673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f70280d7c1bc2df4f9c31855e44485f4
+      internalID: 999749186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5d24742fc51faab49b3a57db2c81eb72
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleLookout_049: 1608677846
+      RoleLookout_050: 981028715
+      RoleLookout_051: -447111612
+      RoleLookout_052: 388221480
+      RoleLookout_053: 990702708
+      RoleLookout_054: 1934325145
+      RoleLookout_055: 1696832463
+      RoleLookout_056: -11025374
+      RoleLookout_057: 1297491902
+      RoleLookout_058: -1451425469
+      RoleLookout_059: -191358257
+      RoleLookout_060: -382230397
+      RoleLookout_061: -624412125
+      RoleLookout_062: -2081103686
+      RoleLookout_063: 78646514
+      RoleLookout_064: -2098790700
+      RoleLookout_065: 1860900927
+      RoleLookout_066: -953731953
+      RoleLookout_067: 1505532906
+      RoleLookout_068: 721868629
+      RoleLookout_069: 1117989094
+      RoleLookout_070: -688423576
+      RoleLookout_071: 1645509494
+      RoleLookout_072: 55569257
+      RoleLookout_073: 340972388
+      RoleLookout_074: -320190739
+      RoleLookout_075: 127891521
+      RoleLookout_076: 489994228
+      RoleLookout_077: -1901657414
+      RoleLookout_078: 942581721
+      RoleLookout_079: -1207132376
+      RoleLookout_080: -913743121
+      RoleLookout_081: 1593262012
+      RoleLookout_082: -310941783
+      RoleLookout_083: -206699892
+      RoleLookout_084: -430128615
+      RoleLookout_085: 2111286908
+      RoleLookout_086: 2019456991
+      RoleLookout_087: -1012922603
+      RoleLookout_088: 1737275533
+      RoleLookout_089: 1023363674
+      RoleLookout_090: 1416832232
+      RoleLookout_091: -1182323293
+      RoleLookout_092: 785911546
+      RoleLookout_093: 1882017204
+      RoleLookout_094: -1448446176
+      RoleLookout_095: 999749186
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

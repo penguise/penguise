@@ -1,0 +1,1524 @@
+fileFormatVersion: 2
+guid: a3012ff12a0da4e44aeb0357b5ca4f68
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3919473207802260684
+    second: RoleOutfitWatchman_0_0
+  - first:
+      213: -1368314813255611477
+    second: RoleOutfitWatchman_0_1
+  - first:
+      213: -8201201130174654241
+    second: RoleOutfitWatchman_0_2
+  - first:
+      213: -7481626180369548376
+    second: RoleOutfitWatchman_0_3
+  - first:
+      213: -5003641609520994105
+    second: RoleOutfitWatchman_0_4
+  - first:
+      213: -3959870464976472542
+    second: RoleOutfitWatchman_0_5
+  - first:
+      213: 3946119963587272071
+    second: RoleOutfitWatchman_0_6
+  - first:
+      213: 1892975564171774029
+    second: RoleOutfitWatchman_0_7
+  - first:
+      213: -5142766673679854794
+    second: RoleOutfitWatchman_0_8
+  - first:
+      213: -290331973473649565
+    second: RoleOutfitWatchman_0_9
+  - first:
+      213: -7351145726796991469
+    second: RoleOutfitWatchman_0_10
+  - first:
+      213: 9002227583886269793
+    second: RoleOutfitWatchman_0_11
+  - first:
+      213: 7817143446121732598
+    second: RoleOutfitWatchman_0_12
+  - first:
+      213: 4473772254106962631
+    second: RoleOutfitWatchman_0_13
+  - first:
+      213: 8354729080124993625
+    second: RoleOutfitWatchman_0_14
+  - first:
+      213: -7575261588771085733
+    second: RoleOutfitWatchman_0_15
+  - first:
+      213: 7513666884263444480
+    second: RoleOutfitWatchman_0_16
+  - first:
+      213: -9159580153060203146
+    second: RoleOutfitWatchman_0_17
+  - first:
+      213: -9208744463891236788
+    second: RoleOutfitWatchman_0_18
+  - first:
+      213: 3120856642927158554
+    second: RoleOutfitWatchman_0_19
+  - first:
+      213: 2524032328928641702
+    second: RoleOutfitWatchman_0_20
+  - first:
+      213: -7582634837690516894
+    second: RoleOutfitWatchman_0_21
+  - first:
+      213: -1822597666887481688
+    second: RoleOutfitWatchman_0_22
+  - first:
+      213: 3411391046563838143
+    second: RoleOutfitWatchman_0_23
+  - first:
+      213: -652764875141195847
+    second: RoleOutfitWatchman_0_24
+  - first:
+      213: -4341488120831827176
+    second: RoleOutfitWatchman_0_25
+  - first:
+      213: -4556599723981000583
+    second: RoleOutfitWatchman_0_26
+  - first:
+      213: -625948261664741852
+    second: RoleOutfitWatchman_0_27
+  - first:
+      213: 8629051728931996055
+    second: RoleOutfitWatchman_0_28
+  - first:
+      213: -8828961423028715480
+    second: RoleOutfitWatchman_0_29
+  - first:
+      213: 693714716591241935
+    second: RoleOutfitWatchman_0_30
+  - first:
+      213: -303517439127200493
+    second: RoleOutfitWatchman_0_31
+  - first:
+      213: -4377827061811013150
+    second: RoleOutfitWatchman_0_32
+  - first:
+      213: -7053692197538552319
+    second: RoleOutfitWatchman_0_33
+  - first:
+      213: -7100034820257273859
+    second: RoleOutfitWatchman_0_34
+  - first:
+      213: -5662321981793132745
+    second: RoleOutfitWatchman_0_35
+  - first:
+      213: 1088786819053326805
+    second: RoleOutfitWatchman_0_36
+  - first:
+      213: -9150864654096755944
+    second: RoleOutfitWatchman_0_37
+  - first:
+      213: -8717343915722769316
+    second: RoleOutfitWatchman_0_38
+  - first:
+      213: -9015496290520130764
+    second: RoleOutfitWatchman_0_39
+  - first:
+      213: -4934748100052672878
+    second: RoleOutfitWatchman_0_40
+  - first:
+      213: 2739195658967622134
+    second: RoleOutfitWatchman_0_41
+  - first:
+      213: -5960586018051015353
+    second: RoleOutfitWatchman_0_42
+  - first:
+      213: 4570881880785111593
+    second: RoleOutfitWatchman_0_43
+  - first:
+      213: 4691993238810822382
+    second: RoleOutfitWatchman_0_44
+  - first:
+      213: 664553973082325404
+    second: RoleOutfitWatchman_0_45
+  - first:
+      213: -4388443031530003994
+    second: RoleOutfitWatchman_0_46
+  - first:
+      213: -207604265530562292
+    second: RoleOutfitWatchman_0_47
+  - first:
+      213: 4408898235495752631
+    second: RoleOutfitWatchman_0_48
+  - first:
+      213: 6652897169805012193
+    second: RoleOutfitWatchman_0_49
+  - first:
+      213: -8319532760018932693
+    second: RoleOutfitWatchman_0_50
+  - first:
+      213: -7149551653464113759
+    second: RoleOutfitWatchman_0_51
+  - first:
+      213: -6109339297764185203
+    second: RoleOutfitWatchman_0_52
+  - first:
+      213: 4218541631062197100
+    second: RoleOutfitWatchman_0_53
+  - first:
+      213: -4304213921461102356
+    second: RoleOutfitWatchman_0_54
+  - first:
+      213: -5523858347613508749
+    second: RoleOutfitWatchman_0_55
+  - first:
+      213: -4022051425490359875
+    second: RoleOutfitWatchman_0_56
+  - first:
+      213: -3511272538526651829
+    second: RoleOutfitWatchman_0_57
+  - first:
+      213: 3028340854832176432
+    second: RoleOutfitWatchman_0_58
+  - first:
+      213: 7619474285088290011
+    second: RoleOutfitWatchman_0_59
+  - first:
+      213: -3366850294905880890
+    second: RoleOutfitWatchman_0_60
+  - first:
+      213: -4434038242443606053
+    second: RoleOutfitWatchman_0_61
+  - first:
+      213: 2163565291778033689
+    second: RoleOutfitWatchman_0_62
+  - first:
+      213: 3569617372962575258
+    second: RoleOutfitWatchman_0_63
+  - first:
+      213: 2077339401184433121
+    second: RoleOutfitWatchman_0_64
+  - first:
+      213: 1317270818514830395
+    second: RoleOutfitWatchman_0_65
+  - first:
+      213: -9181495291288412549
+    second: RoleOutfitWatchman_0_66
+  - first:
+      213: -2407734800887999467
+    second: RoleOutfitWatchman_0_67
+  - first:
+      213: 2261045602693411594
+    second: RoleOutfitWatchman_0_68
+  - first:
+      213: -3526524703772716933
+    second: RoleOutfitWatchman_0_69
+  - first:
+      213: 2573802522007942769
+    second: RoleOutfitWatchman_0_70
+  - first:
+      213: -3828547953904481049
+    second: RoleOutfitWatchman_0_71
+  - first:
+      213: 2229371531101972936
+    second: RoleOutfitWatchman_0_72
+  - first:
+      213: 7674292024257493099
+    second: RoleOutfitWatchman_0_73
+  - first:
+      213: -5560399653959081139
+    second: RoleOutfitWatchman_0_74
+  - first:
+      213: 8559139604500193209
+    second: RoleOutfitWatchman_0_75
+  - first:
+      213: -110344581691443199
+    second: RoleOutfitWatchman_0_76
+  - first:
+      213: -8566891073386732563
+    second: RoleOutfitWatchman_0_77
+  - first:
+      213: 8967468877557551103
+    second: RoleOutfitWatchman_0_78
+  - first:
+      213: -1721042829621165890
+    second: RoleOutfitWatchman_0_79
+  - first:
+      213: -537116195368464186
+    second: RoleOutfitWatchman_0_80
+  - first:
+      213: -1147162721314065156
+    second: RoleOutfitWatchman_0_81
+  - first:
+      213: -6737939049566190382
+    second: RoleOutfitWatchman_0_82
+  - first:
+      213: -846012207875430481
+    second: RoleOutfitWatchman_0_83
+  - first:
+      213: 5029050034253628287
+    second: RoleOutfitWatchman_0_84
+  - first:
+      213: -5521941201963762068
+    second: RoleOutfitWatchman_0_85
+  - first:
+      213: -7457109641711917874
+    second: RoleOutfitWatchman_0_86
+  - first:
+      213: 7945751411309274679
+    second: RoleOutfitWatchman_0_87
+  - first:
+      213: 1748419263609595498
+    second: RoleOutfitWatchman_0_88
+  - first:
+      213: -2524369705523468109
+    second: RoleOutfitWatchman_0_89
+  - first:
+      213: 8379349609903174689
+    second: RoleOutfitWatchman_0_90
+  - first:
+      213: -6992928480129783613
+    second: RoleOutfitWatchman_0_91
+  - first:
+      213: 1415206280972358115
+    second: RoleOutfitWatchman_0_92
+  - first:
+      213: -3687781433793024945
+    second: RoleOutfitWatchman_0_93
+  - first:
+      213: 8837661939651898572
+    second: RoleOutfitWatchman_0_94
+  - first:
+      213: 1575693082293210297
+    second: RoleOutfitWatchman_0_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09e79ecf7522724eb7fbec71979c10c
+      internalID: -655488217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_001
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5961ee25f458ba049ad0982bfc313fdd
+      internalID: 1349979116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_002
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2c74070ac40ce46bcb8907c93e868e
+      internalID: -700619260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_003
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 040a0cb968c00234693803717099ec64
+      internalID: 569034175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_004
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3124eb36bf383544f918bb7493a7aa99
+      internalID: 708783390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_005
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee25498c2ad7b6347aade69cb532b246
+      internalID: 1408630140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_006
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fcbcb60aab2dc7428f6201c8837dc9e
+      internalID: -1163848975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_007
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 1275
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c730d7712fe850e41b4b6f6e9588f871
+      internalID: -163860750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b41e7b24f191249bc921e58a1bd343
+      internalID: -1945634413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_009
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72057630683e2294190bae57bf9d4997
+      internalID: -683045677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_010
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 039e3f1840258e54b881d0e20a74d249
+      internalID: 1823549315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_011
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 826391e3766ed264db51072ac41934fb
+      internalID: 390198602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_012
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6063de15f223c245bd0ce044bc9f23d
+      internalID: 1455783259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_013
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a65d209f2895443acdc1c8484cec20
+      internalID: 1424861207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_014
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c87f09b3eac75e346befce678654ebab
+      internalID: -327751452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_015
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 1020
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1f7911f53c0cda4caefa52b0b4a5b78
+      internalID: 12758181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b3146a14735874f921655be3685c36
+      internalID: -1444551418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_017
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa566003f3bbfe748af8808c8ad3a364
+      internalID: 1304350108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_018
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fcff447ddd8e4945b6b86c7073550e7
+      internalID: 346626975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_019
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a83e48d5cd610418c5a8c8d73525f8
+      internalID: -664380575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_020
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a52d451582af3c43ad08fc7a6053aa1
+      internalID: -1502882246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_021
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 975bd4184769f294e87c9458456cfca1
+      internalID: -741398877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_022
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d97f2da90c665734ebb9e0bddd9550d8
+      internalID: 370192322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_023
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 765
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c1869f0b138e2a4d9e2c6854e6df24e
+      internalID: 1416032632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b2d4b40e0759b3488697a5faf229047
+      internalID: -19674782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_025
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ab5f48ef314d24b8556a740241adeb
+      internalID: -136427858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_026
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88f1781dde2738847a4e18e9f2cd9c93
+      internalID: 1347067905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_027
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284ef511f8018ee47adf075f00adddaf
+      internalID: 313126334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_028
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58dd0cc51b82a3b479a33b74e4f3329f
+      internalID: -269372235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_029
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a16154f2c716ca24e99901556a8e29fb
+      internalID: 279166350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_030
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf2878bc29df964ebb7c18e1bd92d03
+      internalID: -1143687422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_031
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 510
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eabab171bb1a133439adf258c4fd6f3d
+      internalID: -1541514850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65ee1906eaeae5a449a7d814b1c61278
+      internalID: -938361521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_033
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d2ce18a9f66ba5439f5f3a7c7b4840b
+      internalID: -1020088078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_034
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7459358b21e88754591078e8779f8512
+      internalID: 181901975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_035
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9255320a389ff94ba3bc4afa2287683
+      internalID: 777543597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_036
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e74d28ac8efd35e45afa18e91b1afc85
+      internalID: 735150918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_037
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff34c0aecdf408746addc45d680ee063
+      internalID: -1581497849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_038
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e89a15d8262b474db72660ff31e7dbb
+      internalID: 420118888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_039
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 255
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0117e6f2387daf840b9d60a30e39a0c9
+      internalID: -1100488133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2966c96f62d0a2b408eb78e715eced4f
+      internalID: 732090621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_041
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17658ac4f921ebc4ca3f7b87ff1171ea
+      internalID: 170938465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_042
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f0d9dca07b49ff4091e56ed42938ba5
+      internalID: 506083232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_043
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1d3162051f47b34a8fca2726b426443
+      internalID: 1264927554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_044
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c77c7d867e956840b120c6e1a3e1ae9
+      internalID: -217286494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_045
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3a04699b0caeb1448f61d2b0bc1c73e
+      internalID: -941669220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_046
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185c2e758d068ab48b5e69fdac1faf31
+      internalID: 690989727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitWatchman_047
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 0
+        width: 251
+        height: 255
+      alignment: 9
+      pivot: {x: 0.330677, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cddc2f27addaaa745a7d6e18592757c2
+      internalID: -214603766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2e17944046d67f6489233c9f83a0ac78
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleOutfitWatchman_000: -655488217
+      RoleOutfitWatchman_001: 1349979116
+      RoleOutfitWatchman_002: -700619260
+      RoleOutfitWatchman_003: 569034175
+      RoleOutfitWatchman_004: 708783390
+      RoleOutfitWatchman_005: 1408630140
+      RoleOutfitWatchman_006: -1163848975
+      RoleOutfitWatchman_007: -163860750
+      RoleOutfitWatchman_008: -1945634413
+      RoleOutfitWatchman_009: -683045677
+      RoleOutfitWatchman_010: 1823549315
+      RoleOutfitWatchman_011: 390198602
+      RoleOutfitWatchman_012: 1455783259
+      RoleOutfitWatchman_013: 1424861207
+      RoleOutfitWatchman_014: -327751452
+      RoleOutfitWatchman_015: 12758181
+      RoleOutfitWatchman_016: -1444551418
+      RoleOutfitWatchman_017: 1304350108
+      RoleOutfitWatchman_018: 346626975
+      RoleOutfitWatchman_019: -664380575
+      RoleOutfitWatchman_020: -1502882246
+      RoleOutfitWatchman_021: -741398877
+      RoleOutfitWatchman_022: 370192322
+      RoleOutfitWatchman_023: 1416032632
+      RoleOutfitWatchman_024: -19674782
+      RoleOutfitWatchman_025: -136427858
+      RoleOutfitWatchman_026: 1347067905
+      RoleOutfitWatchman_027: 313126334
+      RoleOutfitWatchman_028: -269372235
+      RoleOutfitWatchman_029: 279166350
+      RoleOutfitWatchman_030: -1143687422
+      RoleOutfitWatchman_031: -1541514850
+      RoleOutfitWatchman_032: -938361521
+      RoleOutfitWatchman_033: -1020088078
+      RoleOutfitWatchman_034: 181901975
+      RoleOutfitWatchman_035: 777543597
+      RoleOutfitWatchman_036: 735150918
+      RoleOutfitWatchman_037: -1581497849
+      RoleOutfitWatchman_038: 420118888
+      RoleOutfitWatchman_039: -1100488133
+      RoleOutfitWatchman_040: 732090621
+      RoleOutfitWatchman_041: 170938465
+      RoleOutfitWatchman_042: 506083232
+      RoleOutfitWatchman_043: 1264927554
+      RoleOutfitWatchman_044: -217286494
+      RoleOutfitWatchman_045: -941669220
+      RoleOutfitWatchman_046: 690989727
+      RoleOutfitWatchman_047: -214603766
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

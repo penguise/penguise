@@ -1,0 +1,1522 @@
+fileFormatVersion: 2
+guid: 446014cf0fa1ac34ab92995bafd85e05
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2996142121673242855
+    second: RoleFramer_2_0
+  - first:
+      213: 2580445322017555135
+    second: RoleFramer_2_1
+  - first:
+      213: 1933894225651810386
+    second: RoleFramer_2_2
+  - first:
+      213: -1121064623917462760
+    second: RoleFramer_2_3
+  - first:
+      213: -3156199618426660823
+    second: RoleFramer_2_4
+  - first:
+      213: 3057266728335211865
+    second: RoleFramer_2_5
+  - first:
+      213: -4404151967303221923
+    second: RoleFramer_2_6
+  - first:
+      213: 3303328971561739680
+    second: RoleFramer_2_7
+  - first:
+      213: -336923532617240773
+    second: RoleFramer_2_8
+  - first:
+      213: -714486183470158912
+    second: RoleFramer_2_9
+  - first:
+      213: 2887172624463709247
+    second: RoleFramer_2_10
+  - first:
+      213: -3845517163594095867
+    second: RoleFramer_2_11
+  - first:
+      213: -3115635423816121773
+    second: RoleFramer_2_12
+  - first:
+      213: 1737892769001475463
+    second: RoleFramer_2_13
+  - first:
+      213: -3210859078746962919
+    second: RoleFramer_2_14
+  - first:
+      213: 1780505163234986502
+    second: RoleFramer_2_15
+  - first:
+      213: 8412128036167602686
+    second: RoleFramer_2_16
+  - first:
+      213: 4228102580648614355
+    second: RoleFramer_2_17
+  - first:
+      213: -7749643601064022113
+    second: RoleFramer_2_18
+  - first:
+      213: 6124089929866805215
+    second: RoleFramer_2_19
+  - first:
+      213: 6732195348271295794
+    second: RoleFramer_2_20
+  - first:
+      213: 7672859540287473777
+    second: RoleFramer_2_21
+  - first:
+      213: 519327521495003783
+    second: RoleFramer_2_22
+  - first:
+      213: 4019148259761701969
+    second: RoleFramer_2_23
+  - first:
+      213: 2308769257423510341
+    second: RoleFramer_2_24
+  - first:
+      213: -5278743592385099434
+    second: RoleFramer_2_25
+  - first:
+      213: -3415915833387725194
+    second: RoleFramer_2_26
+  - first:
+      213: 3129681718965383549
+    second: RoleFramer_2_27
+  - first:
+      213: -3835242297397900223
+    second: RoleFramer_2_28
+  - first:
+      213: 6215763802319565249
+    second: RoleFramer_2_29
+  - first:
+      213: 8938446560655248783
+    second: RoleFramer_2_30
+  - first:
+      213: -1081222099105028072
+    second: RoleFramer_2_31
+  - first:
+      213: -8755177500975653330
+    second: RoleFramer_2_32
+  - first:
+      213: -4594325500100548144
+    second: RoleFramer_2_33
+  - first:
+      213: 3394520223196091104
+    second: RoleFramer_2_34
+  - first:
+      213: -2350551707636116851
+    second: RoleFramer_2_35
+  - first:
+      213: -6881985728999414076
+    second: RoleFramer_2_36
+  - first:
+      213: -4965238238381929610
+    second: RoleFramer_2_37
+  - first:
+      213: 8497935251972150242
+    second: RoleFramer_2_38
+  - first:
+      213: -7806096367394410158
+    second: RoleFramer_2_39
+  - first:
+      213: 5661374400218596756
+    second: RoleFramer_2_40
+  - first:
+      213: -8657593440145350990
+    second: RoleFramer_2_41
+  - first:
+      213: -6399883139796866232
+    second: RoleFramer_2_42
+  - first:
+      213: 5935629732084292268
+    second: RoleFramer_2_43
+  - first:
+      213: 2820162975834401220
+    second: RoleFramer_2_44
+  - first:
+      213: 496997959901493032
+    second: RoleFramer_2_45
+  - first:
+      213: -4819095903983175772
+    second: RoleFramer_2_46
+  - first:
+      213: 2465776925112563077
+    second: RoleFramer_2_47
+  - first:
+      213: -9059538814661982596
+    second: RoleFramer_2_48
+  - first:
+      213: 6968476833148090231
+    second: RoleFramer_2_49
+  - first:
+      213: -4445220890685620471
+    second: RoleFramer_2_50
+  - first:
+      213: 8751571183559757829
+    second: RoleFramer_2_51
+  - first:
+      213: 2805449308330837446
+    second: RoleFramer_2_52
+  - first:
+      213: -2874842315225022888
+    second: RoleFramer_2_53
+  - first:
+      213: 2337837573397958923
+    second: RoleFramer_2_54
+  - first:
+      213: -949710068581045672
+    second: RoleFramer_2_55
+  - first:
+      213: 1836141720517115536
+    second: RoleFramer_2_56
+  - first:
+      213: -6251338590728867103
+    second: RoleFramer_2_57
+  - first:
+      213: -3766583529006845988
+    second: RoleFramer_2_58
+  - first:
+      213: -3308271559082729364
+    second: RoleFramer_2_59
+  - first:
+      213: 7209748050900479538
+    second: RoleFramer_2_60
+  - first:
+      213: 8789708436618960820
+    second: RoleFramer_2_61
+  - first:
+      213: 6154481401004092373
+    second: RoleFramer_2_62
+  - first:
+      213: 7052019560995109004
+    second: RoleFramer_2_63
+  - first:
+      213: 9190436979534732543
+    second: RoleFramer_2_64
+  - first:
+      213: 4242059288203924019
+    second: RoleFramer_2_65
+  - first:
+      213: 8770385502060886442
+    second: RoleFramer_2_66
+  - first:
+      213: -7917167907105113354
+    second: RoleFramer_2_67
+  - first:
+      213: 3814303036353534589
+    second: RoleFramer_2_68
+  - first:
+      213: -8473944931818146539
+    second: RoleFramer_2_69
+  - first:
+      213: 5902953923652370580
+    second: RoleFramer_2_70
+  - first:
+      213: 1615108849465692625
+    second: RoleFramer_2_71
+  - first:
+      213: 2897090320796930347
+    second: RoleFramer_2_72
+  - first:
+      213: 3082106445929373931
+    second: RoleFramer_2_73
+  - first:
+      213: -8553518964650965932
+    second: RoleFramer_2_74
+  - first:
+      213: -173319405939158176
+    second: RoleFramer_2_75
+  - first:
+      213: 6226107106439278850
+    second: RoleFramer_2_76
+  - first:
+      213: 4142024892120836661
+    second: RoleFramer_2_77
+  - first:
+      213: -5566321756966115855
+    second: RoleFramer_2_78
+  - first:
+      213: 421486592685752294
+    second: RoleFramer_2_79
+  - first:
+      213: 8971215191516876295
+    second: RoleFramer_2_80
+  - first:
+      213: 7029663133779553664
+    second: RoleFramer_2_81
+  - first:
+      213: 3429446284675586964
+    second: RoleFramer_2_82
+  - first:
+      213: 7273253206208683281
+    second: RoleFramer_2_83
+  - first:
+      213: 5304603815776308236
+    second: RoleFramer_2_84
+  - first:
+      213: 1592309170014759831
+    second: RoleFramer_2_85
+  - first:
+      213: -8932591214644864487
+    second: RoleFramer_2_86
+  - first:
+      213: 106252955263726939
+    second: RoleFramer_2_87
+  - first:
+      213: -4401319937686116430
+    second: RoleFramer_2_88
+  - first:
+      213: 8347619673625678218
+    second: RoleFramer_2_89
+  - first:
+      213: 3098182896221654039
+    second: RoleFramer_2_90
+  - first:
+      213: 6882913894481966404
+    second: RoleFramer_2_91
+  - first:
+      213: 149871868617543413
+    second: RoleFramer_2_92
+  - first:
+      213: -4964315619244201839
+    second: RoleFramer_2_93
+  - first:
+      213: 8982644845373826119
+    second: RoleFramer_2_94
+  - first:
+      213: 1297595112582794619
+    second: RoleFramer_2_95
+  - first:
+      213: -1388738701610001380
+    second: RoleFramer_2_96
+  - first:
+      213: 8652922862039434010
+    second: RoleFramer_2_97
+  - first:
+      213: -935660506194372578
+    second: RoleFramer_2_98
+  - first:
+      213: -8966591386115011103
+    second: RoleFramer_2_99
+  - first:
+      213: -7510322759388339003
+    second: RoleFramer_2_100
+  - first:
+      213: 6532753341048644742
+    second: RoleFramer_2_101
+  - first:
+      213: -547875140355304953
+    second: RoleFramer_2_102
+  - first:
+      213: -8510107461170725650
+    second: RoleFramer_2_103
+  - first:
+      213: -7666894269948784272
+    second: RoleFramer_2_104
+  - first:
+      213: 9004835799946595885
+    second: RoleFramer_2_105
+  - first:
+      213: -3388034201603440379
+    second: RoleFramer_2_106
+  - first:
+      213: 2386181601187370207
+    second: RoleFramer_2_107
+  - first:
+      213: -4026714978520713250
+    second: RoleFramer_2_108
+  - first:
+      213: -6372102424963822357
+    second: RoleFramer_2_109
+  - first:
+      213: 1872726849800273149
+    second: RoleFramer_2_110
+  - first:
+      213: -3228257642218487814
+    second: RoleFramer_2_111
+  - first:
+      213: 5316028988359647107
+    second: RoleFramer_2_112
+  - first:
+      213: -5832524385249048463
+    second: RoleFramer_2_113
+  - first:
+      213: 3464884732519016181
+    second: RoleFramer_2_114
+  - first:
+      213: -2609704707375895252
+    second: RoleFramer_2_115
+  - first:
+      213: -816197802472430620
+    second: RoleFramer_2_116
+  - first:
+      213: 5027112148188202476
+    second: RoleFramer_2_117
+  - first:
+      213: 6511208522885544765
+    second: RoleFramer_2_118
+  - first:
+      213: -6150838434666815558
+    second: RoleFramer_2_119
+  - first:
+      213: -7843775339937402864
+    second: RoleFramer_2_120
+  - first:
+      213: -666212546765082701
+    second: RoleFramer_2_121
+  - first:
+      213: 2538520630613496363
+    second: RoleFramer_2_122
+  - first:
+      213: 3669486167007827456
+    second: RoleFramer_2_123
+  - first:
+      213: 616755346134205182
+    second: RoleFramer_2_124
+  - first:
+      213: -3412702907877442047
+    second: RoleFramer_2_125
+  - first:
+      213: 4958498106216393239
+    second: RoleFramer_2_126
+  - first:
+      213: -3117096860298589424
+    second: RoleFramer_2_127
+  - first:
+      213: -1248229324618451212
+    second: RoleFramer_2_128
+  - first:
+      213: -5613774644267216122
+    second: RoleFramer_2_129
+  - first:
+      213: -379309199982529174
+    second: RoleFramer_2_130
+  - first:
+      213: -3868630592237101178
+    second: RoleFramer_2_131
+  - first:
+      213: 5431957110158618977
+    second: RoleFramer_2_132
+  - first:
+      213: 1783286092212387236
+    second: RoleFramer_2_133
+  - first:
+      213: -7285597266032288451
+    second: RoleFramer_2_134
+  - first:
+      213: 2947405751109206192
+    second: RoleFramer_2_135
+  - first:
+      213: -3528906511522628097
+    second: RoleFramer_2_136
+  - first:
+      213: 418913822777976912
+    second: RoleFramer_2_137
+  - first:
+      213: -866011056851145264
+    second: RoleFramer_2_138
+  - first:
+      213: -1995389415240555173
+    second: RoleFramer_2_139
+  - first:
+      213: 1871776287876620570
+    second: RoleFramer_2_140
+  - first:
+      213: -5441462719125868570
+    second: RoleFramer_2_141
+  - first:
+      213: -5015877647672752156
+    second: RoleFramer_2_142
+  - first:
+      213: -2479582446313353680
+    second: RoleFramer_2_143
+  - first:
+      213: -6386542722143124208
+    second: RoleFramer_2_144
+  - first:
+      213: -3088720472488308492
+    second: RoleFramer_2_145
+  - first:
+      213: -8245293217917897657
+    second: RoleFramer_2_146
+  - first:
+      213: -2521977157191157944
+    second: RoleFramer_2_147
+  - first:
+      213: -3035398694118492542
+    second: RoleFramer_2_148
+  - first:
+      213: 4959552665401056248
+    second: RoleFramer_2_149
+  - first:
+      213: -2623434994227068079
+    second: RoleFramer_2_150
+  - first:
+      213: -3029527479845791915
+    second: RoleFramer_2_151
+  - first:
+      213: -2990701858889490067
+    second: RoleFramer_2_152
+  - first:
+      213: -8128362223155051693
+    second: RoleFramer_2_153
+  - first:
+      213: -5648995751868333301
+    second: RoleFramer_2_154
+  - first:
+      213: 2540656493595937614
+    second: RoleFramer_2_155
+  - first:
+      213: 8419655931867141385
+    second: RoleFramer_2_156
+  - first:
+      213: 2976433648215480872
+    second: RoleFramer_2_157
+  - first:
+      213: 8247164850570459424
+    second: RoleFramer_2_158
+  - first:
+      213: 4944334511418940743
+    second: RoleFramer_2_159
+  - first:
+      213: -7137462805236019266
+    second: RoleFramer_2_160
+  - first:
+      213: -795639128943849374
+    second: RoleFramer_2_161
+  - first:
+      213: -2265595575465950475
+    second: RoleFramer_2_162
+  - first:
+      213: 5275807141845455919
+    second: RoleFramer_2_163
+  - first:
+      213: -4955862832442356044
+    second: RoleFramer_2_164
+  - first:
+      213: -10965887451869823
+    second: RoleFramer_2_165
+  - first:
+      213: 4800849898057705119
+    second: RoleFramer_2_166
+  - first:
+      213: -6463003418738085054
+    second: RoleFramer_2_167
+  - first:
+      213: 2243072350644429117
+    second: RoleFramer_2_168
+  - first:
+      213: 7892071647413717135
+    second: RoleFramer_2_169
+  - first:
+      213: -6202361559496533862
+    second: RoleFramer_2_170
+  - first:
+      213: -2558933565084199116
+    second: RoleFramer_2_171
+  - first:
+      213: -7936549220143638984
+    second: RoleFramer_2_172
+  - first:
+      213: -5059785974123154895
+    second: RoleFramer_2_173
+  - first:
+      213: -1650471523386679995
+    second: RoleFramer_2_174
+  - first:
+      213: 7059263109981466052
+    second: RoleFramer_2_175
+  - first:
+      213: -2426182958257804520
+    second: RoleFramer_2_176
+  - first:
+      213: -4690724289042510130
+    second: RoleFramer_2_177
+  - first:
+      213: -105194976003722403
+    second: RoleFramer_2_178
+  - first:
+      213: 81210150315630432
+    second: RoleFramer_2_179
+  - first:
+      213: 229473619060959490
+    second: RoleFramer_2_180
+  - first:
+      213: -4033781683120700492
+    second: RoleFramer_2_181
+  - first:
+      213: -2695533593490977341
+    second: RoleFramer_2_182
+  - first:
+      213: 4873626222280520189
+    second: RoleFramer_2_183
+  - first:
+      213: -5986198917145486060
+    second: RoleFramer_2_184
+  - first:
+      213: -4677359127088929604
+    second: RoleFramer_2_185
+  - first:
+      213: -7002031799321484979
+    second: RoleFramer_2_186
+  - first:
+      213: 8530788359022943753
+    second: RoleFramer_2_187
+  - first:
+      213: -6384710747669066460
+    second: RoleFramer_2_188
+  - first:
+      213: -7696950155923241592
+    second: RoleFramer_2_189
+  - first:
+      213: 8021686209051425194
+    second: RoleFramer_2_190
+  - first:
+      213: -4070015382779561275
+    second: RoleFramer_2_191
+  - first:
+      213: -5204572111363578839
+    second: RoleFramer_2_192
+  - first:
+      213: 6701252245834442529
+    second: RoleFramer_2_193
+  - first:
+      213: -3598039716431483478
+    second: RoleFramer_2_194
+  - first:
+      213: -3586951278299863637
+    second: RoleFramer_2_195
+  - first:
+      213: -1734413790373048246
+    second: RoleFramer_2_196
+  - first:
+      213: 877875667422706073
+    second: RoleFramer_2_197
+  - first:
+      213: -3139409328182546640
+    second: RoleFramer_2_198
+  - first:
+      213: 1830574567747148452
+    second: RoleFramer_2_199
+  - first:
+      213: 9118801804413391295
+    second: RoleFramer_2_200
+  - first:
+      213: -2631305960658804626
+    second: RoleFramer_2_201
+  - first:
+      213: -7282313496962942519
+    second: RoleFramer_2_202
+  - first:
+      213: 3951687997536406510
+    second: RoleFramer_2_203
+  - first:
+      213: -1430667461311505376
+    second: RoleFramer_2_204
+  - first:
+      213: 3270090046273240588
+    second: RoleFramer_2_205
+  - first:
+      213: -171575191378902385
+    second: RoleFramer_2_206
+  - first:
+      213: 6806049524970789551
+    second: RoleFramer_2_207
+  - first:
+      213: -6992036203295553160
+    second: RoleFramer_2_208
+  - first:
+      213: 3445531581033920482
+    second: RoleFramer_2_209
+  - first:
+      213: -5620574467480997901
+    second: RoleFramer_2_210
+  - first:
+      213: -8399312654096491589
+    second: RoleFramer_2_211
+  - first:
+      213: 3066153424642026259
+    second: RoleFramer_2_212
+  - first:
+      213: 7723891585565275258
+    second: RoleFramer_2_213
+  - first:
+      213: 4625714334524575944
+    second: RoleFramer_2_214
+  - first:
+      213: -5390470462408574896
+    second: RoleFramer_2_215
+  - first:
+      213: 251507849154630551
+    second: RoleFramer_2_216
+  - first:
+      213: 7195487140206408893
+    second: RoleFramer_2_217
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleFramer_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ddab6cf95346f42a0980ef813a9f12
+      internalID: 300063062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_065
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 862bdfeff39baf94980521587bd53aec
+      internalID: 1894453421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_066
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 158debd5132582045a0813917f3d3604
+      internalID: -1748945870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_067
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1785
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95eeb28e8af8ed34c9296f69e09920ca
+      internalID: 474659423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_068
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006140375c87af24a8d4e62fdd70310a
+      internalID: -295699246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_069
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a30be939d3f174419b0fbe042acc550
+      internalID: 732587793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_070
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2859268434a13fe4aa050a032e92b41c
+      internalID: -513826559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_071
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1530
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3987fc0027ea554c85f111c51eaecca
+      internalID: 1694299343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ac2d7d934dc904c9026fdf7c40bf9f
+      internalID: -401371105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_073
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f26e3fbd2e12034b87c3937863ac080
+      internalID: 1112959898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_074
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf5ecd60fdce0243938b6f4ef0052ed
+      internalID: -1896150773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_075
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1275
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185e1fcd1443d8d41b873e5be38b11c4
+      internalID: 1249689399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_076
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d75f81991c126a459f5bc632bada31c
+      internalID: 1248889119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_077
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8e77057d83757040b866855834bb859
+      internalID: 1430768827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_078
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85b3484462e74174f8c24161a98a7bac
+      internalID: 1896573871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_079
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1020
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeb6188ca14cb084f97227344d6ce71d
+      internalID: -1906862577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0ad5ad1674fd94a90a434ff9a6d904
+      internalID: -39323255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_081
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36860f630c9f40740a12d5043eb040c1
+      internalID: -1635420388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_082
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6761b674e5bc25249be4c055cf8a8dab
+      internalID: -1950923079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_083
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 765
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94155671359f6f449adfb1b15739f1d
+      internalID: -717092954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_084
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a255deda43b2b7f4e99f3f79ff734975
+      internalID: 1831934847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_085
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d90b6764d00184d883d10fe947e7c6
+      internalID: 747336188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_086
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a45369ba71f03f469adb4bc1b26a5f1
+      internalID: -1785970275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_087
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 510
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b0b194af1d428b4d91b5b3b9bc6a9ad
+      internalID: 319678664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_088
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 581df838214c24f438a2a93d0df3feb5
+      internalID: -1041319308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_089
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfcac5f181fc7154f824ecc192dbaedd
+      internalID: -1147380109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_090
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cdddf2fae11a344eb95e26d09d82c33
+      internalID: -501924549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_091
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 255
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9970d8e11a221642a76f71e1e685b86
+      internalID: 1066301204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_092
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c0dff2624e25c4da1cbd706b008150
+      internalID: 891020648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_093
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30f1e4c77f6f3764b96b44cdcc30059f
+      internalID: -1393776317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_094
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89dda0572495bda47bdb90a892e5f539
+      internalID: -1637405976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleFramer_095
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 0
+        width: 482
+        height: 255
+      alignment: 9
+      pivot: {x: 0.176349, y: 0.011765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f4ab2963c3a02f49a80deaffce7bf8b
+      internalID: 286405951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 35cc31120119e7b48993dbc5de582423
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleFramer_064: 300063062
+      RoleFramer_065: 1894453421
+      RoleFramer_066: -1748945870
+      RoleFramer_067: 474659423
+      RoleFramer_068: -295699246
+      RoleFramer_069: 732587793
+      RoleFramer_070: -513826559
+      RoleFramer_071: 1694299343
+      RoleFramer_072: -401371105
+      RoleFramer_073: 1112959898
+      RoleFramer_074: -1896150773
+      RoleFramer_075: 1249689399
+      RoleFramer_076: 1248889119
+      RoleFramer_077: 1430768827
+      RoleFramer_078: 1896573871
+      RoleFramer_079: -1906862577
+      RoleFramer_080: -39323255
+      RoleFramer_081: -1635420388
+      RoleFramer_082: -1950923079
+      RoleFramer_083: -717092954
+      RoleFramer_084: 1831934847
+      RoleFramer_085: 747336188
+      RoleFramer_086: -1785970275
+      RoleFramer_087: 319678664
+      RoleFramer_088: -1041319308
+      RoleFramer_089: -1147380109
+      RoleFramer_090: -501924549
+      RoleFramer_091: 1066301204
+      RoleFramer_092: 891020648
+      RoleFramer_093: -1393776317
+      RoleFramer_094: -1637405976
+      RoleFramer_095: 286405951
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

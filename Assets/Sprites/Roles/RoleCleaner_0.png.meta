@@ -1,0 +1,1469 @@
+fileFormatVersion: 2
+guid: 1d628c696a7bd5843af30a5a486ac6ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4605353877342440744
+    second: RoleCleaner_0_0
+  - first:
+      213: -1792689462889039020
+    second: RoleCleaner_0_1
+  - first:
+      213: -4897686975455054797
+    second: RoleCleaner_0_2
+  - first:
+      213: -1755749824175875589
+    second: RoleCleaner_0_3
+  - first:
+      213: -8940066338220908547
+    second: RoleCleaner_0_4
+  - first:
+      213: -5823232940157519985
+    second: RoleCleaner_0_5
+  - first:
+      213: 5703934778431760802
+    second: RoleCleaner_0_6
+  - first:
+      213: -1151580083977929226
+    second: RoleCleaner_0_7
+  - first:
+      213: -987236018534550436
+    second: RoleCleaner_0_8
+  - first:
+      213: -5834771724864592602
+    second: RoleCleaner_0_9
+  - first:
+      213: 6872368614373693974
+    second: RoleCleaner_0_10
+  - first:
+      213: -8850024593419058649
+    second: RoleCleaner_0_11
+  - first:
+      213: 4241118543193614168
+    second: RoleCleaner_0_12
+  - first:
+      213: -7628426776620501231
+    second: RoleCleaner_0_13
+  - first:
+      213: 274605575378167011
+    second: RoleCleaner_0_14
+  - first:
+      213: -1688165475015834851
+    second: RoleCleaner_0_15
+  - first:
+      213: -7111318196952070864
+    second: RoleCleaner_0_16
+  - first:
+      213: -7039740278944710167
+    second: RoleCleaner_0_17
+  - first:
+      213: 2166755898911830031
+    second: RoleCleaner_0_18
+  - first:
+      213: -4332777256246504245
+    second: RoleCleaner_0_19
+  - first:
+      213: -5761829692842148738
+    second: RoleCleaner_0_20
+  - first:
+      213: -4865330600390735346
+    second: RoleCleaner_0_21
+  - first:
+      213: -2772761409291257789
+    second: RoleCleaner_0_22
+  - first:
+      213: 3105221358209665850
+    second: RoleCleaner_0_23
+  - first:
+      213: -6955044376637666552
+    second: RoleCleaner_0_24
+  - first:
+      213: 6164500931011170617
+    second: RoleCleaner_0_25
+  - first:
+      213: -549197774994808359
+    second: RoleCleaner_0_26
+  - first:
+      213: 2938955619731756348
+    second: RoleCleaner_0_27
+  - first:
+      213: -7262794953806104570
+    second: RoleCleaner_0_28
+  - first:
+      213: 4778023851045478361
+    second: RoleCleaner_0_29
+  - first:
+      213: -7182460826822728985
+    second: RoleCleaner_0_30
+  - first:
+      213: 7094666662647408186
+    second: RoleCleaner_0_31
+  - first:
+      213: 8269906855898633692
+    second: RoleCleaner_0_32
+  - first:
+      213: 8573812244102474250
+    second: RoleCleaner_0_33
+  - first:
+      213: -3490803627213322231
+    second: RoleCleaner_0_34
+  - first:
+      213: -2806500829276102459
+    second: RoleCleaner_0_35
+  - first:
+      213: -4550213730032343129
+    second: RoleCleaner_0_36
+  - first:
+      213: -7181694207812903649
+    second: RoleCleaner_0_37
+  - first:
+      213: -4828007493011850545
+    second: RoleCleaner_0_38
+  - first:
+      213: 6110203384892863704
+    second: RoleCleaner_0_39
+  - first:
+      213: -6984742052973406462
+    second: RoleCleaner_0_40
+  - first:
+      213: 635481201603713002
+    second: RoleCleaner_0_41
+  - first:
+      213: -1744127256284630479
+    second: RoleCleaner_0_42
+  - first:
+      213: -4504632003441124612
+    second: RoleCleaner_0_43
+  - first:
+      213: -8093954791474114460
+    second: RoleCleaner_0_44
+  - first:
+      213: 2764658518358011177
+    second: RoleCleaner_0_45
+  - first:
+      213: -8243088831866390560
+    second: RoleCleaner_0_46
+  - first:
+      213: 6118500566834849746
+    second: RoleCleaner_0_47
+  - first:
+      213: 8661458877797098633
+    second: RoleCleaner_0_48
+  - first:
+      213: 2991416222509209011
+    second: RoleCleaner_0_49
+  - first:
+      213: 7875968475797321958
+    second: RoleCleaner_0_50
+  - first:
+      213: -345786676133675097
+    second: RoleCleaner_0_51
+  - first:
+      213: 5241420650829080115
+    second: RoleCleaner_0_52
+  - first:
+      213: -3432277876900275259
+    second: RoleCleaner_0_53
+  - first:
+      213: 5418783645365436204
+    second: RoleCleaner_0_54
+  - first:
+      213: -2558040379024427938
+    second: RoleCleaner_0_55
+  - first:
+      213: -733178433951945616
+    second: RoleCleaner_0_56
+  - first:
+      213: -5300933575239071725
+    second: RoleCleaner_0_57
+  - first:
+      213: 2815174681151364683
+    second: RoleCleaner_0_58
+  - first:
+      213: -7552680096460920193
+    second: RoleCleaner_0_59
+  - first:
+      213: 6603399279901021312
+    second: RoleCleaner_0_60
+  - first:
+      213: 1217287325283756579
+    second: RoleCleaner_0_61
+  - first:
+      213: -6093407537216606502
+    second: RoleCleaner_0_62
+  - first:
+      213: 7797266757366037116
+    second: RoleCleaner_0_63
+  - first:
+      213: -1699952891702073265
+    second: RoleCleaner_0_64
+  - first:
+      213: -3018673304773118199
+    second: RoleCleaner_0_65
+  - first:
+      213: -3724086550555955114
+    second: RoleCleaner_0_66
+  - first:
+      213: 4376205386068444216
+    second: RoleCleaner_0_67
+  - first:
+      213: -7225725935514869606
+    second: RoleCleaner_0_68
+  - first:
+      213: 949811983272316899
+    second: RoleCleaner_0_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleCleaner_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b3a748e3c138240b95dfe5df6cdb90
+      internalID: 1612256926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_001
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea31e52b6e8fdfb48a49f0f06ce2b01c
+      internalID: -284342722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_002
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b56ff7994fdb4a40a81ca1493e5509d
+      internalID: -989569077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_003
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07d05639dc184164ab6d0b04050059d7
+      internalID: -1578841129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_004
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af054ea370cf23546b447dc348e9aaf4
+      internalID: -710843553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_005
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da165925cc4504a438f4e25b3af0979c
+      internalID: 1971923833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_006
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1680
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26a59cd98e7c9714d9e3caefdb3270f2
+      internalID: 1312806966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_007
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d41315f3f484974bbed437b10ac5364
+      internalID: -1382332088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_008
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daac05b5dc2104b4bbfff7bdc6d6ab69
+      internalID: 1574772527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_009
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e8a7525baad5164ab1b1ce23821f559
+      internalID: -1435102929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_010
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e53327e800364478088d821da359e9
+      internalID: 1943024131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_011
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13b34763ad32da4fb4e0042a7b34b1c
+      internalID: 15953331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_012
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61700cdff25848042bb85e928f765b07
+      internalID: -947116677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_013
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1400
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ad3eb8881588b4d8db846db03fa73e
+      internalID: 459938168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_014
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6f466263d567d5499e5ec68f324e0ce
+      internalID: 1013833006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_015
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5aee15ebc901cc41b694a20e27f6b81
+      internalID: -1650766164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_016
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeebbe7cc76719545acde7d9e44e6856
+      internalID: -250021419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_017
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b664f1ec288cc4f92253412d100e0f
+      internalID: -135803549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_018
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b1967acc7f1ce4abdeb6ff90473f4c
+      internalID: -768488854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_019
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c350c879514b0428f10908618a8c19
+      internalID: -1819742867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_020
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1120
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7323209eceedfff4b83af7585b0cf197
+      internalID: -774231803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_021
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24361c530d670ef449d3a5f45af84815
+      internalID: 1126883131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_022
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbfac8c6489fb2f48a60d90b8763df18
+      internalID: 1629238995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_023
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99fe28f150a94004885018afb0680776
+      internalID: -2098393053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_024
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13eda350d50b78b4287311f33e0975e1
+      internalID: 787445209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_025
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b948fc47e023d4048b152db5d825d40e
+      internalID: 1731176940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_026
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ea1cde895f41049918c8c12c751780
+      internalID: -1895577760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_027
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 840
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fc358db87b45c848912d25a14dbc481
+      internalID: 914118361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_028
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb5233269322a3d44967027c27ca30aa
+      internalID: -496736660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_029
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23491e6edec0cd948861b5e517ecabbe
+      internalID: -2089972890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_030
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e66bc7a8c761e140aa0209b045cf04b
+      internalID: 946588488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_031
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9746cd7742d7fb45b5eeb18d462936a
+      internalID: 1666087908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_032
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8d36cc1d5e751f4aace180bd46313af
+      internalID: 1263972849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_033
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f05774b195f8a0f459ff9181b2c5810f
+      internalID: 463756464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_034
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 560
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ece02b6035692644ca2af1884f5d2dc3
+      internalID: -1505238499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_035
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d05b5f17ac18f4b8cfe2e17ba75100
+      internalID: -788348805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_036
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f7a7720ea2732499d9c7f235406744
+      internalID: 1195392937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_037
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fbc1ecc7190cb042b3a73ff83766d29
+      internalID: -952424216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_038
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8a1807bf063076499fb701725cb2139
+      internalID: -16553005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_039
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb2c042d518a0b64ca0224c5cf5b46f2
+      internalID: -1379684342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_040
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 305d67857dd5c444ea1dab089dd11438
+      internalID: 1798192991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_041
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 280
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3d9aaf013c4c1042a357df27e5d83f2
+      internalID: -2011816686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947204f199ea1bc428951dfec392a38f
+      internalID: 1666306074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_043
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cdfda0f995d4034f9d1313ad4ffda36
+      internalID: -1384651947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_044
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 377c2c457e41eab4aa6160c4dc540de3
+      internalID: -369395873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_045
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cac343edd7b09f40868332d40e2643c
+      internalID: 1320332315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_046
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0d0f2274f06bce43b522faa0ea7a939
+      internalID: -178848631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_047
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a195a7dd5211246990a228c76e1a18
+      internalID: -96564837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleCleaner_048
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 0
+        width: 285
+        height: 280
+      alignment: 9
+      pivot: {x: 0.294737, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0373159d2e4ae48ab93cf4fa6cf31b
+      internalID: -437565713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f5705b5273fb68440b1a6270e3632111
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleCleaner_000: 1612256926
+      RoleCleaner_001: -284342722
+      RoleCleaner_002: -989569077
+      RoleCleaner_003: -1578841129
+      RoleCleaner_004: -710843553
+      RoleCleaner_005: 1971923833
+      RoleCleaner_006: 1312806966
+      RoleCleaner_007: -1382332088
+      RoleCleaner_008: 1574772527
+      RoleCleaner_009: -1435102929
+      RoleCleaner_010: 1943024131
+      RoleCleaner_011: 15953331
+      RoleCleaner_012: -947116677
+      RoleCleaner_013: 459938168
+      RoleCleaner_014: 1013833006
+      RoleCleaner_015: -1650766164
+      RoleCleaner_016: -250021419
+      RoleCleaner_017: -135803549
+      RoleCleaner_018: -768488854
+      RoleCleaner_019: -1819742867
+      RoleCleaner_020: -774231803
+      RoleCleaner_021: 1126883131
+      RoleCleaner_022: 1629238995
+      RoleCleaner_023: -2098393053
+      RoleCleaner_024: 787445209
+      RoleCleaner_025: 1731176940
+      RoleCleaner_026: -1895577760
+      RoleCleaner_027: 914118361
+      RoleCleaner_028: -496736660
+      RoleCleaner_029: -2089972890
+      RoleCleaner_030: 946588488
+      RoleCleaner_031: 1666087908
+      RoleCleaner_032: 1263972849
+      RoleCleaner_033: 463756464
+      RoleCleaner_034: -1505238499
+      RoleCleaner_035: -788348805
+      RoleCleaner_036: 1195392937
+      RoleCleaner_037: -952424216
+      RoleCleaner_038: -16553005
+      RoleCleaner_039: -1379684342
+      RoleCleaner_040: 1798192991
+      RoleCleaner_041: -2011816686
+      RoleCleaner_042: 1666306074
+      RoleCleaner_043: -1384651947
+      RoleCleaner_044: -369395873
+      RoleCleaner_045: 1320332315
+      RoleCleaner_046: -178848631
+      RoleCleaner_047: -96564837
+      RoleCleaner_048: -437565713
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

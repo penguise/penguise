@@ -1,0 +1,712 @@
+fileFormatVersion: 2
+guid: ce91789f4bc25374798ab499cb8b52b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4893544342654498664
+    second: RoleOutfitTrapper_1_0
+  - first:
+      213: 4563172318649059536
+    second: RoleOutfitTrapper_1_1
+  - first:
+      213: -2864497593136749209
+    second: RoleOutfitTrapper_1_2
+  - first:
+      213: -4628500295914569979
+    second: RoleOutfitTrapper_1_3
+  - first:
+      213: 6022214145964553012
+    second: RoleOutfitTrapper_1_4
+  - first:
+      213: 4507385935274432230
+    second: RoleOutfitTrapper_1_5
+  - first:
+      213: -2648743588312877676
+    second: RoleOutfitTrapper_1_6
+  - first:
+      213: -3913323536128965907
+    second: RoleOutfitTrapper_1_7
+  - first:
+      213: 2987963733650176113
+    second: RoleOutfitTrapper_1_8
+  - first:
+      213: -8919782934787261450
+    second: RoleOutfitTrapper_1_9
+  - first:
+      213: -3789515220498697112
+    second: RoleOutfitTrapper_1_10
+  - first:
+      213: -7338784420127538313
+    second: RoleOutfitTrapper_1_11
+  - first:
+      213: -7319968778300730873
+    second: RoleOutfitTrapper_1_12
+  - first:
+      213: 6616121448405414380
+    second: RoleOutfitTrapper_1_13
+  - first:
+      213: -2872825579959584124
+    second: RoleOutfitTrapper_1_14
+  - first:
+      213: 3198784857585400162
+    second: RoleOutfitTrapper_1_15
+  - first:
+      213: -1849089455533986710
+    second: RoleOutfitTrapper_1_16
+  - first:
+      213: 3576196847956504895
+    second: RoleOutfitTrapper_1_17
+  - first:
+      213: -8989827524024293882
+    second: RoleOutfitTrapper_1_18
+  - first:
+      213: 6798055851296888816
+    second: RoleOutfitTrapper_1_19
+  - first:
+      213: 4829278205742307489
+    second: RoleOutfitTrapper_1_20
+  - first:
+      213: 2811504488695419281
+    second: RoleOutfitTrapper_1_21
+  - first:
+      213: 1210546949754130500
+    second: RoleOutfitTrapper_1_22
+  - first:
+      213: -7318850840227795327
+    second: RoleOutfitTrapper_1_23
+  - first:
+      213: 9049058980153000988
+    second: RoleOutfitTrapper_1_24
+  - first:
+      213: 6063434822232151689
+    second: RoleOutfitTrapper_1_25
+  - first:
+      213: 7820729358728467880
+    second: RoleOutfitTrapper_1_26
+  - first:
+      213: 267982504852310522
+    second: RoleOutfitTrapper_1_27
+  - first:
+      213: -6483403781377683515
+    second: RoleOutfitTrapper_1_28
+  - first:
+      213: -4116412709327263169
+    second: RoleOutfitTrapper_1_29
+  - first:
+      213: 948296587977947834
+    second: RoleOutfitTrapper_1_30
+  - first:
+      213: 6636501632144561107
+    second: RoleOutfitTrapper_1_31
+  - first:
+      213: 6849453134824453071
+    second: RoleOutfitTrapper_1_32
+  - first:
+      213: -902697174780358679
+    second: RoleOutfitTrapper_1_33
+  - first:
+      213: 9064484485530880085
+    second: RoleOutfitTrapper_1_34
+  - first:
+      213: 6493578339540528810
+    second: RoleOutfitTrapper_1_35
+  - first:
+      213: 3620126531930994925
+    second: RoleOutfitTrapper_1_36
+  - first:
+      213: 8560176923608159780
+    second: RoleOutfitTrapper_1_37
+  - first:
+      213: -8387540417626485656
+    second: RoleOutfitTrapper_1_38
+  - first:
+      213: 5566995700266932753
+    second: RoleOutfitTrapper_1_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ca4508188b355a45b4e425a3405287c
+      internalID: 1954095231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_057
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2117be34a454a7145b3e930259a1e438
+      internalID: -713372796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_058
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c60140f2e7b5b8f4f82fd56f11a024cb
+      internalID: -1077683712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_059
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 047f5437196d57942a752d3192bd9114
+      internalID: -1829950438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_060
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18f3ea38f87df434f8d4aa96108c8a08
+      internalID: 619348112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_061
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e923e856102acd049b258ab2724e0604
+      internalID: -730885923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_062
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386620f1c2be90d4da14280444a03ece
+      internalID: -1970247810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_063
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00cb95ef1456b2c40bb0431450badad8
+      internalID: -213557028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 630a1f4cc3319b144acd24823a4ed66f
+      internalID: 1667315077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_065
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d05d44b992a952249ac83b16eb2551dc
+      internalID: -1249629269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_066
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1455eb3cc0d4fdf4ead16a053dba7a82
+      internalID: 2108853716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_067
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 816f23d198fe55a4da036dfe7304ea37
+      internalID: -973485913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_068
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68765cfb6a04a1d4da852369b52a0c73
+      internalID: 384155770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_069
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c511930d9cceb41b22804b957fddfa
+      internalID: 296184853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_070
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7633309b55ca3184895fa31f329eec70
+      internalID: -1664453867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_071
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8bc0c1720be7764eb94f32346b42477
+      internalID: -1332983367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ba80d5ff010efe4687ebb77bdb22aa6
+      internalID: -292585349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_073
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d3e5a289e2ae1f448e63d6e4598d52e
+      internalID: -1562470514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_074
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da70d53b8aad93d4c9bf8f7017db2d16
+      internalID: 285530188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleOutfitTrapper_075
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fd51f3c13f2a2c419a6d571b8d287e6
+      internalID: -2071083545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd832d0b8b93f914b8deac138f048c48
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleOutfitTrapper_056: 1954095231
+      RoleOutfitTrapper_057: -713372796
+      RoleOutfitTrapper_058: -1077683712
+      RoleOutfitTrapper_059: -1829950438
+      RoleOutfitTrapper_060: 619348112
+      RoleOutfitTrapper_061: -730885923
+      RoleOutfitTrapper_062: -1970247810
+      RoleOutfitTrapper_063: -213557028
+      RoleOutfitTrapper_064: 1667315077
+      RoleOutfitTrapper_065: -1249629269
+      RoleOutfitTrapper_066: 2108853716
+      RoleOutfitTrapper_067: -973485913
+      RoleOutfitTrapper_068: 384155770
+      RoleOutfitTrapper_069: 296184853
+      RoleOutfitTrapper_070: -1664453867
+      RoleOutfitTrapper_071: -1332983367
+      RoleOutfitTrapper_072: -292585349
+      RoleOutfitTrapper_073: -1562470514
+      RoleOutfitTrapper_074: 285530188
+      RoleOutfitTrapper_075: -2071083545
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

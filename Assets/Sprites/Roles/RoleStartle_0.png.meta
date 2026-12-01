@@ -1,0 +1,1328 @@
+fileFormatVersion: 2
+guid: 892f8e68d8952214a802faadd435157e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4331802059821792671
+    second: RoleStartle_0_0
+  - first:
+      213: -3110861456606197133
+    second: RoleStartle_0_1
+  - first:
+      213: -3719457752742557966
+    second: RoleStartle_0_2
+  - first:
+      213: -4511303603228018740
+    second: RoleStartle_0_3
+  - first:
+      213: -3185614207967021878
+    second: RoleStartle_0_4
+  - first:
+      213: 8249963964366001623
+    second: RoleStartle_0_5
+  - first:
+      213: 2958472570243775707
+    second: RoleStartle_0_6
+  - first:
+      213: -8907799091811369463
+    second: RoleStartle_0_7
+  - first:
+      213: -511420847122958487
+    second: RoleStartle_0_8
+  - first:
+      213: -6028827635739373448
+    second: RoleStartle_0_9
+  - first:
+      213: -7987210931411291613
+    second: RoleStartle_0_10
+  - first:
+      213: 7755231160797476090
+    second: RoleStartle_0_11
+  - first:
+      213: 4203973659931882750
+    second: RoleStartle_0_12
+  - first:
+      213: 645601530380189258
+    second: RoleStartle_0_13
+  - first:
+      213: -2130980487925239732
+    second: RoleStartle_0_14
+  - first:
+      213: 1160747500984291022
+    second: RoleStartle_0_15
+  - first:
+      213: -6907145196807402561
+    second: RoleStartle_0_16
+  - first:
+      213: -1682313960490921132
+    second: RoleStartle_0_17
+  - first:
+      213: -7519064453934330576
+    second: RoleStartle_0_18
+  - first:
+      213: 8124657342667457696
+    second: RoleStartle_0_19
+  - first:
+      213: 3625269982632713028
+    second: RoleStartle_0_20
+  - first:
+      213: -5147461750676785946
+    second: RoleStartle_0_21
+  - first:
+      213: 1987454991583006704
+    second: RoleStartle_0_22
+  - first:
+      213: -1792655165426646956
+    second: RoleStartle_0_23
+  - first:
+      213: -933532687812601322
+    second: RoleStartle_0_24
+  - first:
+      213: -1179765786799486358
+    second: RoleStartle_0_25
+  - first:
+      213: 4254755691085267430
+    second: RoleStartle_0_26
+  - first:
+      213: -9104032184018580754
+    second: RoleStartle_0_27
+  - first:
+      213: -3311557260662157607
+    second: RoleStartle_0_28
+  - first:
+      213: -4702952527447147103
+    second: RoleStartle_0_29
+  - first:
+      213: -1755203073825809433
+    second: RoleStartle_0_30
+  - first:
+      213: 9188065823092439789
+    second: RoleStartle_0_31
+  - first:
+      213: 8124011736509993857
+    second: RoleStartle_0_32
+  - first:
+      213: -2364114027969392118
+    second: RoleStartle_0_33
+  - first:
+      213: -8129923966943821115
+    second: RoleStartle_0_34
+  - first:
+      213: -2718493842368170403
+    second: RoleStartle_0_35
+  - first:
+      213: -6362476548401058813
+    second: RoleStartle_0_36
+  - first:
+      213: -2080802711506677355
+    second: RoleStartle_0_37
+  - first:
+      213: 8564953569890462395
+    second: RoleStartle_0_38
+  - first:
+      213: -4784788294687760372
+    second: RoleStartle_0_39
+  - first:
+      213: -491261529510026115
+    second: RoleStartle_0_40
+  - first:
+      213: -5539720706787155337
+    second: RoleStartle_0_41
+  - first:
+      213: 2699549853282949983
+    second: RoleStartle_0_42
+  - first:
+      213: -8370476394827898071
+    second: RoleStartle_0_43
+  - first:
+      213: 9215564904876588156
+    second: RoleStartle_0_44
+  - first:
+      213: 3529396642768327020
+    second: RoleStartle_0_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleStartle_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e91807dcff8ca04fa2ed98f4b289baa
+      internalID: -1016536066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_001
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd8c65b03e3f86a4ebde18068d972a70
+      internalID: 790138561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_002
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10c345f108d40d048988290d25b1ad88
+      internalID: 1446651183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_003
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8268881c145d9e043924d1ba1e623043
+      internalID: 1380647823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_004
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f12f6c0061b8de408bedf27db7e9a8d
+      internalID: -401694248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_005
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f970c445bb22215428c60027bdb874e1
+      internalID: 978972889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_006
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51e691476360fb441907a2291413c3d7
+      internalID: 1634012963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_007
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1415
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e168fa326d1b3d84683bfb1ec64bb05e
+      internalID: -735120654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969aa5f2958444d409f2a31eea076b92
+      internalID: -1367207758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_009
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a359f556dbd974c8b2fe88d90d2e76
+      internalID: -326648609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_010
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a79948712efbe4eaee90140a98900c
+      internalID: -314570138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_011
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98962890015a0a949a5c7a8ae0532536
+      internalID: -1436200858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_012
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81bc265b08919344a874972e1100f8d7
+      internalID: -1942932805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_013
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b51400fb3a733c41bf3fe779028f30d
+      internalID: -2079173884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_014
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb333ce5e1999e0429e51a8c147e2a98
+      internalID: 1925531826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_015
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1132
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354c7b606094a69478d10f28f5bc6920
+      internalID: -572454163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7670c069fd1aca34fbe161348052f4c2
+      internalID: 2078734375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_017
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87162507b0a4ac14992b805c72135b4a
+      internalID: -1352416207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_018
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f75fde32c8b3ab48b27a49d49c5b826
+      internalID: 209864324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_019
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f82097e4e9fed42a1d5edd86e3c514
+      internalID: -1512941425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_020
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5307ec5f4c9792948a1d061fa036cb52
+      internalID: -1419929073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_021
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97a67ee056ae97c43ad180ead06f5981
+      internalID: 1455216778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_022
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a50c8ec0b8ae04ea3a3bcbd84f6dc6
+      internalID: -68412786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_023
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 849
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45de4453386df7f479c599cbf2a54d40
+      internalID: 975295923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c3c7d912fb61ae47b5c84ab69106d5e
+      internalID: 1381072051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_025
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3f98a28c36d1449ace97bc40d42d87
+      internalID: 1954398765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_026
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4baa59b7b9803a4448636a916ec0f999
+      internalID: -1380770259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_027
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1866878b30553bb46af5458c6d1a6b28
+      internalID: 1771478534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_028
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb122e1ed6f03a498e5219e4abac67f
+      internalID: 74029197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_029
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12435562d50e004b8eb9c3b933302b3
+      internalID: 1023185389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_030
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad3dbf920230644790f8a4acd252828
+      internalID: 1246722956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_031
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 566
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b323161a3e9219d43a59e8c9ee4e775b
+      internalID: -1891723667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8618e173ad926de4f81021cc11f9d47a
+      internalID: 1062989872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_033
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b43208c8b240ff947a2ad27b8428f9fb
+      internalID: 1942426591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_034
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b29ed375b008c84086d80a43b71af76
+      internalID: 1034158743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_035
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df7263b65eb631047a9ae6e797851fb8
+      internalID: -1859304234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_036
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4780c46138bf7645826df0af37387ef
+      internalID: -40417434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_037
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 955e7f68ca4b3974c9c459150748fec0
+      internalID: 1618485509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_038
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cca0416754f65454b829b6753a9b2281
+      internalID: -1671156651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_039
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 283
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0bdfe5f1f39f243b3a8019f4a5cd99
+      internalID: 825171136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1fbeb1228520714f85dd298c90e1870
+      internalID: 894133347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_041
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb995d58c8c15a4c9de51b192fe475c
+      internalID: -269447919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_042
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5942c5fd0c17f934284e9576270e6671
+      internalID: 1776160993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_043
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611fc41eea3df064c88d493727b69f3e
+      internalID: -1276850370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_044
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499528036358c364dac67e7fb60016aa
+      internalID: 2076778896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleStartle_045
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 0
+        width: 242
+        height: 283
+      alignment: 9
+      pivot: {x: 0.524793, y: 0.010601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed05320592522f04aa4b60fc39803e5a
+      internalID: -242644506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b3f7e93fc5411c24e974525b1aaf3a46
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleStartle_000: -1016536066
+      RoleStartle_001: 790138561
+      RoleStartle_002: 1446651183
+      RoleStartle_003: 1380647823
+      RoleStartle_004: -401694248
+      RoleStartle_005: 978972889
+      RoleStartle_006: 1634012963
+      RoleStartle_007: -735120654
+      RoleStartle_008: -1367207758
+      RoleStartle_009: -326648609
+      RoleStartle_010: -314570138
+      RoleStartle_011: -1436200858
+      RoleStartle_012: -1942932805
+      RoleStartle_013: -2079173884
+      RoleStartle_014: 1925531826
+      RoleStartle_015: -572454163
+      RoleStartle_016: 2078734375
+      RoleStartle_017: -1352416207
+      RoleStartle_018: 209864324
+      RoleStartle_019: -1512941425
+      RoleStartle_020: -1419929073
+      RoleStartle_021: 1455216778
+      RoleStartle_022: -68412786
+      RoleStartle_023: 975295923
+      RoleStartle_024: 1381072051
+      RoleStartle_025: 1954398765
+      RoleStartle_026: -1380770259
+      RoleStartle_027: 1771478534
+      RoleStartle_028: 74029197
+      RoleStartle_029: 1023185389
+      RoleStartle_030: 1246722956
+      RoleStartle_031: -1891723667
+      RoleStartle_032: 1062989872
+      RoleStartle_033: 1942426591
+      RoleStartle_034: 1034158743
+      RoleStartle_035: -1859304234
+      RoleStartle_036: -40417434
+      RoleStartle_037: 1618485509
+      RoleStartle_038: -1671156651
+      RoleStartle_039: 825171136
+      RoleStartle_040: 894133347
+      RoleStartle_041: -269447919
+      RoleStartle_042: 1776160993
+      RoleStartle_043: -1276850370
+      RoleStartle_044: 2076778896
+      RoleStartle_045: -242644506
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

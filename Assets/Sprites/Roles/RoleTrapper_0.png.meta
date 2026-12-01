@@ -1,0 +1,1660 @@
+fileFormatVersion: 2
+guid: ee946cd86652f9a45ae2bd79fa3d7e2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9049343736236845196
+    second: RoleTrapper_0_0
+  - first:
+      213: 1634077166407973946
+    second: RoleTrapper_0_1
+  - first:
+      213: -8268922502367471808
+    second: RoleTrapper_0_2
+  - first:
+      213: -4577824397148403240
+    second: RoleTrapper_0_3
+  - first:
+      213: 2442452225936826172
+    second: RoleTrapper_0_4
+  - first:
+      213: 7019788071004175458
+    second: RoleTrapper_0_5
+  - first:
+      213: -2811914613544244278
+    second: RoleTrapper_0_6
+  - first:
+      213: -4662169889124929185
+    second: RoleTrapper_0_7
+  - first:
+      213: 5240690031798915248
+    second: RoleTrapper_0_8
+  - first:
+      213: -6624794520983577473
+    second: RoleTrapper_0_9
+  - first:
+      213: 5686174709580612128
+    second: RoleTrapper_0_10
+  - first:
+      213: 1254287787794846042
+    second: RoleTrapper_0_11
+  - first:
+      213: -8919743064089440866
+    second: RoleTrapper_0_12
+  - first:
+      213: 7137967001522330644
+    second: RoleTrapper_0_13
+  - first:
+      213: 9009517368800574696
+    second: RoleTrapper_0_14
+  - first:
+      213: -8985243564618352677
+    second: RoleTrapper_0_15
+  - first:
+      213: -9113873717540420495
+    second: RoleTrapper_0_16
+  - first:
+      213: 5635580248163432917
+    second: RoleTrapper_0_17
+  - first:
+      213: -6387537007954496708
+    second: RoleTrapper_0_18
+  - first:
+      213: -3382580524659018106
+    second: RoleTrapper_0_19
+  - first:
+      213: 7143064184981629395
+    second: RoleTrapper_0_20
+  - first:
+      213: -3215146855090771239
+    second: RoleTrapper_0_21
+  - first:
+      213: -8202489920963783033
+    second: RoleTrapper_0_22
+  - first:
+      213: -974149085684577924
+    second: RoleTrapper_0_23
+  - first:
+      213: 7548411375577895700
+    second: RoleTrapper_0_24
+  - first:
+      213: 4677702789069401161
+    second: RoleTrapper_0_25
+  - first:
+      213: 1724220460320937298
+    second: RoleTrapper_0_26
+  - first:
+      213: -4902144883462579624
+    second: RoleTrapper_0_27
+  - first:
+      213: -6663402801294623998
+    second: RoleTrapper_0_28
+  - first:
+      213: 8007905047785290161
+    second: RoleTrapper_0_29
+  - first:
+      213: -2371793179778257770
+    second: RoleTrapper_0_30
+  - first:
+      213: 8498028198112043241
+    second: RoleTrapper_0_31
+  - first:
+      213: 2615538669957896987
+    second: RoleTrapper_0_32
+  - first:
+      213: 6609512504422280139
+    second: RoleTrapper_0_33
+  - first:
+      213: -5858300961979484620
+    second: RoleTrapper_0_34
+  - first:
+      213: 7354159859273059479
+    second: RoleTrapper_0_35
+  - first:
+      213: -5226277836305867948
+    second: RoleTrapper_0_36
+  - first:
+      213: 5454526829983690640
+    second: RoleTrapper_0_37
+  - first:
+      213: -3425608247026115500
+    second: RoleTrapper_0_38
+  - first:
+      213: 9212037673268562991
+    second: RoleTrapper_0_39
+  - first:
+      213: -2068201177791471807
+    second: RoleTrapper_0_40
+  - first:
+      213: -4614629209740633656
+    second: RoleTrapper_0_41
+  - first:
+      213: 2330647024378777265
+    second: RoleTrapper_0_42
+  - first:
+      213: -4244054398958889396
+    second: RoleTrapper_0_43
+  - first:
+      213: 3937633961912533631
+    second: RoleTrapper_0_44
+  - first:
+      213: -2815596827805222091
+    second: RoleTrapper_0_45
+  - first:
+      213: -6131371602188546133
+    second: RoleTrapper_0_46
+  - first:
+      213: -6604945301402970026
+    second: RoleTrapper_0_47
+  - first:
+      213: 2499078119044325675
+    second: RoleTrapper_0_48
+  - first:
+      213: -6963411409808447072
+    second: RoleTrapper_0_49
+  - first:
+      213: -4914433820746800931
+    second: RoleTrapper_0_50
+  - first:
+      213: -8595149378480868169
+    second: RoleTrapper_0_51
+  - first:
+      213: 7395416283759863466
+    second: RoleTrapper_0_52
+  - first:
+      213: -5101386184414238260
+    second: RoleTrapper_0_53
+  - first:
+      213: -1477900801157258211
+    second: RoleTrapper_0_54
+  - first:
+      213: -2559094543385446275
+    second: RoleTrapper_0_55
+  - first:
+      213: 2919786892051070836
+    second: RoleTrapper_0_56
+  - first:
+      213: 8680885703959650311
+    second: RoleTrapper_0_57
+  - first:
+      213: 1236288690964851787
+    second: RoleTrapper_0_58
+  - first:
+      213: -8206668849579382449
+    second: RoleTrapper_0_59
+  - first:
+      213: 7971003496623445529
+    second: RoleTrapper_0_60
+  - first:
+      213: -3500207271069554930
+    second: RoleTrapper_0_61
+  - first:
+      213: 1917794460212855948
+    second: RoleTrapper_0_62
+  - first:
+      213: 7870015066366032857
+    second: RoleTrapper_0_63
+  - first:
+      213: 2116476785457781677
+    second: RoleTrapper_0_64
+  - first:
+      213: 7709300507801034764
+    second: RoleTrapper_0_65
+  - first:
+      213: -1428374515004762163
+    second: RoleTrapper_0_66
+  - first:
+      213: -7717837536281835238
+    second: RoleTrapper_0_67
+  - first:
+      213: 2919487303536693211
+    second: RoleTrapper_0_68
+  - first:
+      213: 8562447661191432598
+    second: RoleTrapper_0_69
+  - first:
+      213: -5691563581354656583
+    second: RoleTrapper_0_70
+  - first:
+      213: 7299517746850392100
+    second: RoleTrapper_0_71
+  - first:
+      213: 8531709697556371661
+    second: RoleTrapper_0_72
+  - first:
+      213: 7646698674677076826
+    second: RoleTrapper_0_73
+  - first:
+      213: -1321269926358719870
+    second: RoleTrapper_0_74
+  - first:
+      213: 4185028116376027829
+    second: RoleTrapper_0_75
+  - first:
+      213: -5837022201670207051
+    second: RoleTrapper_0_76
+  - first:
+      213: 6296299879768769188
+    second: RoleTrapper_0_77
+  - first:
+      213: 8025669064399385552
+    second: RoleTrapper_0_78
+  - first:
+      213: -2843757699435164764
+    second: RoleTrapper_0_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 312.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoleTrapper_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc8e447eecfb064a85380e92c794e7f
+      internalID: 1518828891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_001
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 370e789e9dc12b742a91d05e56137b80
+      internalID: 1683834337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_002
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2b6e53ad3049b7488ceab86fc03e0b4
+      internalID: 1118783283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_003
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4725960a58ff4b04ca477b3b8881014b
+      internalID: -2048727099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_004
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82a8614e5d1e73649ba2889606274702
+      internalID: 156624736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_005
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42de763f8292b0f49bfed258d594639a
+      internalID: 2079658028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_006
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4425dfe51b898d47a5073665de25567
+      internalID: 934359359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_007
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1560
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9130e6322cc69374db298698e5a944ce
+      internalID: -494574224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20f19c77cd4d27b42b66c0a023c65dc1
+      internalID: -89293122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_009
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c703e5947e61c2748b86711ec9ccbec9
+      internalID: 2125836727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_010
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c8d765b37cdbc4192c49a2b7bef7b4
+      internalID: -1061172619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_011
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8143f607ff5c11344b206f40dee60ea1
+      internalID: -211510258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_012
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27da2c2f5b7deb349ba8b30c7e9f9255
+      internalID: -684246235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_013
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0a0611bb1960a4ba0ee04ef797c953
+      internalID: 2133916585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_014
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a0aac6f41bbff4b822ede960ff60d5
+      internalID: 753911249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_015
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1300
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42cf42b8dbce8e54db71d563f3f9d31d
+      internalID: -732474249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b63db44d690def4ba96fe8a089fecfe
+      internalID: 1805885574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_017
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 956e7cf5d0f4db441a6930cffa3b41e0
+      internalID: -2118617318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_018
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2eff3479f9180043aae1d4d1bd4ff65
+      internalID: 1721867752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_019
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f1c8321f92da74899a915a9c090439
+      internalID: 232946922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_020
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b28e77460c863f479519c0550725ccf
+      internalID: 1917458840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_021
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1986ed5c7526e834a82d9dd7dd9518b7
+      internalID: -1744122571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_022
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed18afcbe56ca54aac9b38d2520e10b
+      internalID: 575595315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_023
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1040
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05ebabe8f1162014f9e3b921f0a06e98
+      internalID: 1954684707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0dbc4580a21a40488a494608ed379e5
+      internalID: -531640277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_025
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20b24444da8d9474b85ac9e8bda8decb
+      internalID: -487665253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_026
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3877a9f50b3e5c34b8b80387402510f8
+      internalID: -607282652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_027
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fc6867298bba944abee44bbadf5792f
+      internalID: 459156886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_028
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a08624e352a72614391e1fc23422650f
+      internalID: -1624907509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_029
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63efa44b85f77e945833ae77d6d27aa8
+      internalID: -544300350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_030
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a3b6e3c6b0dc247812661f84ab3be4
+      internalID: -1661068441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_031
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 780
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4053e063a6b74b24caa9fed45e052714
+      internalID: 1970995079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3506af98f345cca4cb8fb9c136402beb
+      internalID: 925482023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_033
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f4deb08549cc064988ea3284ff03a49
+      internalID: -448791932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_034
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed3f066c3ee8f0a4da90b9377444da7b
+      internalID: 1706889883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_035
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a8aeeae14c16d4389205d321a1b7b5
+      internalID: -1051418415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_036
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7a34f666acdcf4280ba1be2803d8e7
+      internalID: -543919544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_037
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d85d1d674adc11242b87cb87e702ccaf
+      internalID: 1495155233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_038
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60aa3e561dabf4242a8fe5116661fb8e
+      internalID: 620260507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_039
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 520
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d8f85e661a25546a18c4522d8aee7c
+      internalID: 727432279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c4ca84abad2ec04d94a7e1498ee29da
+      internalID: 592198656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_041
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f5f5813abd6ac2409990db445cd38b6
+      internalID: -110902720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_042
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9096a391b438c4bad7a2496edcf5b5
+      internalID: -1883761412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_043
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 953054631310d5d428f60c25843f02ac
+      internalID: 335834790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_044
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cb015e795dc28945b7be960f7c56536
+      internalID: -1018035576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_045
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d026a35c6153464195eccbe592446a4
+      internalID: 1639280803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_046
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5919893ed741e0418ffc68fbae02626
+      internalID: -1753182759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_047
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 260
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00aa3e69677c03a419a15499d7259de0
+      internalID: -1231075490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45569f15d430f184ab973dea5be0ee83
+      internalID: -1002426314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_049
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4f505e1db8d7bc45a05748d266e1561
+      internalID: -1924373823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_050
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8478b036ebc5fd8419ef4049b2933e07
+      internalID: 1410808552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_051
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cd8b7d0d65ec5749a20945eb3606d6c
+      internalID: 1536698971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_052
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3630d7e83f7e6804bb8d78bf2595bd34
+      internalID: -1453799423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_053
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ac7b32e7ced5847abaab591cbb3eb9
+      internalID: -1167578289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_054
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1d053cc76e6f4241901589d8fa868f7
+      internalID: 1211921619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoleTrapper_055
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 0
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.355372, y: 0.011538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1f869eb8981144d803c546701263f4
+      internalID: -1558613444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 68f3a02ccf46b7041821c9bc8610c942
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoleTrapper_000: 1518828891
+      RoleTrapper_001: 1683834337
+      RoleTrapper_002: 1118783283
+      RoleTrapper_003: -2048727099
+      RoleTrapper_004: 156624736
+      RoleTrapper_005: 2079658028
+      RoleTrapper_006: 934359359
+      RoleTrapper_007: -494574224
+      RoleTrapper_008: -89293122
+      RoleTrapper_009: 2125836727
+      RoleTrapper_010: -1061172619
+      RoleTrapper_011: -211510258
+      RoleTrapper_012: -684246235
+      RoleTrapper_013: 2133916585
+      RoleTrapper_014: 753911249
+      RoleTrapper_015: -732474249
+      RoleTrapper_016: 1805885574
+      RoleTrapper_017: -2118617318
+      RoleTrapper_018: 1721867752
+      RoleTrapper_019: 232946922
+      RoleTrapper_020: 1917458840
+      RoleTrapper_021: -1744122571
+      RoleTrapper_022: 575595315
+      RoleTrapper_023: 1954684707
+      RoleTrapper_024: -531640277
+      RoleTrapper_025: -487665253
+      RoleTrapper_026: -607282652
+      RoleTrapper_027: 459156886
+      RoleTrapper_028: -1624907509
+      RoleTrapper_029: -544300350
+      RoleTrapper_030: -1661068441
+      RoleTrapper_031: 1970995079
+      RoleTrapper_032: 925482023
+      RoleTrapper_033: -448791932
+      RoleTrapper_034: 1706889883
+      RoleTrapper_035: -1051418415
+      RoleTrapper_036: -543919544
+      RoleTrapper_037: 1495155233
+      RoleTrapper_038: 620260507
+      RoleTrapper_039: 727432279
+      RoleTrapper_040: 592198656
+      RoleTrapper_041: -110902720
+      RoleTrapper_042: -1883761412
+      RoleTrapper_043: 335834790
+      RoleTrapper_044: -1018035576
+      RoleTrapper_045: 1639280803
+      RoleTrapper_046: -1753182759
+      RoleTrapper_047: -1231075490
+      RoleTrapper_048: -1002426314
+      RoleTrapper_049: -1924373823
+      RoleTrapper_050: 1410808552
+      RoleTrapper_051: 1536698971
+      RoleTrapper_052: -1453799423
+      RoleTrapper_053: -1167578289
+      RoleTrapper_054: 1211921619
+      RoleTrapper_055: -1558613444
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
