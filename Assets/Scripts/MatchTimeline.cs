@@ -522,7 +522,9 @@ public sealed class MatchTimeline : MonoBehaviour
             Tick();
         else if (Winner != MatchWinner.None && layout != null)
             RevealFinishedJumps();
-        if (LiveClient && pendingEnd != null && layout != null && pendingMorning == null && pendingVoteResult == null)
+        // A vote result with nobody out has nothing to show, so it never holds the end back.
+        if (LiveClient && pendingEnd != null && layout != null && pendingMorning == null
+            && (pendingVoteResult == null || pendingVoteResult.Value.Slot < 0))
             ApplyEnd();
     }
 
@@ -582,8 +584,11 @@ public sealed class MatchTimeline : MonoBehaviour
         }
         if (CurrentStep == Step.TalkAndVote && layout.Voting && layout.EveryoneSkipped && !LiveClient)
         {
-            // Everyone skipped: jump past the rest of the day and the vote result, straight into dusk (a live
-            // host tells every client).
+            // Everyone skipped: the vote closes in this day's round (nobody out), then the clock jumps past
+            // the rest of the day and the vote result, straight into dusk (a live host tells every client).
+            // Closed after the jump, the result went out with the next round's number and a client held it
+            // (and the end behind it) for a whole day.
+            CloseVote();
             skippedDuskRound = Round + 1;
             skippedDuskFrom = hour - 24f;
             started -= SecondsLeft + voteResultSeconds;
@@ -628,37 +633,7 @@ public sealed class MatchTimeline : MonoBehaviour
             else if (LiveClient)
                 layout.EndVote();
             else
-            {
-                // Strictly more votes than Skip and than anyone else: voted out, it jumps into the ice hole;
-                // otherwise (a tie, Skip level or ahead, or everyone skipped) nobody.
-                int voted = layout.VoteWinner();
-                var counts = new int[layout.Runners.Count];
-                for (int i = 0; i < counts.Length; i++)
-                    counts[i] = layout.VoteCount(i);
-                int skips = layout.SkipCount;
-                layout.EndVote();
-                if (LiveHost)
-                    flow.VotingRound = -1;
-                RoleReveal? shown = null;
-                if (voted >= 0 && !layout.IsOut(voted))
-                {
-                    VotedOut(voted);
-                    RoleReveal reveal = voteReveals.TryGetValue(voted, out RoleReveal known)
-                        ? known : MatchRules.Reveal(match, voted, false, random);
-                    shown = reveal;
-                    if (LiveHost)
-                        flow.SendVoteResult(Round, voted, reveal);
-                    ShowVotedOut(voted);
-                }
-                else
-                {
-                    voted = -1;
-                    if (LiveHost)
-                        flow.SendVoteResult(Round, -1, default);
-                }
-                VoteClosed?.Invoke(counts, skips, voted, shown);
-                SendEndIfOver();
-            }
+                CloseVote();
         }
         if (flow != null)
             SendLocalPicks();
@@ -692,6 +667,40 @@ public sealed class MatchTimeline : MonoBehaviour
                 layout.EndTargetChoice();
             }
         }
+    }
+
+    // Host or local preview: the day's vote closes in the current round. Strictly more votes than Skip and
+    // than anyone else: voted out, it jumps into the ice hole; otherwise (a tie, Skip level or ahead, or
+    // everyone skipped) nobody.
+    private void CloseVote()
+    {
+        int voted = layout.VoteWinner();
+        var counts = new int[layout.Runners.Count];
+        for (int i = 0; i < counts.Length; i++)
+            counts[i] = layout.VoteCount(i);
+        int skips = layout.SkipCount;
+        layout.EndVote();
+        if (LiveHost)
+            flow.VotingRound = -1;
+        RoleReveal? shown = null;
+        if (voted >= 0 && !layout.IsOut(voted))
+        {
+            VotedOut(voted);
+            RoleReveal reveal = voteReveals.TryGetValue(voted, out RoleReveal known)
+                ? known : MatchRules.Reveal(match, voted, false, random);
+            shown = reveal;
+            if (LiveHost)
+                flow.SendVoteResult(Round, voted, reveal);
+            ShowVotedOut(voted);
+        }
+        else
+        {
+            voted = -1;
+            if (LiveHost)
+                flow.SendVoteResult(Round, -1, default);
+        }
+        VoteClosed?.Invoke(counts, skips, voted, shown);
+        SendEndIfOver();
     }
 
     // A voted-out player's role shows once its jump into the ice hole is over (the dialog would hide it); a
