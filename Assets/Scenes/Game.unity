@@ -3710,6 +3710,7 @@ GameObject:
   - component: {fileID: 637054112}
   - component: {fileID: 637054113}
   - component: {fileID: 637054114}
+  - component: {fileID: 637054115}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -3874,6 +3875,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23ccae1c2733cb41a2654ef0c4bfa47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndScreenController
+--- !u!114 &637054115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637054106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78bf22acb6f7be040ba54b0cd0d4ed2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LlmPlayers
+  useLlm: 1
+  botCooldown: 10
+  debounce: 2.5
+  silenceSeconds: 20
+  lastCallSeconds: 30
+  getReadyCalls: 2
 --- !u!1 &1119477835
 GameObject:
   m_ObjectHideFlags: 0
