@@ -171,6 +171,46 @@ MonoBehaviour:
     m_Key: lobby.start_failed
     m_Metadata:
       m_Items: []
+  - m_Id: 12290053246043112
+    m_Key: lobby.add_llm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043113
+    m_Key: lobby.remove_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043114
+    m_Key: lobby.llm_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043115
+    m_Key: lobby.llm_dialog.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043116
+    m_Key: lobby.llm_dialog.placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043117
+    m_Key: lobby.llm_dialog.add
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043118
+    m_Key: lobby.llm_dialog.checking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043119
+    m_Key: lobby.llm_dialog.invalid_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043120
+    m_Key: lobby.llm_dialog.quota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043121
+    m_Key: lobby.llm_dialog.connection
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

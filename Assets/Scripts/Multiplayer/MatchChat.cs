@@ -119,6 +119,14 @@ public sealed class MatchChat : MonoBehaviour
         return ChatResult.Accepted;
     }
 
+    // Host only: an LLM player's message, under the same rules and limit as anyone's and relayed like them.
+    public ChatResult PostAsBot(ulong botId, string text)
+    {
+        if (network == null || !network.IsServer || !profiles.IsBot(botId))
+            return ChatResult.Unavailable;
+        return HostAccept(botId, text);
+    }
+
     private void ReceiveSend(ulong sender, FastBufferReader reader)
     {
         if (!network.IsServer || sender == network.LocalClientId)
@@ -149,7 +157,7 @@ public sealed class MatchChat : MonoBehaviour
     private ChatResult HostAccept(ulong sender, string text)
     {
         OnProfilesChanged();
-        if (!network.ConnectedClients.ContainsKey(sender) || !profiles.Roster.IsLocked
+        if (!(network.ConnectedClients.ContainsKey(sender) || profiles.IsBot(sender)) || !profiles.Roster.IsLocked
             || !profiles.Roster.TryGet(sender, out _) || IsOut(sender))
             return ChatResult.Unavailable;
         if (!ChatRules.TryNormalize(text, out var normalized))

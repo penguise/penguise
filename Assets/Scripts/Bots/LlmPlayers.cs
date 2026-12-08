@@ -5,16 +5,19 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
-// LLM players in the local preview match (llm-players.md, local trial): Game opened directly in the Editor, the
-// local player is one slot and every other slot is an LLM player (Gemini, the key from the project's .env).
+// LLM players (Gemini). Two places:
+// - Live match, on the host only: the seats the host added in the lobby (LobbyProfiles.AddBot), with the key
+//   it entered there (GeminiClient.SetSessionKey). They chat through MatchChat (PostAsBot), vote through
+//   MatchFlowService (SubmitBotVote) and pick at night through MatchTimeline.BotPick, exactly like people, so
+//   no other player can tell them apart. Clients run nothing here.
+// - Local preview (Game opened directly in the Editor, key from the project's .env): every slot but the local
+//   one, with a local chat (PreviewChat) the local player can type in.
 // Night: each bot still in is asked once when the choose-target step starts; its pick replaces the random bot
-// pick (MatchTimeline.BotPick), which stays the fallback when no answer comes in time. Day: chat and vote
-// through tools, event-driven (the day starts, a new message with a mentioned bot first, ~20 s of silence,
-// a last call ~30 s before the vote ends), one call at a time, a cooldown per bot, a debounce after messages,
-// and a typing delay before a reply is posted. The first day (get ready) is chat only. Out players are never
-// asked. A failed call never stalls the match: the night falls back to the random pick, the day stays silent.
-// Also runs the local chat (PreviewChat) so the local player can type. Editor and preview only; a live match
-// (MatchChat, MatchRoleService) is untouched.
+// pick, which stays the fallback when no answer comes in time. Day: chat and vote through tools, event-driven
+// (the day starts, a new message with a mentioned bot first, ~20 s of silence, a last call ~30 s before the
+// vote ends), one call at a time, a cooldown per bot, a debounce after messages, and a typing delay before a
+// reply is posted. The first day (get ready) is chat only. Out players are never asked. A failed call never
+// stalls the match: the night falls back to the random pick, the day stays silent.
 public sealed class LlmPlayers : MonoBehaviour
 {
     [Tooltip("Ask Gemini for every other slot's night picks, votes and chat. Off: random night picks, no bot chat or votes.")]
@@ -55,7 +58,9 @@ public sealed class LlmPlayers : MonoBehaviour
 
     private MatchTimeline timeline;
     private GameLayout layout;
-    private PreviewChat chat;
+    private PreviewChat chat;          // local preview
+    private MatchChat liveChat;        // live match (host)
+    private MatchFlowService flow;     // live match (host)
     private Bot[] bots;
     private readonly List<string> publicLog = new List<string>();
     private readonly List<(float At, int Match, Action Do)> scheduled = new List<(float, int, Action)>();
@@ -69,16 +74,18 @@ public sealed class LlmPlayers : MonoBehaviour
     private int getReadyLeft;
     private bool warnedNoKey;
 
-    private bool Live
+    private static RoomSessionManager LiveManager
     {
         get
         {
             var manager = RoomSessionManager.Instance;
-            return manager != null && manager.Profiles.IsConnected;
+            return manager != null && manager.Profiles.IsConnected ? manager : null;
         }
     }
 
-    private bool Enabled => useLlm && GeminiClient.HasKey && Application.isEditor;
+    private bool Active => chat != null || liveChat != null;
+
+    private bool Enabled => useLlm && GeminiClient.HasKey;
 
     private void OnEnable()
     {
@@ -86,11 +93,24 @@ public sealed class LlmPlayers : MonoBehaviour
         if (timeline == null)
             timeline = FindFirstObjectByType<MatchTimeline>();
         layout = FindFirstObjectByType<GameLayout>();
-        if (timeline == null || layout == null || !Application.isPlaying || Live)
+        if (timeline == null || layout == null || !Application.isPlaying)
             return;
-        chat = new PreviewChat(layout, CanChat);
-        chat.MessageAdded += OnMessageAdded;
-        PreviewChat.Activate(chat);
+        var live = LiveManager;
+        if (live != null)
+        {
+            // Only the host runs LLM players; a client's copy stays idle.
+            if (live.Flow == null || !live.Flow.IsHost || live.Chat == null)
+                return;
+            flow = live.Flow;
+            liveChat = live.Chat;
+            liveChat.MessageAdded += OnMessageAdded;
+        }
+        else
+        {
+            chat = new PreviewChat(layout, CanChat);
+            chat.MessageAdded += OnMessageAdded;
+            PreviewChat.Activate(chat);
+        }
         timeline.BotPick = PickFor;
         timeline.NightResolved += OnNightResolved;
         timeline.MorningCame += OnMorning;
@@ -105,6 +125,12 @@ public sealed class LlmPlayers : MonoBehaviour
             PreviewChat.Deactivate(chat);
             chat = null;
         }
+        if (liveChat != null)
+        {
+            liveChat.MessageAdded -= OnMessageAdded;
+            liveChat = null;
+        }
+        flow = null;
         if (timeline != null)
         {
             if (timeline.BotPick == (Func<int, NightChoice?>)PickFor)
@@ -136,7 +162,7 @@ public sealed class LlmPlayers : MonoBehaviour
 
     private void Update()
     {
-        if (chat == null)
+        if (!Active)
             return;
         if (timeline.MatchNumber != matchNumber)
             ResetMatch();
@@ -169,17 +195,20 @@ public sealed class LlmPlayers : MonoBehaviour
         dayCallInFlight = false;
         lastRound = -1;
         lastStep = MatchTimeline.Step.GetReady;
-        chat.Clear();
+        chat?.Clear();   // the live chat clears itself when the roster locks
     }
 
     private void CreateBots()
     {
         bots = new Bot[Match.Count];
-        int local = layout.LocalSlot;
+        bool any = false;
         for (int i = 0; i < bots.Length; i++)
-            if (i != local)
+            if (timeline.IsBotSlot(i))
+            {
                 bots[i] = new Bot { Slot = i };
-        if (!GeminiClient.HasKey && useLlm && !warnedNoKey)
+                any = true;
+            }
+        if (any && !GeminiClient.HasKey && useLlm && !warnedNoKey)
         {
             warnedNoKey = true;
             Debug.LogWarning("[Bots] No Gemini API key (GEMINI_API_KEY in the environment or the project's .env): bots use random picks and stay silent.", this);
@@ -217,6 +246,42 @@ public sealed class LlmPlayers : MonoBehaviour
                 MarkRandomBots(DayOpeners, PriorityNormal, "the day just started: react to the morning's news if you want");
                 break;
         }
+    }
+
+    // ---- Chat and votes, live or local ----
+
+    // A chat message's author as a slot (live: the roster id's seat; local: the id is the slot).
+    private int SlotOfAuthor(ulong senderId) => flow != null ? flow.SlotOf(senderId) : (int)senderId;
+
+    private void Post(int slot, string text)
+    {
+        if (liveChat != null)
+        {
+            var players = RoomSessionManager.Instance.Profiles.Roster.Players;
+            if (slot >= 0 && slot < players.Count)
+                liveChat.PostAsBot(players[slot].ClientId, text);
+        }
+        else
+            chat?.Post(slot, text);
+    }
+
+    // A vote (a slot), Skip (SkipVote) or neither (NoVote, taking back either).
+    private void Vote(int slot, int value)
+    {
+        if (flow != null)
+        {
+            flow.SubmitBotVote(slot, value);
+            return;
+        }
+        if (value == MatchFlowService.NoVote)
+        {
+            layout.CastVote(slot, -1);
+            layout.SetSkip(slot, false);
+        }
+        else if (value == MatchFlowService.SkipVote)
+            layout.SetSkip(slot, true);
+        else
+            layout.CastVote(slot, value);
     }
 
     // ---- Night ----
@@ -290,7 +355,7 @@ public sealed class LlmPlayers : MonoBehaviour
         lastMessageAt = lastActivityAt = Time.time;
         if (bots == null || !(timeline.CurrentStep is MatchTimeline.Step.TalkAndVote or MatchTimeline.Step.GetReady))
             return;
-        int author = (int)message.SenderId;
+        int author = SlotOfAuthor(message.SenderId);
         bool anyMentioned = false;
         foreach (Bot bot in bots)
             if (bot != null && bot.Slot != author && IsIn(bot.Slot) && Mentions(message.Text, bot.Slot))
@@ -432,7 +497,7 @@ public sealed class LlmPlayers : MonoBehaviour
             Schedule(postAt, match, () =>
             {
                 if (timeline.Round == round && timeline.CurrentStep is MatchTimeline.Step.TalkAndVote or MatchTimeline.Step.GetReady)
-                    chat.Post(bot.Slot, text);
+                    Post(bot.Slot, text);
             });
         }
         bool votes = decision.Vote >= 0 || decision.Skip || decision.Withdraw;
@@ -442,15 +507,8 @@ public sealed class LlmPlayers : MonoBehaviour
             {
                 if (timeline.Round != round || !layout.Voting || !IsIn(bot.Slot))
                     return;
-                if (decision.Withdraw)
-                {
-                    layout.CastVote(bot.Slot, -1);
-                    layout.SetSkip(bot.Slot, false);
-                }
-                else if (decision.Skip)
-                    layout.SetSkip(bot.Slot, true);
-                else
-                    layout.CastVote(bot.Slot, decision.Vote);
+                Vote(bot.Slot, decision.Withdraw ? MatchFlowService.NoVote
+                    : decision.Skip ? MatchFlowService.SkipVote : decision.Vote);
             });
         float doneAt = Mathf.Max(postAt, votes ? voteAt : now);
         Schedule(doneAt, match, () =>
@@ -498,8 +556,8 @@ public sealed class LlmPlayers : MonoBehaviour
         ctx.PrivateLog = bot.Private;
         ctx.PublicLog = publicLog;
         var lines = new List<BotChatLine>();
-        foreach (ChatMessage message in chat.Messages)
-            lines.Add(new BotChatLine((int)message.SenderId, message.Text));
+        foreach (ChatMessage message in liveChat != null ? liveChat.Messages : chat.Messages)
+            lines.Add(new BotChatLine(SlotOfAuthor(message.SenderId), message.Text));
         ctx.Chat = lines;
         if (layout.Voting)
         {

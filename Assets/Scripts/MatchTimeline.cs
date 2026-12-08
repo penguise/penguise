@@ -51,8 +51,6 @@ public sealed class MatchTimeline : MonoBehaviour
     [SerializeField, Min(0.5f)] private float duskSeconds = 5f;
     [FormerlySerializedAs("pauseSeconds"), SerializeField, Min(0.5f)] private float dawnSeconds = 3f;
     [SerializeField, Min(0.5f)] private float voteResultSeconds = 9f;
-    // Preview: how often a bot picks the local player's igloo when it uses its role (0-1).
-    [SerializeField, Range(0f, 1f)] private float botsTargetLocal = 0.5f;
 
     // Hours each segment sweeps (24-hour clock; DayNightCycle: ~19.5 sunset, 21-4.5 night).
     private const float GetReadyFrom = 10f, GetReadyTo = 16f;
@@ -181,6 +179,13 @@ public sealed class MatchTimeline : MonoBehaviour
             return new DealtRole(localDeal[slot].Seen, localDeal[slot].SeenTraitorForm);
         }
     }
+
+    // The slots LLM players (LlmPlayers) play: a live host's bot seats, else every slot but the local one.
+    public bool IsBotSlot(int slot) => flow != null ? flow.IsBotSlot(slot)
+        : layout != null && slot >= 0 && slot < layout.Runners.Count && slot != layout.LocalSlot;
+
+    // The live match's services (null in the local preview).
+    public MatchFlowService Flow => flow;
 
     // Without a live match: every slot's real role (checks and previews); null in a live match.
     public IReadOnlyList<DealtRole> LocalDeal => flow == null ? localDeal : null;
@@ -759,8 +764,9 @@ public sealed class MatchTimeline : MonoBehaviour
         var choices = new NightChoice[match.Count];
         for (int i = 0; i < choices.Length; i++)
             choices[i] = i == local ? LocalChoice(local)
-                : flow != null ? flow.ChoiceOf(i, Round)
-                : match[i].IsIn && BotPick?.Invoke(i) is NightChoice pick ? pick : BotChoice(i, local);
+                : flow != null && !flow.IsBotSlot(i) ? flow.ChoiceOf(i, Round)
+                : match[i].IsIn && BotPick?.Invoke(i) is NightChoice pick ? pick
+                : BotChoice(i);
         lastNight = NightResolver.Resolve(match, choices, random);
         framedForVote.Clear();
         framedForVote.AddRange(lastNight.Framed);
@@ -801,8 +807,8 @@ public sealed class MatchTimeline : MonoBehaviour
     }
 
     // A bot's random pick: sometimes home or fishing, otherwise its role (a red traitor knocks out half the
-    // time) on a random player, often the local one.
-    private NightChoice BotChoice(int slot, int local)
+    // time) on a random player still in, every one equally likely.
+    private NightChoice BotChoice(int slot)
     {
         if (!match[slot].IsIn)
             return NightChoice.Home;
@@ -820,8 +826,7 @@ public sealed class MatchTimeline : MonoBehaviour
                 targets.Add(i);
         if (targets.Count == 0)
             return NightChoice.Fishing;
-        int target = targets.Contains(local) && random.NextDouble() < botsTargetLocal
-            ? local : targets[random.Next(targets.Count)];
+        int target = targets[random.Next(targets.Count)];
         return role.TraitorForm && random.Next(2) == 0 ? NightChoice.KnockOut(target) : NightChoice.UseRole(target);
     }
 

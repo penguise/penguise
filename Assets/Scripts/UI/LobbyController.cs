@@ -41,6 +41,19 @@ public class LobbyController : MonoBehaviour
     private bool starting;
     private bool copying;
     private IVisualElementScheduledItem copyFeedbackReset;
+    // LLM players (host only): the add key under the list and the Gemini key dialog (RoomDialog's slab).
+    private const string DialogHiddenClass = "room-dialog-hidden";
+    private const string BlurredClass = "lobby-blurred";
+    private readonly LocalizedString keyPlaceholder = new LocalizedString(TableName, "lobby.llm_dialog.placeholder");
+    private VisualElement lobbyPanel;
+    private VisualElement addLlmRow;
+    private Button addLlmButton;
+    private VisualElement llmOverlay;
+    private TextField keyInput;
+    private Label keyStatus;
+    private Button keyCancel;
+    private Button keyConfirm;
+    private bool checkingKey;
 
     private void OnEnable()
     {
@@ -63,6 +76,7 @@ public class LobbyController : MonoBehaviour
         if (copyButton != null)
             copyButton.clicked -= OnCopyCode;
         UnregisterProfileCallbacks();
+        UnregisterLlmCallbacks();
         copyFeedbackReset?.Pause();
         roomName = root.Q<Label>("room-name");
         roomCode = root.Q<Label>("room-code");
@@ -135,6 +149,7 @@ public class LobbyController : MonoBehaviour
             colorButtons[i] = button;
             colorStates[i] = state;
         }
+        SetUpLlmDialog(root);
         lastConfirmedName = null;
         playerNameInput.RegisterValueChangedCallback(OnNameChanged);
         saveNameButton.clicked += OnSaveName;
@@ -166,7 +181,9 @@ public class LobbyController : MonoBehaviour
         playerList.Clear();
         roomCodeValue.Value = session?.Code ?? string.Empty;
         roomNameValue.Value = session?.Name ?? string.Empty;
-        playerCount.Value = session?.Players.Count ?? 0;
+        // The roster counts LLM players too (they have no session entry); everyone sees the same number.
+        int seats = profiles != null && profiles.IsConnected ? profiles.Roster.Players.Count : session?.Players.Count ?? 0;
+        playerCount.Value = seats;
         playerCapacity.Value = RoomSessionManager.MaxPlayers;
         copyButton.SetEnabled(session != null && !leaving && !copying);
         leaveButton.SetEnabled(!leaving && !starting);
@@ -174,8 +191,9 @@ public class LobbyController : MonoBehaviour
         startButton.EnableInClassList(HiddenClass, session == null || !session.IsHost);
         startRequirement.EnableInClassList(
             HiddenClass,
-            session == null || session.Players.Count >= RoomSessionManager.MinPlayers
+            session == null || seats >= RoomSessionManager.MinPlayers
         );
+        RenderLlmControls(seats);
         RenderProfile();
 
         if (session == null)
@@ -209,6 +227,17 @@ public class LobbyController : MonoBehaviour
                 AddPlayerBadge(row, "lobby.you");
             if (player.ClientId == NetworkManager.ServerClientId)
                 AddPlayerBadge(row, "lobby.host");
+            // Only the host knows which rows are LLM players, and only it gets their remove key.
+            if (profiles.IsBot(player.ClientId))
+            {
+                ulong botId = player.ClientId;
+                var remove = new Button(() => OnRemoveLlm(botId));
+                remove.AddToClassList("pg-key");
+                remove.AddToClassList("player-remove");
+                remove.SetBinding(nameof(Button.text), new LocalizedString(TableName, "lobby.remove_player"));
+                remove.SetEnabled(!leaving && !starting && !profiles.Roster.IsLocked);
+                row.Add(remove);
+            }
             playerList.Add(row);
         }
     }
@@ -449,6 +478,222 @@ public class LobbyController : MonoBehaviour
         }
     }
 
+    // --- LLM players (host only) ---
+
+    private void SetUpLlmDialog(VisualElement root)
+    {
+        lobbyPanel = root.Q<VisualElement>("lobby-panel");
+        addLlmRow = root.Q<VisualElement>("add-llm-row");
+        addLlmButton = root.Q<Button>("add-llm-button");
+        llmOverlay = root.Q<VisualElement>("llm-dialog-overlay");
+        var dialog = llmOverlay?.Q<VisualElement>("room-dialog");
+        keyInput = dialog?.Q<TextField>("room-input");
+        keyStatus = dialog?.Q<Label>("dialog-status");
+        keyCancel = dialog?.Q<Button>("cancel-button");
+        keyConfirm = dialog?.Q<Button>("confirm-button");
+        var title = dialog?.Q<Label>("dialog-title");
+        if (lobbyPanel == null || addLlmRow == null || addLlmButton == null || llmOverlay == null || keyInput == null
+            || keyStatus == null || keyCancel == null || keyConfirm == null || title == null)
+        {
+            Debug.LogError("Lobby LLM player UI elements were not found.", this);
+            return;
+        }
+        addLlmButton.SetBinding(nameof(Button.text), new LocalizedString(TableName, "lobby.add_llm"));
+        title.SetBinding(nameof(Label.text), new LocalizedString(TableName, "lobby.llm_dialog.title"));
+        keyConfirm.SetBinding(nameof(Button.text), new LocalizedString(TableName, "lobby.llm_dialog.add"));
+        keyInput.isPasswordField = true;
+        keyInput.maxLength = 200;
+        // A filled-in key would otherwise open fully selected (a blue bar over the mask).
+        keyInput.textSelection.selectAllOnFocus = false;
+        keyInput.textSelection.selectAllOnMouseUp = false;
+        keyPlaceholder.StringChanged += UpdateKeyPlaceholder;
+        addLlmButton.clicked += OnAddLlm;
+        keyCancel.clicked += CloseLlmDialog;
+        keyConfirm.clicked += OnConfirmKey;
+        keyInput.RegisterValueChangedCallback(OnKeyChanged);
+        keyInput.RegisterCallback<KeyDownEvent>(OnKeyInputKeyDown, TrickleDown.TrickleDown);
+        CloseLlmDialog();
+    }
+
+    private void UnregisterLlmCallbacks()
+    {
+        keyPlaceholder.StringChanged -= UpdateKeyPlaceholder;
+        if (addLlmButton != null)
+            addLlmButton.clicked -= OnAddLlm;
+        if (keyCancel != null)
+            keyCancel.clicked -= CloseLlmDialog;
+        if (keyConfirm != null)
+            keyConfirm.clicked -= OnConfirmKey;
+        if (keyInput != null)
+        {
+            keyInput.UnregisterValueChangedCallback(OnKeyChanged);
+            keyInput.UnregisterCallback<KeyDownEvent>(OnKeyInputKeyDown, TrickleDown.TrickleDown);
+        }
+    }
+
+    private bool IsHostLobby => session != null && session.IsHost && profiles != null && profiles.IsConnected;
+
+    private bool DialogOpen => llmOverlay != null && !llmOverlay.ClassListContains(HiddenClass);
+
+    private void RenderLlmControls(int seats)
+    {
+        if (addLlmRow == null)
+            return;
+        addLlmRow.EnableInClassList(HiddenClass, !IsHostLobby);
+        addLlmButton.SetEnabled(IsHostLobby && !leaving && !starting && !checkingKey && !DialogOpen
+            && !profiles.Roster.IsLocked && manager != null && !manager.IsBusy && seats < RoomSessionManager.MaxPlayers);
+    }
+
+    // The key is asked once per page session (user requirement: never stored); later adds go straight in.
+    private void OnAddLlm()
+    {
+        if (!IsHostLobby || leaving || starting)
+            return;
+        if (GeminiClient.HasSessionKey)
+        {
+            AddLlmPlayer();
+            return;
+        }
+        OpenLlmDialog();
+    }
+
+    private void AddLlmPlayer()
+    {
+        if (!profiles.AddBot())
+            ShowProfileStatus("lobby.llm_full");
+        RenderSession();
+    }
+
+    private void OnRemoveLlm(ulong botId)
+    {
+        if (IsHostLobby && !leaving && !starting)
+            profiles.RemoveBot(botId);
+    }
+
+    private void OpenLlmDialog()
+    {
+        if (llmOverlay == null)
+            return;
+        // Editor only: the project's .env key is filled in (masked) to save pasting it every Play session.
+        keyInput.SetValueWithoutNotify(GeminiClient.EditorKey ?? string.Empty);
+        ClearKeyStatus();
+        llmOverlay.RemoveFromClassList(HiddenClass);
+        lobbyPanel.AddToClassList(BlurredClass);
+        lobbyPanel.SetEnabled(false);
+        UpdateKeyControls();
+        RenderSession();
+        keyInput.Focus();
+        // The caret goes after the text, with nothing selected (also once the focus has settled).
+        int end = keyInput.value.Length;
+        keyInput.SelectRange(end, end);
+        keyInput.schedule.Execute(() => keyInput.SelectRange(keyInput.value.Length, keyInput.value.Length));
+    }
+
+    private void CloseLlmDialog()
+    {
+        if (checkingKey)
+            return;
+        llmOverlay?.AddToClassList(HiddenClass);
+        lobbyPanel?.RemoveFromClassList(BlurredClass);
+        lobbyPanel?.SetEnabled(true);
+        keyInput?.SetValueWithoutNotify(string.Empty);
+        ClearKeyStatus();
+        if (llmOverlay != null)
+            RenderSession();
+    }
+
+    private void UpdateKeyPlaceholder(string value)
+    {
+        if (keyInput != null)
+            keyInput.textEdition.placeholder = value;
+    }
+
+    private void OnKeyChanged(ChangeEvent<string> change)
+    {
+        ClearKeyStatus();
+        UpdateKeyControls();
+    }
+
+    private void OnKeyInputKeyDown(KeyDownEvent evt)
+    {
+        if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
+        {
+            OnConfirmKey();
+            evt.StopPropagation();
+        }
+        else if (evt.keyCode == KeyCode.Escape)
+        {
+            CloseLlmDialog();
+            evt.StopPropagation();
+        }
+    }
+
+    private void UpdateKeyControls()
+    {
+        if (keyInput == null)
+            return;
+        keyInput.SetEnabled(!checkingKey);
+        keyCancel.SetEnabled(!checkingKey);
+        keyConfirm.SetEnabled(!checkingKey && !string.IsNullOrWhiteSpace(keyInput.value));
+    }
+
+    private async void OnConfirmKey()
+    {
+        if (checkingKey || keyInput == null || string.IsNullOrWhiteSpace(keyInput.value))
+            return;
+        checkingKey = true;
+        string key = keyInput.value.Trim();
+        ClearKeyStatus();
+        keyConfirm.SetBinding(nameof(Button.text), new LocalizedString(TableName, "lobby.llm_dialog.checking"));
+        UpdateKeyControls();
+        GeminiKeyCheck result;
+        try
+        {
+            result = await GeminiClient.CheckKeyAsync(key);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+            result = GeminiKeyCheck.NoConnection;
+        }
+        checkingKey = false;
+        if (this == null || !isActiveAndEnabled || keyConfirm == null)
+            return;
+        keyConfirm.SetBinding(nameof(Button.text), new LocalizedString(TableName, "lobby.llm_dialog.add"));
+        UpdateKeyControls();
+        if (result != GeminiKeyCheck.Ok)
+        {
+            ShowKeyStatus(result switch
+            {
+                GeminiKeyCheck.Invalid => "lobby.llm_dialog.invalid_key",
+                GeminiKeyCheck.Quota => "lobby.llm_dialog.quota",
+                _ => "lobby.llm_dialog.connection",
+            });
+            return;
+        }
+        GeminiClient.SetSessionKey(key);
+        CloseLlmDialog();
+        if (IsHostLobby && !leaving && !starting)
+            AddLlmPlayer();
+    }
+
+    private void ShowKeyStatus(string key)
+    {
+        keyStatus.SetBinding(nameof(Label.text), new LocalizedString(TableName, key));
+        keyStatus.AddToClassList("dialog-status-error");
+        keyStatus.RemoveFromClassList(DialogHiddenClass);
+    }
+
+    private void ClearKeyStatus()
+    {
+        if (keyStatus == null)
+            return;
+        keyStatus.ClearBinding(nameof(Label.text));
+        keyStatus.text = string.Empty;
+        keyStatus.RemoveFromClassList("dialog-status-error");
+        keyStatus.AddToClassList(DialogHiddenClass);
+    }
+
     private void OnDisable()
     {
         if (manager != null)
@@ -459,6 +704,8 @@ public class LobbyController : MonoBehaviour
             profiles.RequestCompleted -= OnProfileResult;
         }
         UnregisterProfileCallbacks();
+        CloseLlmDialog();
+        UnregisterLlmCallbacks();
         if (session != null)
             session.Changed -= RenderSession;
         session = null;

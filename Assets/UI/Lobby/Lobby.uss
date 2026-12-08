@@ -253,3 +253,41 @@
 .start-game-button {
     margin-left: 12px;
 }
+
+/* LLM players: the host's add key under the player list and remove key on their rows. */
+.add-llm-row {
+    flex-shrink: 0;
+    padding-top: 10px;
+}
+
+.add-llm-button {
+    margin: 0;
+}
+
+.player-remove {
+    font-size: 14px;
+    padding: 0 12px;
+    margin: 0 0 0 8px;
+}
+
+/* The key dialog (RoomDialog's slab), over the blurred lobby like the main menu's room dialog. Plain
+   filter: blur, never backdrop-filter (black on WebGL 2). */
+.llm-dialog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(13, 30, 52, 0.7);
+}
+
+.llm-dialog-instance {
+    width: 420px;
+    max-width: 90%;
+}
+
+.lobby-blurred {
+    filter: blur(5px);
+}

@@ -3836,7 +3836,6 @@ MonoBehaviour:
   duskSeconds: 5
   dawnSeconds: 3
   voteResultSeconds: 9
-  botsTargetLocal: 0.5
 --- !u!114 &637054112
 MonoBehaviour:
   m_ObjectHideFlags: 0

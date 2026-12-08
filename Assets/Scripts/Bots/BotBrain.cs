@@ -31,9 +31,9 @@ public readonly struct BotChatLine
     }
 }
 
-// Everything an LLM player knows when it is asked (llm-players.md, What an LLM player knows): like a human, no
+// Everything an LLM player knows when it is asked: like a human, no
 // more. Its role as it sees it (a Fool its believed role), its own history, public events, the current phase
-// and the chat. Filled by whoever runs the bot (the local preview now, the host later).
+// and the chat. Filled by LlmPlayers (the live host or the local preview).
 public sealed class BotContext
 {
     public int Self;
@@ -70,7 +70,7 @@ public sealed class BotDayDecision
     public bool Silent => Chat == null;
 }
 
-// The bot brain (llm-players.md): prompts, the tools valid in the phase for the bot's role, and the parsing
+// The bot brain: prompts, the tools valid in the phase for the bot's role, and the parsing
 // of its tool calls into a night choice or a day decision. Independent of where the bot runs.
 public static class BotBrain
 {

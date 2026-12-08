@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <ui:Template name="Help" src="../Common/Help.uxml"/>
+    <ui:Template name="RoomDialog" src="../MainMenu/RoomDialog.uxml"/>
     <Style src="../Common/Theme.uss"/>
     <Style src="project://database/Assets/UI/Lobby/Lobby.uss?fileID=7433441132597879392&amp;guid=553f1a9ae471bd547a61c9062e3af855&amp;type=3#Lobby"/>
     <ui:VisualElement name="lobby-root" class="lobby-root">
@@ -24,6 +25,9 @@
             <ui:VisualElement name="players-card" class="pg-inset lobby-card players-card">
                 <ui:Label name="players-title" class="pg-sign players-title"/>
                 <ui:ScrollView name="player-list" class="pg-scroll player-list" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto"/>
+                <ui:VisualElement name="add-llm-row" class="add-llm-row lobby-hidden">
+                    <ui:Button name="add-llm-button" class="pg-key lobby-control add-llm-button"/>
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="start-requirement" class="start-requirement lobby-hidden"/>
             <ui:Label name="lobby-status" class="lobby-status lobby-hidden"/>
@@ -42,5 +46,8 @@
             <SnowCap class="pg-snow-cap"/>
         </ui:VisualElement>
         <ui:Instance template="Help" name="help-root" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
+        <ui:VisualElement name="llm-dialog-overlay" class="llm-dialog-overlay lobby-hidden">
+            <ui:Instance template="RoomDialog" name="llm-dialog-instance" class="llm-dialog-instance"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

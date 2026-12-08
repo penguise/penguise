@@ -181,6 +181,46 @@ MonoBehaviour:
     m_Localized: The match could not start. Check your connection and try again.
     m_Metadata:
       m_Items: []
+  - m_Id: 12290053246043112
+    m_Localized: "Add AI player"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043113
+    m_Localized: "Remove"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043114
+    m_Localized: "The room is full."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043115
+    m_Localized: "Add AI player"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043116
+    m_Localized: "Paste your Gemini API key"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043117
+    m_Localized: "Add"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043118
+    m_Localized: "Checking\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043119
+    m_Localized: "This key does not work. Check it and paste it again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043120
+    m_Localized: "This key's free limit is used up. Try again later."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043121
+    m_Localized: "Could not reach Gemini. Check your connection and try again."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -181,6 +181,46 @@ MonoBehaviour:
     m_Localized: "Ma\xE7 ba\u015Flat\u0131lamad\u0131. Ba\u011Flant\u0131n\u0131 kontrol edip tekrar dene."
     m_Metadata:
       m_Items: []
+  - m_Id: 12290053246043112
+    m_Localized: "Yapay zek\u00e2 oyuncu ekle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043113
+    m_Localized: "\u00c7\u0131kar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043114
+    m_Localized: "Oda dolu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043115
+    m_Localized: "Yapay zek\u00e2 oyuncu ekle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043116
+    m_Localized: "Gemini API anahtar\u0131n\u0131 yap\u0131\u015ft\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043117
+    m_Localized: "Ekle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043118
+    m_Localized: "Kontrol ediliyor\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043119
+    m_Localized: "Bu anahtar \u00e7al\u0131\u015fm\u0131yor. Kontrol edip yeniden yap\u0131\u015ft\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043120
+    m_Localized: "Bu anahtar\u0131n \u00fccretsiz limiti doldu. Daha sonra tekrar dene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12290053246043121
+    m_Localized: "Gemini'ye ula\u015f\u0131lamad\u0131. Ba\u011flant\u0131n\u0131 kontrol edip tekrar dene."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

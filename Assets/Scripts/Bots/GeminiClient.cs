@@ -6,6 +6,9 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
+// How a key check went (CheckKeyAsync): usable, refused by Google, its free limit used up, or no answer.
+public enum GeminiKeyCheck { Ok, Invalid, Quota, NoConnection }
+
 // One function call the model made: the tool's name and its arguments.
 public readonly struct BotToolCall
 {
@@ -36,7 +39,7 @@ public sealed class BotReply
 }
 
 // Gemini generateContent over UnityWebRequest (async, never blocking: it must also run in WebGL later).
-// Every request is built from scratch (stateless). Free tier, no model picker (llm-players.md): the main model,
+// Every request is built from scratch (stateless). Free tier, no model picker: the main model,
 // and the fallback on 429 or 503 (quotas are per model). Tool calls are forced (functionCallingConfig ANY).
 // All bots share one rate counter, capped below the models' 15 RPM.
 public static class GeminiClient
@@ -45,32 +48,67 @@ public static class GeminiClient
     public const string FallbackModel = "gemini-3.1-flash-lite";
     private const string Endpoint = "https://generativelanguage.googleapis.com/v1beta/models/";
 
-    // Shared quota (llm-players.md: about 12 requests a minute for all bots together), kept per model because
+    // Shared quota (about 12 requests a minute for all bots together), kept per model because
     // Google's limits (15 RPM) are per model and the fallback adds capacity. The counts below are the main
     // model's, which every call tries first.
     public const int RequestsPerMinute = 12;
     private static readonly Queue<float> sent = new Queue<float>();
     private static readonly Queue<float> fallbackSent = new Queue<float>();
 
-    private static string key;
-    private static bool keyLoaded;
+    private static string editorKey;
+    private static bool editorKeyLoaded;
+    // The key the host entered in the lobby's dialog: in memory only, for this page session (user requirement:
+    // never stored on the device).
+    private static string sessionKey;
 
-    // The API key. Editor only for now: the GEMINI_API_KEY environment variable, else the project's .env file.
-    // Never serialized, logged or shown; the real key entry is not decided yet.
-    public static string ApiKey
+    // The API key: the host's (SetSessionKey), else in the Editor the GEMINI_API_KEY environment variable or
+    // the project's .env file (the local preview). Never serialized, logged or shown.
+    public static string ApiKey => !string.IsNullOrEmpty(sessionKey) ? sessionKey : EditorKey;
+
+    public static bool HasKey => !string.IsNullOrEmpty(ApiKey);
+    public static bool HasSessionKey => !string.IsNullOrEmpty(sessionKey);
+
+    public static void SetSessionKey(string value) => sessionKey = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    // Editor only: the .env key (the lobby's dialog starts with it filled in, masked); null in builds.
+    public static string EditorKey
     {
         get
         {
-            if (!keyLoaded)
+            if (!editorKeyLoaded)
             {
-                keyLoaded = true;
-                key = LoadKey();
+                editorKeyLoaded = true;
+                editorKey = LoadKey();
             }
-            return key;
+            return editorKey;
         }
     }
 
-    public static bool HasKey => !string.IsNullOrEmpty(ApiKey);
+    // Whether `key` works: asks for the main model's details (no generation, so no request quota is spent).
+    public static async Task<GeminiKeyCheck> CheckKeyAsync(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+            return GeminiKeyCheck.Invalid;
+        using var request = UnityWebRequest.Get(Endpoint + MainModel);
+        request.SetRequestHeader("x-goog-api-key", key.Trim());
+        request.timeout = 10;
+        try
+        {
+            await request.SendWebRequest();
+        }
+        catch (Exception)
+        {
+            // Unity's awaiter does not throw on HTTP errors; anything here is a broken request.
+        }
+        long status = request.responseCode;
+        if (status == 200)
+            return GeminiKeyCheck.Ok;
+        if (status == 429)
+            return GeminiKeyCheck.Quota;
+        if (status == 400 || status == 401 || status == 403 || status == 404)
+            return GeminiKeyCheck.Invalid;
+        return GeminiKeyCheck.NoConnection;
+    }
 
     private static string LoadKey()
     {

@@ -34,10 +34,11 @@ public class RoomSessionManager : MonoBehaviour
         && Profiles.IsConnected
         && !Profiles.IsPending
         && !Profiles.Roster.IsLocked
-        && Profiles.Roster.Players.Count == ActiveSession.Players.Count
-        && Profiles.Roster.Players.Count == GetComponent<NetworkManager>().ConnectedClientsIds.Count
-        && ActiveSession.Players.Count >= MinPlayers
-        && ActiveSession.Players.Count <= MaxPlayers;
+        // LLM players have a roster seat but no session entry or connection.
+        && Profiles.HumanCount == ActiveSession.Players.Count
+        && Profiles.HumanCount == GetComponent<NetworkManager>().ConnectedClientsIds.Count
+        && Profiles.Roster.Players.Count >= MinPlayers
+        && Profiles.Roster.Players.Count <= MaxPlayers;
 
     private bool returningToMenu;
 

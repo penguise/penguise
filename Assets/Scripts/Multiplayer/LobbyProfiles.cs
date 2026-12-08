@@ -25,6 +25,17 @@ public sealed class LobbyProfiles : MonoBehaviour
     private uint requestId;
     private float requestDeadline;
     private string[] defaultNames;
+    // Host only: the LLM players' roster ids (no NGO client behind them). Never sent anywhere: to every other
+    // player an LLM player is an ordinary roster entry (user requirement: nobody can tell it is a bot).
+    private readonly List<ulong> bots = new List<ulong>();
+    private ulong nextBotId = BotIdBase;
+    // Far above NGO's client ids, which count up from 0.
+    private const ulong BotIdBase = 1UL << 40;
+
+    public int BotCount => bots.Count;
+    public bool IsBot(ulong clientId) => bots.Contains(clientId);
+    // Roster players with a connection (everyone but the LLM players).
+    public int HumanCount => Roster.Players.Count - bots.Count;
 
     private void Awake()
     {
@@ -52,6 +63,7 @@ public sealed class LobbyProfiles : MonoBehaviour
     {
         registered = false;
         IsPending = false;
+        bots.Clear();
         Roster.Clear();
         Changed?.Invoke();
     }
@@ -60,9 +72,14 @@ public sealed class LobbyProfiles : MonoBehaviour
     {
         if (network.IsServer)
         {
+            // People come first: an open lobby full with LLM players gives the newest one's seat to the joiner.
+            if (!Roster.IsLocked && Roster.Players.Count >= LobbyRoster.ColorCount && bots.Count > 0
+                && !Roster.TryGet(clientId, out _))
+                RemoveBotEntry(bots[bots.Count - 1]);
             if (!Roster.Join(clientId, DefaultName))
             {
                 network.DisconnectClient(clientId);
+                BroadcastSnapshot();
                 return;
             }
             BroadcastSnapshot();
@@ -192,6 +209,36 @@ public sealed class LobbyProfiles : MonoBehaviour
             CompleteRequest(ProfileResult.Unavailable);
     }
 
+    // Host only, open lobby: an LLM player takes the next free seat with a default name and the first free
+    // color, like a person who just joined. False when the room is full or not open.
+    public bool AddBot()
+    {
+        if (!network.IsServer || Roster.IsLocked || Roster.Players.Count >= LobbyRoster.ColorCount)
+            return false;
+        ulong id = nextBotId++;
+        if (!Roster.Join(id, DefaultName))
+            return false;
+        bots.Add(id);
+        BroadcastSnapshot();
+        return true;
+    }
+
+    // Host only, open lobby: removes an LLM player (its seat, color and default name become free).
+    public bool RemoveBot(ulong clientId)
+    {
+        if (!network.IsServer || Roster.IsLocked || !bots.Contains(clientId))
+            return false;
+        RemoveBotEntry(clientId);
+        BroadcastSnapshot();
+        return true;
+    }
+
+    private void RemoveBotEntry(ulong clientId)
+    {
+        bots.Remove(clientId);
+        Roster.Leave(clientId);
+    }
+
     // Host only: freezes names and colors for the match and shares the final snapshot.
     public bool TryStartMatch()
     {
@@ -208,7 +255,7 @@ public sealed class LobbyProfiles : MonoBehaviour
     {
         if (!network.IsServer || !Roster.IsLocked)
             return;
-        Roster.Unlock(network.ConnectedClients.ContainsKey);
+        Roster.Unlock(id => network.ConnectedClients.ContainsKey(id) || bots.Contains(id));
         BroadcastSnapshot();
     }
 

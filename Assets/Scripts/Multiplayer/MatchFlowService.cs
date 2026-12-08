@@ -167,6 +167,21 @@ public sealed class MatchFlowService : MonoBehaviour
             PlayerLeft?.Invoke(slot);
     }
 
+    // Host only: whether a slot is an LLM player (run on the host; clients never know).
+    public bool IsBotSlot(int slot)
+    {
+        var players = profiles.Roster.Players;
+        return network != null && network.IsServer && slot >= 0 && slot < players.Count
+            && profiles.IsBot(players[slot].ClientId);
+    }
+
+    // Host only: an LLM player's vote, Skip (SkipVote) or neither (NoVote), applied like a client's.
+    public void SubmitBotVote(int slot, int value)
+    {
+        if (IsBotSlot(slot) && VotingRound >= 0)
+            HostVoteRequested?.Invoke(slot, value);
+    }
+
     // Roster order is slot order (GameLayout draws it the same way).
     public int SlotOf(ulong clientId)
     {
