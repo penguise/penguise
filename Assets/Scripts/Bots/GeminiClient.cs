@@ -36,11 +36,12 @@ public sealed class BotReply
     public string Model;
     public float Seconds;
     public string Error;
+    public string Trail;    // every attempt, e.g. "3.5 timeout, 3.5 ok" (Editor logs)
 }
 
 // Gemini generateContent over UnityWebRequest (async, never blocking: it must also run in WebGL later).
 // Every request is built from scratch (stateless). Free tier, no model picker: the main model,
-// and the fallback on 429 or 503 (quotas are per model). Tool calls are forced (functionCallingConfig ANY).
+// retried once when it hangs, and the fallback on 429 or 503 (quotas are per model). Tool calls are forced (functionCallingConfig ANY).
 // All bots share one rate counter, capped below the models' 15 RPM.
 public static class GeminiClient
 {
@@ -187,11 +188,14 @@ public static class GeminiClient
         }
     }
 
-    // Sends one request: the main model, then the fallback on 429, 503 or a timeout, while time is left before
-    // `deadline` (Time.realtimeSinceStartup). Never throws.
-    // The main model gets at most `mainTimeout` seconds, so the fallback still has time before the deadline.
+    // Sends one request while time is left before `deadline` (Time.realtimeSinceStartup); never throws.
+    // Measured: the main model answers in about 1 s or hangs for good, so a hung request (`mainTimeout`) is
+    // sent to the main model once more (a fresh request usually answers at once); the fallback, slower
+    // (often 5-9 s), comes last. A 429 on the main model goes straight to the fallback (quotas are per model).
+    private static readonly string[] Attempts = { MainModel, MainModel, FallbackModel };
+
     public static async Task<BotReply> Generate(string system, string prompt, JArray tools, float deadline,
-        int mainTimeout = 4)
+        int mainTimeout = 3)
     {
         var reply = new BotReply();
         float start = Time.realtimeSinceStartup;
@@ -201,8 +205,12 @@ public static class GeminiClient
             return reply;
         }
         string body = Body(system, prompt, tools);
-        foreach (string model in new[] { MainModel, FallbackModel })
+        var trail = new List<string>();
+        bool mainLimited = false;
+        foreach (string model in Attempts)
         {
+            if (model == MainModel && mainLimited)
+                continue;
             float left = deadline - Time.realtimeSinceStartup;
             if (left < 1f)
             {
@@ -212,6 +220,8 @@ public static class GeminiClient
             if (!TryTakeQuota(model))
             {
                 reply.Error = "shared quota used up";
+                trail.Add(Short(model) + " capped");
+                mainLimited |= model == MainModel;
                 continue;
             }
             reply.Model = model;
@@ -221,16 +231,22 @@ public static class GeminiClient
             {
                 reply.Ok = Parse(text, reply.Calls, out string parseError);
                 reply.Error = parseError;
+                trail.Add(Short(model) + (reply.Ok ? " ok" : " bad reply"));
                 break;
             }
             reply.Error = status > 0 ? $"HTTP {status}" : error;
+            trail.Add(Short(model) + " " + (status > 0 ? status.ToString() : "timeout"));
+            mainLimited |= model == MainModel && status == 429;
             // Quotas are per model: the fallback adds capacity. Other errors (a bad request) would repeat.
             if (status != 429 && status != 503 && status != 0)
                 break;
         }
+        reply.Trail = string.Join(", ", trail);
         reply.Seconds = Time.realtimeSinceStartup - start;
         return reply;
     }
+
+    private static string Short(string model) => model == MainModel ? "3.5" : "3.1";
 
     private static string Body(string system, string prompt, JArray tools)
     {
