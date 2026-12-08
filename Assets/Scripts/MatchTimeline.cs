@@ -65,6 +65,12 @@ public sealed class MatchTimeline : MonoBehaviour
     // Separate from `started`: a Skip moves `started` back, below zero early in a match (and NGO server time starts
     // near zero).
     private bool running;
+    // Live host: when this Game started waiting for every player to load it. A player whose browser does not
+    // run the page (a covered or hidden window) never finishes loading, and the match waited for it (NGO's
+    // scene timeout is 120 s); after LoadWaitSeconds the clock starts anyway and that player catches up from
+    // the shared server time once its page runs again.
+    private float loadWaitFrom;
+    private const float LoadWaitSeconds = 10f;
     private bool wasNight;
     private float hour;
     // After a day ended by Skip: that round's dusk starts from the hour the day had reached.
@@ -77,6 +83,8 @@ public sealed class MatchTimeline : MonoBehaviour
     public float StepSeconds { get; private set; } = 1f;
     public float SecondsLeft { get; private set; } = 1f;
     public bool Running => running;
+    // Live: the match clock has not started yet (players still loading Game).
+    public bool WaitingForClock => !running && Winner == MatchWinner.None;
 
     public static bool IsNight(Step step) => step == Step.NightFalls || step == Step.ChooseTarget || step == Step.UseRole;
 
@@ -473,6 +481,7 @@ public sealed class MatchTimeline : MonoBehaviour
             return;
         started = Now;
         running = flow == null;
+        loadWaitFrom = Time.realtimeSinceStartup;
         wasNight = false;
         skippedDuskRound = -1;
         MatchNumber++;
@@ -516,12 +525,16 @@ public sealed class MatchTimeline : MonoBehaviour
     private void Update()
     {
         // Live host: the clock starts once every player has loaded Game.
-        if (LiveHost && !Running && Winner == MatchWinner.None && match != null && flow.AllLoaded && !flow.Clock.HasValue)
+        if (LiveHost && !Running && Winner == MatchWinner.None && match != null && !flow.Clock.HasValue
+            && (flow.AllLoaded || Time.realtimeSinceStartup - loadWaitFrom >= LoadWaitSeconds))
             flow.SetClock(new MatchFlowService.ClockState(flow.Now, -1, 0f));
         if (Running)
             Tick();
         else if (Winner != MatchWinner.None && layout != null)
             RevealFinishedJumps();
+        // No chat from dusk until the day starts; open again on the end screen.
+        if (flow != null)
+            flow.ChatClosed = Running && (IsNight(CurrentStep) || CurrentStep == Step.MorningComes);
         // A vote result with nobody out has nothing to show, so it never holds the end back.
         if (LiveClient && pendingEnd != null && layout != null && pendingMorning == null
             && (pendingVoteResult == null || pendingVoteResult.Value.Slot < 0))

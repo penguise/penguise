@@ -204,13 +204,15 @@ public sealed class GameHudController : MonoBehaviour
 
         float total = timeline != null ? timeline.StepSeconds : 1f;
         float left = timeline != null ? timeline.SecondsLeft : 1f;
-        int seconds = Mathf.CeilToInt(left);
+        // Before a live match's clock starts there is no time to show (the placeholder read as a frozen 1).
+        bool waiting = timeline != null && timeline.WaitingForClock;
+        int seconds = waiting ? -1 : Mathf.CeilToInt(left);
         // The short dusk and dawn pauses never turn red.
         bool low = left <= LowSeconds && total > LowSeconds;
         if (seconds != shownSeconds)
         {
             shownSeconds = seconds;
-            phaseTime.text = seconds.ToString();
+            phaseTime.text = waiting ? string.Empty : seconds.ToString();
             phaseTime.EnableInClassList("hud-phase-time-low", low);
         }
         clock.Set(left / total, night, low);
