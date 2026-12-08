@@ -608,6 +608,10 @@ public sealed class PenguinRunner : MonoBehaviour
             travelled = PathLength;
         else if (state != State.RunningIn)
             return;
+        // Out of its own door it is itself again: a silhouette trip that ran into the morning ended inside and
+        // was sent straight out, still black and nameless, and stayed so on its slot (idle frames never redraw
+        // the tint).
+        Silhouette = Phantom = false;
         Begin(home, State.RunningOut, knockedOut ? dizzySpeed : unitsPerSecond);
     }
 
