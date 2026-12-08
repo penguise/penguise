@@ -81,6 +81,10 @@ public sealed class MatchFlowService : MonoBehaviour
     public double Now => network.ServerTime.Time;
     // Host: every player has loaded the Game scene (or timed out); the clock may start.
     public bool AllLoaded { get; private set; }
+    // No chat from dusk until the day starts (user requirement), set from each side's own match clock: a
+    // player knocked out at night stays able to chat until the morning marks it out, and could have told
+    // what it learned that night before anyone knew it was out.
+    public bool ChatClosed { get; set; }
     public ClockState? Clock { get; private set; }
     public event Action ClockChanged;
     public event Action<NightResult> NightReceived;
@@ -146,6 +150,7 @@ public sealed class MatchFlowService : MonoBehaviour
     private void Clear()
     {
         AllLoaded = false;
+        ChatClosed = false;
         Clock = null;
         choices.Clear();
         choicesRound = -1;

@@ -187,7 +187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187612
-    m_Localized: "At night everyone heads back to their igloo, and each player does exactly one thing."
+    m_Localized: "At night everyone heads back to their igloo, and each player does exactly one thing. The chat stays closed until morning."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187613

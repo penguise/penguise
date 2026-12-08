@@ -34,9 +34,13 @@ public sealed class MatchChat : MonoBehaviour
     public event Action<ChatResult> SendRejected;
 
     // True while this player is a participant of a started match on a live connection.
-    // Out players (knocked out, voted out) only watch: no chat (AGENTS.md, Match flow).
+    // Out players (knocked out, voted out) only watch: no chat (AGENTS.md, Match flow). Nobody chats at night.
     public bool IsAvailable => network != null && network.IsConnectedClient && profiles.Roster.IsLocked
-        && profiles.Roster.TryGet(network.LocalClientId, out _) && !IsOut(network.LocalClientId);
+        && profiles.Roster.TryGet(network.LocalClientId, out _) && !IsOut(network.LocalClientId) && !IsNight;
+
+    private static bool IsNight =>
+        RoomSessionManager.Instance != null && RoomSessionManager.Instance.Flow != null
+        && RoomSessionManager.Instance.Flow.ChatClosed;
 
     private bool IsOut(ulong clientId)
     {
@@ -158,7 +162,7 @@ public sealed class MatchChat : MonoBehaviour
     {
         OnProfilesChanged();
         if (!(network.ConnectedClients.ContainsKey(sender) || profiles.IsBot(sender)) || !profiles.Roster.IsLocked
-            || !profiles.Roster.TryGet(sender, out _) || IsOut(sender))
+            || !profiles.Roster.TryGet(sender, out _) || IsOut(sender) || IsNight)
             return ChatResult.Unavailable;
         if (!ChatRules.TryNormalize(text, out var normalized))
             return ChatResult.Invalid;
