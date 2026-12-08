@@ -3889,7 +3889,7 @@ MonoBehaviour:
   debounce: 2.5
   silenceSeconds: 20
   lastCallSeconds: 30
-  getReadyCalls: 2
+  maxGetReadyCalls: 1
 --- !u!1 &1119477835
 GameObject:
   m_ObjectHideFlags: 0

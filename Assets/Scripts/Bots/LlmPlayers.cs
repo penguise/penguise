@@ -30,14 +30,36 @@ public sealed class LlmPlayers : MonoBehaviour
     [SerializeField, Min(5f)] private float silenceSeconds = 20f;
     [Tooltip("Seconds before the vote ends when every bot that has not voted gets a last call.")]
     [SerializeField, Min(5f)] private float lastCallSeconds = 30f;
-    [Tooltip("Bots asked to chat on the first day (get ready).")]
-    [SerializeField, Range(0, 7)] private int getReadyCalls = 2;
+    [Tooltip("At most this many bots are asked to chat on the first day (get ready); each match draws 0 up to it, so bots do not always open the match.")]
+    [SerializeField, Range(0, 7)] private int maxGetReadyCalls = 1;
 
     private const int PriorityNone = 0, PriorityNormal = 1, PriorityMentioned = 2, PriorityLastCall = 3;
     // Seconds between two day calls starting (never two bots at the same moment).
     private const float CallGap = 1f;
-    // Bots asked as soon as the day starts.
-    private const int DayOpeners = 2;
+    // Day calls in flight at once: a second one starts only when the first has run StallSeconds (an answer
+    // usually takes about 1 s), so one hung request never freezes the whole chat.
+    private const int MaxDayCalls = 2;
+    // Chance that a bot's message makes another (unmentioned) bot answer; a person's always does.
+    private const float BotReplyChance = 0.35f;
+    // Chance that a bot answers another bot that named it; a person naming it always gets an answer.
+    private const float BotMentionChance = 0.6f;
+    private const float StallSeconds = 2f;
+    // Shortest pause between an answer arriving and its post, when the reading and typing time since the
+    // message has already passed.
+    private const float MinPostDelay = 0.5f, MaxPostDelay = 1.2f;
+    // A failed day call (Gemini busy) keeps the bot's turn: it asks again after RetryDelay, at most MaxRetries
+    // times per trigger, so a moment to answer is not lost.
+    private const int MaxRetries = 2;
+    private const float RetryDelay = 3f;
+    // Bots asked as soon as the day starts: 1 or 2, drawn each day.
+    private const int MinDayOpeners = 1, MaxDayOpeners = 2;
+    // A tone drawn for every day call, so replies do not all sound alike (every bot greeting the match
+    // gave them away).
+    private static readonly string[] Moods =
+    {
+        "calm, few words", "a bit impatient", "curious: ask someone something", "joking around",
+        "suspicious of someone", "distracted, very short", "chatty", "dry and blunt", "unsure, thinking aloud",
+    };
     // The night's calls go out at most a minute after the day's last seconds: 60 s minus the vote result (9 s)
     // and dusk (5 s). Calls in this last part of the day share the minute with every bot's night call.
     private const float NightReserveSeconds = 46f;
@@ -48,11 +70,17 @@ public sealed class LlmPlayers : MonoBehaviour
     {
         public int Slot;
         public string Note;
+        public BotStyle Style;      // its typing habit, the same all match
         public readonly List<string> Private = new List<string>();
         public NightChoice? Pick;
         public float LastCall = -999f;
         public int Priority;
         public string Trigger;
+        public float TriggeredAt;   // when the pending trigger came (the bot "saw" the message then)
+        public int Retries;         // failed calls for the pending trigger
+        // Its own messages as the model wrote them, by the text actually sent (with the habit and slips), and
+        // its "*word" fixes (null): its history shows what it meant, so it never copies its own slips.
+        public readonly Dictionary<string, string> Sent = new Dictionary<string, string>();
         public bool Busy;   // a call in flight or a reply still being typed
     }
 
@@ -67,9 +95,10 @@ public sealed class LlmPlayers : MonoBehaviour
     private int matchNumber = -1;
     private MatchTimeline.Step lastStep;
     private int lastRound = -1;
-    private bool dayCallInFlight;
+    private readonly List<float> dayCalls = new List<float>();   // start times of the day calls in flight
     private float lastDayCallAt = -999f, lastMessageAt = -999f, lastActivityAt;
     private bool lastCallDone;
+    private bool othersSkippedCalled;   // the bots still holding out have been asked since everyone else skipped
     private float reserveFrom = -1f;   // realtime when the day's last NightReserveSeconds began, or -1
     private int getReadyLeft;
     private bool warnedNoKey;
@@ -192,7 +221,7 @@ public sealed class LlmPlayers : MonoBehaviour
         bots = null;
         publicLog.Clear();
         scheduled.Clear();
-        dayCallInFlight = false;
+        dayCalls.Clear();
         lastRound = -1;
         lastStep = MatchTimeline.Step.GetReady;
         chat?.Clear();   // the live chat clears itself when the roster locks
@@ -208,6 +237,10 @@ public sealed class LlmPlayers : MonoBehaviour
                 bots[i] = new Bot { Slot = i };
                 any = true;
             }
+        var styles = BotStyle.Deal(bots.Length, Turkish);
+        for (int i = 0; i < bots.Length; i++)
+            if (bots[i] != null)
+                bots[i].Style = styles[i];
         if (any && !GeminiClient.HasKey && useLlm && !warnedNoKey)
         {
             warnedNoKey = true;
@@ -222,8 +255,8 @@ public sealed class LlmPlayers : MonoBehaviour
         switch (step)
         {
             case MatchTimeline.Step.GetReady:
-                getReadyLeft = getReadyCalls;
-                MarkRandomBots(getReadyCalls, PriorityNormal, "the match just started and everyone saw their role");
+                getReadyLeft = UnityEngine.Random.Range(0, maxGetReadyCalls + 1);
+                MarkRandomBots(getReadyLeft, PriorityNormal, "the first day just started");
                 lastActivityAt = Time.time;
                 break;
             case MatchTimeline.Step.ChooseTarget:
@@ -240,10 +273,11 @@ public sealed class LlmPlayers : MonoBehaviour
                 break;
             case MatchTimeline.Step.TalkAndVote:
                 lastCallDone = false;
+                othersSkippedCalled = false;
                 reserveFrom = -1f;
                 lastActivityAt = Time.time;
                 // A couple of bots open the day; the others join through the chat (all at once sounded scripted).
-                MarkRandomBots(DayOpeners, PriorityNormal, "the day just started: react to the morning's news if you want");
+                MarkRandomBots(UnityEngine.Random.Range(MinDayOpeners, MaxDayOpeners + 1), PriorityNormal, "the day just started: react to the morning's news if you want");
                 break;
         }
     }
@@ -332,6 +366,11 @@ public sealed class LlmPlayers : MonoBehaviour
     {
         if (priority < bot.Priority)
             return;
+        if (bot.Priority == PriorityNone)
+        {
+            bot.TriggeredAt = Time.time;
+            bot.Retries = 0;
+        }
         bot.Priority = priority;
         bot.Trigger = trigger;
     }
@@ -356,9 +395,11 @@ public sealed class LlmPlayers : MonoBehaviour
         if (bots == null || !(timeline.CurrentStep is MatchTimeline.Step.TalkAndVote or MatchTimeline.Step.GetReady))
             return;
         int author = SlotOfAuthor(message.SenderId);
+        bool fromBot = IsBot(author);
         bool anyMentioned = false;
         foreach (Bot bot in bots)
-            if (bot != null && bot.Slot != author && IsIn(bot.Slot) && Mentions(message.Text, bot.Slot))
+            if (bot != null && bot.Slot != author && IsIn(bot.Slot) && Mentions(message.Text, bot.Slot)
+                && (!fromBot || UnityEngine.Random.value < BotMentionChance))
             {
                 Mark(bot, PriorityMentioned, $"{BotBrain.Who(Context(bot, light: true), author)} mentioned you in the chat");
                 anyMentioned = true;
@@ -370,7 +411,9 @@ public sealed class LlmPlayers : MonoBehaviour
         foreach (Bot bot in bots)
             if (bot != null && bot.Slot != author && IsIn(bot.Slot) && bot.Priority < PriorityMentioned)
                 others.Add(bot);
-        if (others.Count > 0 && (!anyMentioned || UnityEngine.Random.value < 0.5f))
+        // A bot's message draws another bot in less often than a person's: two bots answering each other
+        // used up the shared quota and left none for the people.
+        if (others.Count > 0 && UnityEngine.Random.value < (fromBot ? BotReplyChance : 1f) * (anyMentioned ? 0.5f : 1f))
             Mark(others[UnityEngine.Random.Range(0, others.Count)], PriorityNormal, "a new chat message arrived");
     }
 
@@ -396,6 +439,27 @@ public sealed class LlmPlayers : MonoBehaviour
                 if (bot != null && IsIn(bot.Slot) && layout.VoteOf(bot.Slot) < 0 && !layout.HasSkipped(bot.Slot))
                     Mark(bot, PriorityLastCall, $"the vote ends in about {lastCallSeconds:0} s: vote for someone or press Skip now");
         }
+        // Every person still in pressed Skip and only bots hold the day open: they are asked at once, like a
+        // player who sees everyone waiting on them (asked again only after the situation changes).
+        if (voting)
+        {
+            bool peopleSkipped = true, botsHolding = false;
+            for (int i = 0; i < Match.Count; i++)
+            {
+                if (!IsIn(i) || layout.HasSkipped(i))
+                    continue;
+                if (IsBot(i))
+                    botsHolding = true;
+                else
+                    peopleSkipped = false;
+            }
+            bool waiting = peopleSkipped && botsHolding;
+            if (waiting && !othersSkippedCalled)
+                foreach (Bot bot in bots)
+                    if (bot != null && IsIn(bot.Slot) && !layout.HasSkipped(bot.Slot))
+                        Mark(bot, PriorityLastCall, "everyone else pressed Skip and is waiting for you: press Skip too to end the day now, or say why you will not");
+            othersSkippedCalled = waiting;
+        }
         if (voting && now - lastActivityAt > silenceSeconds)
         {
             lastActivityAt = now;
@@ -406,7 +470,8 @@ public sealed class LlmPlayers : MonoBehaviour
             if (quiet != null)
                 Mark(quiet, PriorityNormal, "the chat has been quiet for a while");
         }
-        if (dayCallInFlight || now - lastDayCallAt < CallGap || !GeminiClient.HasQuota)
+        if (dayCalls.Count >= MaxDayCalls || dayCalls.Count > 0 && now - dayCalls[0] < StallSeconds
+            || now - lastDayCallAt < CallGap || !GeminiClient.HasQuota)
             return;
 
         if (!voting && getReadyLeft <= 0)
@@ -450,58 +515,96 @@ public sealed class LlmPlayers : MonoBehaviour
         int match = matchNumber, round = timeline.Round;
         MatchTimeline.Step step = timeline.CurrentStep;
         string trigger = bot.Trigger;
+        int priority = bot.Priority;
+        float seenAt = bot.TriggeredAt;
         bot.Priority = PriorityNone;
         bot.Busy = true;
-        dayCallInFlight = true;
-        lastDayCallAt = bot.LastCall = Time.time;
+        float started = lastDayCallAt = bot.LastCall = Time.time;
+        dayCalls.Add(started);
         try
         {
             BotContext ctx = Context(bot);
             ctx.Trigger = trigger;
+            ctx.Mood = Moods[UnityEngine.Random.Range(0, Moods.Length)];
             float deadline = Time.realtimeSinceStartup + Mathf.Min(10f, timeline.SecondsLeft);
             BotReply reply = await GeminiClient.Generate(BotBrain.SystemPrompt(ctx), BotBrain.DayPrompt(ctx, getReady),
                 BotBrain.DayTools(ctx, getReady), deadline);
             if (this == null)
                 return;
-            dayCallInFlight = false;
+            dayCalls.Remove(started);
             bot.LastCall = Time.time;
             if (matchNumber != match || timeline.Round != round || timeline.CurrentStep != step || !IsIn(bot.Slot))
             {
                 bot.Busy = false;
                 return;
             }
+            if (!reply.Ok && bot.Retries < MaxRetries && bot.Priority == PriorityNone)
+            {
+                // Keep the turn: the same trigger, seen at the same moment, asked again shortly.
+                Log(bot, getReady ? "get ready" : $"day {round}", reply, "failed, asks again", null);
+                bot.Retries++;
+                bot.Priority = priority;
+                bot.Trigger = trigger;
+                bot.TriggeredAt = seenAt;
+                bot.LastCall = Time.time - botCooldown + RetryDelay;
+                bot.Busy = false;
+                if (getReady)
+                    getReadyLeft++;
+                return;
+            }
             BotDayDecision decision = BotBrain.ParseDay(ctx, reply.Calls, getReady);
             if (!string.IsNullOrWhiteSpace(decision.Note))
                 bot.Note = decision.Note;
             Log(bot, getReady ? "get ready" : $"day {round}", reply, Describe(ctx, decision), decision.Note);
-            Act(bot, decision, match, round);
+            Act(bot, decision, match, round, seenAt);
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            dayCallInFlight = false;
+            dayCalls.Remove(started);
             bot.Busy = false;
             Debug.LogException(e, this);
         }
     }
 
-    // Posts the reply after a human typing time, then (or after a short pause) votes.
-    private void Act(Bot bot, BotDayDecision decision, int match, int round)
+    // Posts the reply after a human reading and typing time, then (or after a short pause) votes. Like a person,
+    // the bot starts reading when the trigger came (`seenAt`), so the wait for the answer counts toward it.
+    private void Act(Bot bot, BotDayDecision decision, int match, int round, float seenAt)
     {
         float now = Time.time;
+        float earliest = now + UnityEngine.Random.Range(MinPostDelay, MaxPostDelay);
         float reaction = UnityEngine.Random.Range(ReactionMin, ReactionMax);
         float postAt = now;
         if (!decision.Silent)
         {
-            postAt = now + reaction + Mathf.Min(MaxTyping, decision.Chat.Length / CharsPerSecond);
-            string text = decision.Chat;
+            string fix = null;
+            string text = bot.Style != null ? bot.Style.Apply(decision.Chat, Turkish, out fix) : decision.Chat;
+            // Keyed as the chat will hold it (ChatRules trims and flattens line breaks).
+            bot.Sent[ChatRules.TryNormalize(text, out string sent) ? sent : text] = decision.Chat;
+            if (fix != null)
+                bot.Sent[fix] = null;
+#if UNITY_EDITOR
+            if (text != decision.Chat || fix != null)
+                Debug.Log($"[Bots] {layout.SlotColor(bot.Slot)} types it as '{bot.Style.Name}': \"{text}\"" + (fix != null ? $", then \"{fix}\"" : ""), this);
+#endif
+            postAt = Mathf.Max(earliest, seenAt + reaction + Mathf.Min(MaxTyping, text.Length / CharsPerSecond));
             Schedule(postAt, match, () =>
             {
                 if (timeline.Round == round && timeline.CurrentStep is MatchTimeline.Step.TalkAndVote or MatchTimeline.Step.GetReady)
                     Post(bot.Slot, text);
             });
+            // A noticed slip, corrected like people do: "*word" a moment later.
+            if (fix != null)
+            {
+                postAt += UnityEngine.Random.Range(1.2f, 2.8f);
+                Schedule(postAt, match, () =>
+                {
+                    if (timeline.Round == round && timeline.CurrentStep is MatchTimeline.Step.TalkAndVote or MatchTimeline.Step.GetReady)
+                        Post(bot.Slot, fix);
+                });
+            }
         }
         bool votes = decision.Vote >= 0 || decision.Skip || decision.Withdraw;
-        float voteAt = decision.Silent ? now + reaction : postAt + UnityEngine.Random.Range(0.4f, 1.5f);
+        float voteAt = decision.Silent ? Mathf.Max(earliest, seenAt + reaction) : postAt + UnityEngine.Random.Range(0.4f, 1.5f);
         if (votes)
             Schedule(voteAt, match, () =>
             {
@@ -548,6 +651,7 @@ public sealed class LlmPlayers : MonoBehaviour
             Round = timeline.Round,
             SecondsLeft = timeline.SecondsLeft,
             Note = bot.Note,
+            Style = bot.Style?.Prompt,
         };
         for (int i = 0; i < Match.Count; i++)
             ctx.Seats.Add(new BotSeat(i, layout.SlotName(i), layout.SlotColor(i), IsIn(i)));
@@ -557,7 +661,17 @@ public sealed class LlmPlayers : MonoBehaviour
         ctx.PublicLog = publicLog;
         var lines = new List<BotChatLine>();
         foreach (ChatMessage message in liveChat != null ? liveChat.Messages : chat.Messages)
-            lines.Add(new BotChatLine(SlotOfAuthor(message.SenderId), message.Text));
+        {
+            int author = SlotOfAuthor(message.SenderId);
+            string text = message.Text;
+            if (author == bot.Slot && bot.Sent.TryGetValue(text, out string meant))
+            {
+                if (meant == null)
+                    continue;
+                text = meant;
+            }
+            lines.Add(new BotChatLine(author, text));
+        }
         ctx.Chat = lines;
         if (layout.Voting)
         {
@@ -645,8 +759,17 @@ public sealed class LlmPlayers : MonoBehaviour
             text.Append(" At your igloo: " + string.Join("; ", visits) + ".");
         if (o.Healed)
             text.Append(" You were knocked out but a Doctor healed you.");
+        // The nightly meal, said outright: without it bots took the fish they ate for a theft.
+        text.Append(o.Meal switch
+        {
+            Meal.Fresh => " You ate your fresh catch at the hole.",
+            Meal.Home => " You ate 1 fish from home, as every night.",
+            Meal.PoisonedHome => " You ate 1 fish from home and it was poisoned.",
+            Meal.Hungry => " You had no fish to eat.",
+            _ => "",
+        });
         if (o.KnockedOut == OutCause.None)
-            text.Append($" You have {o.FishAfter} fish now.");
+            text.Append($" Fish at home: {o.FishBefore} before the night, {o.FishAfter} now.");
         return text.ToString();
     }
 
@@ -706,7 +829,7 @@ public sealed class LlmPlayers : MonoBehaviour
         var text = new StringBuilder($"Day {timeline.Round} vote: ");
         for (int i = 0; i < counts.Length; i++)
             if (counts[i] > 0)
-                text.Append($"{BotBrain.ColorKey(layout.SlotColor(i))} {counts[i]}, ");
+                text.Append($"{BotBrain.ColorText(ctx, layout.SlotColor(i))} {counts[i]}, ");
         text.Append($"Skip pressed {skips}");
         if (voted >= 0)
             text.Append($"; {BotBrain.Who(ctx, voted)} was voted out" + (shown is RoleReveal r && !r.Hidden
@@ -744,7 +867,7 @@ public sealed class LlmPlayers : MonoBehaviour
         string who = $"{layout.SlotColor(bot.Slot)} ({Match[bot.Slot].Role})";
         string calls = reply.Calls.Count == 0 ? "none" : string.Join(", ", reply.Calls);
         Debug.Log($"[Bots] {who} {phase}: {result}. {(reply.Ok ? "" : $"Failed: {reply.Error}. ")}"
-            + $"{reply.Model} {reply.Seconds:0.0} s, {GeminiClient.SentLastMinute}/{GeminiClient.RequestsPerMinute} in the last minute. Calls: {calls}"
+            + $"{reply.Trail} {reply.Seconds:0.0} s, {GeminiClient.SentLastMinute}/{GeminiClient.RequestsPerMinute} in the last minute. Calls: {calls}"
             + (string.IsNullOrWhiteSpace(note) ? "" : $". Note: {note}"), this);
 #endif
     }

@@ -48,12 +48,14 @@ public sealed class BotContext
     public IReadOnlyList<string> PublicLog;
     public IReadOnlyList<BotChatLine> Chat;
     public string Note;
+    public string Style;                // the bot's typing habit (BotStyle.Prompt), the same all match
     // Day only: the bot's own vote (-1 none), whether it pressed Skip, counts over each igloo and Skip.
     public int Vote = -1;
     public bool Skipped;
     public int[] VoteCounts;
     public int SkipCount;
     public string Trigger;
+    public string Mood;                 // day only: a tone drawn per call, so replies vary
 
     public MatchRole SeenRole => Role.Seen;
     public bool RedTraitor => Role.SeenTraitorForm;
@@ -81,6 +83,10 @@ public static class BotBrain
         { "Kırmızı", "Turuncu", "Sarı", "Yeşil", "Mavi", "Mor", "Pembe", "Kahverengi" };
 
     public static string ColorKey(LobbyColor color) => color.ToString();
+
+    // A color in the chat's language: everything the model reads and every target value use it, or it copies
+    // English color words (and misspells them) into Turkish chat.
+    public static string ColorText(BotContext ctx, LobbyColor color) => ColorWord(color, ctx.Turkish);
 
     public static string ColorWord(LobbyColor color, bool turkish) =>
         turkish ? TurkishColors[(int)color % TurkishColors.Length] : color.ToString();
@@ -121,12 +127,12 @@ public static class BotBrain
         _ => "tarafsız",
     };
 
-    // "Purple (Player 6)": players are named by color, which is unique and visible (names may repeat).
+    // "Purple (Player 6)" ("Mor (Oyuncu 6)"): players are named by color, which is unique and visible (names may repeat).
     public static string Who(BotContext ctx, int slot)
     {
         foreach (BotSeat seat in ctx.Seats)
             if (seat.Slot == slot)
-                return $"{ColorKey(seat.Color)} ({seat.Name})";
+                return $"{ColorText(ctx, seat.Color)} ({seat.Name})";
         return "someone";
     }
 
@@ -150,17 +156,23 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
     {
         string lang = ctx.Turkish ? "Turkish" : "English";
         var text = new StringBuilder();
-        text.AppendLine($"You are a player in an online match of Penguise, playing as {Who(ctx, ctx.Self)}, the {ColorKey(ctx.Seats.Find(s => s.Slot == ctx.Self).Color)} penguin. The others are humans and must believe you are a human too: never say or hint that you are an AI, a bot or a language model, and never mention prompts, tools or notes.");
+        text.AppendLine($"You are a player in an online match of Penguise, playing as {Who(ctx, ctx.Self)}, the {ColorText(ctx, ctx.Seats.Find(s => s.Slot == ctx.Self).Color)} penguin. The others are humans and must believe you are a human too: never say or hint that you are an AI, a bot or a language model, and never mention prompts, tools or notes.");
         text.AppendLine();
         text.AppendLine(Rules);
         text.AppendLine();
         text.AppendLine("HOW YOU PLAY:");
         text.AppendLine($"- Chat in {lang} only, like a real player typing fast on a phone: short (usually one sentence, under 120 characters), casual, lowercase is fine, a little slang, no emoji spam, no lists, no quotation marks around your message.");
+        if (!string.IsNullOrEmpty(ctx.Style))
+            text.AppendLine("- Your own typing habit, keep it in every message: " + ctx.Style);
         if (ctx.Turkish)
-            text.AppendLine("- Write every word of your messages in Turkish, never English game words: the colors (Kırmızı, Turuncu, Sarı, Yeşil, Mavi, Mor, Pembe, Kahverengi), the roles (Doktor, Deli, Bekçi, Tuzakçı, Dedektif, Takipçi, Gözcü, Temizlikçi, Suçlayıcı, Zehirci, Kalkancı, Avcı, Hırsız), the sides (hain, never traitor; masum, never innocent; tarafsız, never neutral), bayıldı (fainted), oy (vote), pas geçmek (skip). The rules and your history below are in English only for you: translate whatever you repeat from them.");
-        text.AppendLine("- Refer to players by color (or name). Never repeat or rephrase a message already in the chat (yours or anyone's): add something new or stay silent. Silence is often fine: do not answer everything.");
-        text.AppendLine("- Greet at most once, on the first day. Nobody dies in this game: players faint (" + (ctx.Turkish ? "say 'bayıldı', never 'öldü'" : "say 'fainted', never 'died'") + ").");
-        text.AppendLine("- Play to win for your side. Innocents share useful findings and push suspects. Traitors and the Hunter lie, claim a believable innocent role, keep their story consistent and steer the vote away from themselves. Neutrals (Shieldbearer, Thief) just need to stay in.");
+            text.AppendLine("- Write every word of your messages in Turkish, never English game words: the colors (Kırmızı, Turuncu, Sarı, Yeşil, Mavi, Mor, Pembe, Kahverengi), the roles (Doktor, Deli, Bekçi, Tuzakçı, Dedektif, Takipçi, Gözcü, Temizlikçi, Suçlayıcı, Zehirci, Kalkancı, Avcı, Hırsız), the sides (hain, never traitor; masum, never innocent; tarafsız, never neutral), bayıldı (fainted), oy (vote). The Skip key is labeled 'Atla' in the game: players say atla, atlayalım, pas, pas geç, geç or skip for pressing Skip (voting nobody out), not for jumping; say it the same ways. The rules and your history below are in English only for you: translate whatever you repeat from them.");
+        text.AppendLine("- Spell colors and names exactly as in the PLAYERS list; never copy a misspelling from the chat, yours included.");
+        text.AppendLine("- Refer to players by their nickname or their color, whichever the chat uses for them (a nickname is the name chosen in the lobby, e.g. 'ahmet'). Never use default names like 'Player 3' or 'Oyuncu 3': say the color instead. When two players share a name, use the color.");
+        text.AppendLine("- Never repeat or rephrase a message already in the chat (yours or anyone's): add something new or stay silent. Silence is often fine: do not answer everything.");
+        text.AppendLine("- Never greet (no hi, hello, selam, merhaba, 'good luck everyone'): real players jump straight in with a comment, a question or a joke. Nobody dies in this game: players faint (" + (ctx.Turkish ? "say 'bayıldı', never 'öldü'" : "say 'fainted', never 'died'") + ").");
+        text.AppendLine("- Play to win for your side. Keep your role secret by default: whoever claims a role becomes a target at night. Share suspicions and what you noticed without naming your role. Reveal it only when it really pays off (you are about to be voted out, or a finding of yours can get a traitor voted out), and even then hint first (\"i know something about " + ColorText(ctx, LobbyColor.Purple).ToLowerInvariant() + "\"). A Doctor or a Shieldbearer almost never reveals. Never reveal on the first day.");
+        text.AppendLine("- Traitors and the Hunter lie: if pushed, claim a believable innocent role, keep the story consistent and steer the vote away from themselves. Neutrals (Shieldbearer, Thief) just need to stay in.");
+        text.AppendLine("- Your fish count drops by 1 every night you do not catch one, because you eat: that is normal, not a theft. Only a theft you saw at your igloo is a theft.");
         text.AppendLine("- Use the 'note' argument to remember your plan and the story you told (it is private and given back to you next time).");
         return text.ToString();
     }
@@ -175,7 +187,7 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         text.AppendLine($"Fish at home: {ctx.Fish}/3." + (ctx.SeenRole == MatchRole.Shieldbearer ? $" Shields left: {ctx.ShieldsLeft}." : ""));
         text.AppendLine("PLAYERS:");
         foreach (BotSeat seat in ctx.Seats)
-            text.AppendLine($"- {ColorKey(seat.Color)}{(ctx.Turkish ? $" / {ColorWord(seat.Color, true)}" : "")}: {seat.Name}"
+            text.AppendLine($"- {ColorText(ctx, seat.Color)}: {seat.Name}"
                 + (seat.Slot == ctx.Self ? " (you)" : "") + (seat.In ? "" : " - OUT"));
         text.AppendLine("PUBLIC EVENTS:");
         if (ctx.PublicLog == null || ctx.PublicLog.Count == 0)
@@ -234,7 +246,7 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         }
         var values = new JArray();
         foreach (int slot in order)
-            values.Add(ColorKey(ctx.Seats.Find(s => s.Slot == slot).Color));
+            values.Add(ColorText(ctx, ctx.Seats.Find(s => s.Slot == slot).Color));
         return new JObject { ["type"] = "string", ["enum"] = values, ["description"] = description };
     }
 
@@ -330,8 +342,9 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         if (string.IsNullOrEmpty(color))
             return false;
         foreach (BotSeat seat in ctx.Seats)
-            if (seat.In && seat.Slot != ctx.Self && string.Equals(ColorKey(seat.Color), color.Trim(),
-                    System.StringComparison.OrdinalIgnoreCase))
+            if (seat.In && seat.Slot != ctx.Self && (string.Equals(ColorText(ctx, seat.Color), color.Trim(),
+                    System.StringComparison.OrdinalIgnoreCase) || string.Equals(ColorKey(seat.Color), color.Trim(),
+                    System.StringComparison.OrdinalIgnoreCase)))
             {
                 slot = seat.Slot;
                 return true;
@@ -348,7 +361,7 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         if (getReady)
         {
             text.AppendLine($"NOW: the first day, everyone just learned their role. Short chat only, no vote; night falls in {ctx.SecondsLeft:0} s.");
-            text.AppendLine("Either say something short and natural (or nothing at all), with send_chat, or call stay_silent.");
+            text.AppendLine("Most players say nothing yet. If you talk, keep it short, do not greet and do not reveal or hint at your role; otherwise call stay_silent.");
         }
         else
         {
@@ -356,29 +369,44 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
             var votes = new StringBuilder();
             foreach (BotSeat seat in ctx.Seats)
                 if (seat.In && ctx.VoteCounts != null && seat.Slot < ctx.VoteCounts.Length && ctx.VoteCounts[seat.Slot] > 0)
-                    votes.Append($"{ColorKey(seat.Color)} {ctx.VoteCounts[seat.Slot]}, ");
+                    votes.Append($"{ColorText(ctx, seat.Color)} {ctx.VoteCounts[seat.Slot]}, ");
             text.AppendLine($"Votes so far (count per igloo, voters are not shown): {(votes.Length > 0 ? votes.ToString() : "none, ")}Skip pressed {ctx.SkipCount}.");
             text.AppendLine("Your vote: " + (ctx.Vote >= 0 ? Who(ctx, ctx.Vote) : ctx.Skipped ? "Skip" : "none yet (counts as Skip)"));
+            int stillIn = ctx.Seats.FindAll(seat => seat.In).Count;
+            text.AppendLine($"Skip pressed by {ctx.SkipCount} of the {stillIn} players still in" + (ctx.Skipped ? " (you included)." : "."));
+            if (!ctx.Skipped && ctx.SkipCount == stillIn - 1)
+                text.AppendLine("Everyone else pressed Skip: if you press it too, the day ends at once and night falls.");
             text.AppendLine("You may call send_chat and a vote tool together, or stay_silent. Vote when you are fairly sure, or near the end.");
+            text.AppendLine("If your message says to skip, or to vote someone out, set my_vote in send_chat to match: people do what they say.");
         }
+        if (!string.IsNullOrEmpty(ctx.Mood))
+            text.AppendLine("Your mood right now (only the tone, if you talk): " + ctx.Mood + ".");
         if (!string.IsNullOrEmpty(ctx.Trigger))
             text.AppendLine("Why you are asked now: " + ctx.Trigger);
         return text.ToString();
     }
 
+    private const string KeepVote = "keep", SkipVote = "skip", WithdrawVote = "withdraw";
+
     public static JArray DayTools(BotContext ctx, bool getReady)
     {
+        var chat = new JObject
+        {
+            ["text"] = new JObject { ["type"] = "string", ["description"] = $"The message, at most {ChatRules.MaxLength} characters." },
+        };
+        List<int> targets = Targets(ctx);
+        if (!getReady)
+            chat["my_vote"] = MyVoteSchema(ctx, targets);
         var tools = new JArray
         {
-            Tool("send_chat", "Post one chat message.", new JObject
-            {
-                ["text"] = new JObject { ["type"] = "string", ["description"] = $"The message, at most {ChatRules.MaxLength} characters." },
-            }, "text"),
+            // While voting the message carries the bot's vote too (required): models wrote "let's skip" and never
+            // called skip_vote; a field they must fill is never forgotten.
+            getReady ? Tool("send_chat", "Post one chat message.", chat, "text")
+                : Tool("send_chat", "Post one chat message, and say what you do with your vote at the same time.", chat, "text", "my_vote"),
             Tool("stay_silent", "Say nothing right now."),
         };
         if (getReady)
             return tools;
-        List<int> targets = Targets(ctx);
         if (targets.Count > 0)
             tools.Add(Tool("vote", "Vote to send this player into the ice hole (moves your vote if you already voted).",
                 new JObject { ["target"] = TargetSchema(ctx, targets, "The player's color.") }, "target"));
@@ -387,6 +415,26 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         if (ctx.Vote >= 0 || ctx.Skipped)
             tools.Add(Tool("withdraw_vote", "Take back your vote or your Skip."));
         return tools;
+    }
+
+    // "keep" first (the usual answer), then Skip/withdraw when they apply, then the players' colors (shuffled).
+    private static JObject MyVoteSchema(BotContext ctx, List<int> targets)
+    {
+        var values = new JArray { KeepVote };
+        if (!ctx.Skipped)
+            values.Add(SkipVote);
+        if (ctx.Vote >= 0 || ctx.Skipped)
+            values.Add(WithdrawVote);
+        foreach (JToken color in (JArray)TargetSchema(ctx, targets, "")["enum"])
+            values.Add(color);
+        return new JObject
+        {
+            ["type"] = "string",
+            ["enum"] = values,
+            ["description"] = "What you do with your vote now: 'keep' leaves it as it is (the usual answer); 'skip' presses Skip; "
+                + "'withdraw' takes back your vote or Skip; a color votes that player out. If your message says to skip "
+                + "or to vote someone out, this must match it.",
+        };
     }
 
     public static BotDayDecision ParseDay(BotContext ctx, IReadOnlyList<BotToolCall> calls, bool getReady)
@@ -403,6 +451,14 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
                         raw = raw.Substring(0, ChatRules.MaxLength);
                     if (decision.Chat == null && ChatRules.TryNormalize(raw, out string text))
                         decision.Chat = text.Trim('"');
+                    string myVote = getReady ? null : call.Text("my_vote")?.Trim();
+                    if (string.Equals(myVote, SkipVote, System.StringComparison.OrdinalIgnoreCase))
+                        (decision.Vote, decision.Skip, decision.Withdraw) = (-1, true, false);
+                    else if (string.Equals(myVote, WithdrawVote, System.StringComparison.OrdinalIgnoreCase))
+                        (decision.Vote, decision.Skip, decision.Withdraw) = (-1, false, true);
+                    else if (!string.IsNullOrEmpty(myVote) && !string.Equals(myVote, KeepVote, System.StringComparison.OrdinalIgnoreCase)
+                        && TryTarget(ctx, myVote, out int chosen))
+                        (decision.Vote, decision.Skip, decision.Withdraw) = (chosen, false, false);
                     break;
                 case "vote" when !getReady && TryTarget(ctx, call.Text("target"), out int target):
                     (decision.Vote, decision.Skip, decision.Withdraw) = (target, false, false);
