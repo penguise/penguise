@@ -583,6 +583,19 @@ public sealed class GameLayout : MonoBehaviour
         return layoutCamera.WorldToScreenPoint(world);
     }
 
+    // Screen point under igloo `slot`: the lowest point of its outline, below the dome's centre. Null without a layout.
+    public Vector2? IglooScreenBottom(int slot)
+    {
+        if (layoutCamera == null || generated == null || iglooPositions == null || iglooOutline == null
+            || slot < 0 || slot >= iglooPositions.Length)
+            return null;
+        float bottom = float.MaxValue;
+        foreach (Vector2 point in iglooOutline)
+            bottom = Mathf.Min(bottom, point.y);
+        Vector3 world = generated.TransformPoint(iglooPositions[slot] + new Vector2(domeCenter.x, bottom));
+        return layoutCamera.WorldToScreenPoint(world);
+    }
+
     // Screen point beside igloo `slot` at mid-dome height, on the side facing the middle of the ring
     // (`onLeft`: the point is the igloo's left edge, so things placed there go to its left). Null without a layout.
     public Vector2? IglooScreenSide(int slot, out bool onLeft)

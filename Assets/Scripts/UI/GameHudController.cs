@@ -292,10 +292,14 @@ public sealed class GameHudController : MonoBehaviour
             shownActRole = current;
             actRole.SetBinding(nameof(Button.text), new LocalizedString(TableName, "hud.act." + MatchRoles.Key(current)));
         }
+        // Over the igloo; below it when the screen has no room above (the top igloo), always inside the screen.
         Vector2 point = RuntimePanelUtils.ScreenToPanel(actMenu.panel,
             new Vector2(top.Value.x, Screen.height - top.Value.y));
-        actMenu.style.left = point.x;
-        actMenu.style.top = point.y - 6f;
+        Vector2 size = actMenu.layout.size;
+        float y = point.y - MenuGap - size.y;
+        if (y < ScreenMargin && layout.IglooScreenBottom(target) is Vector2 bottom)
+            y = RuntimePanelUtils.ScreenToPanel(actMenu.panel, new Vector2(bottom.x, Screen.height - bottom.y)).y + MenuGap;
+        PlaceInside(actMenu, point.x - size.x * 0.5f, y);
         bool picked = layout.ChosenTarget == target;
         actRole.EnableInClassList("pg-key-primary", picked && !layout.ChosenKnockOut);
         actKnock.EnableInClassList("pg-key-primary", picked && layout.ChosenKnockOut);
@@ -329,9 +333,25 @@ public sealed class GameHudController : MonoBehaviour
             tint.Forget(detect);
         }
         Vector2 point = RuntimePanelUtils.ScreenToPanel(detect.panel, new Vector2(side.Value.x, Screen.height - side.Value.y));
-        detect.style.left = point.x + (onLeft ? -8f : 8f);
-        detect.style.top = point.y;
-        detect.style.translate = new Translate(Length.Percent(onLeft ? -100f : 0f), Length.Percent(-50f));
+        Vector2 size = detect.layout.size;
+        PlaceInside(detect, onLeft ? point.x - 8f - size.x : point.x + 8f, point.y - size.y * 0.5f);
+    }
+
+    private const float MenuGap = 6f, ScreenMargin = 8f;
+
+    // Puts a floating box (left/top: its top-left corner in panel units) where asked, moved back inside the
+    // screen if it would stick out. Its size is known only after a layout pass: until then it stays invisible,
+    // so it never shows for a frame off the screen.
+    private static void PlaceInside(VisualElement element, float left, float top)
+    {
+        Vector2 size = element.layout.size;
+        bool measured = size.x > 0f && size.y > 0f && !float.IsNaN(size.x) && !float.IsNaN(size.y);
+        element.style.visibility = measured ? Visibility.Visible : Visibility.Hidden;
+        if (!measured)
+            return;
+        Rect screen = element.panel.visualTree.layout;
+        element.style.left = Mathf.Clamp(left, ScreenMargin, Mathf.Max(ScreenMargin, screen.width - size.x - ScreenMargin));
+        element.style.top = Mathf.Clamp(top, ScreenMargin, Mathf.Max(ScreenMargin, screen.height - size.y - ScreenMargin));
     }
 
     private void OnActRole() => PickWay(false);
