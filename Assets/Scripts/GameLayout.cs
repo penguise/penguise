@@ -1685,6 +1685,21 @@ public sealed class GameLayout : MonoBehaviour
 
     private LobbyProfiles observedProfiles;
     private bool rosterDirty;
+    // What the layout drew from the roster (count, order, ids, names, colors). A roster message with the same
+    // content (the host re-sends the locked roster when a player leaves mid-match) must not rebuild: a rebuild
+    // resets every penguin, so knocked-out or voted-out players would stand up again.
+    private string drawnRoster;
+
+    private static string RosterSignature(LobbyProfiles profiles)
+    {
+        if (profiles == null)
+            return null;
+        var text = new System.Text.StringBuilder();
+        foreach (var player in profiles.Roster.Players)
+            text.Append(player.ClientId).Append('\u001f').Append(player.Name).Append('\u001f')
+                .Append((int)player.Color).Append('\u001e');
+        return text.ToString();
+    }
 
     private void ObserveRoster(LobbyProfiles profiles)
     {
@@ -1698,7 +1713,11 @@ public sealed class GameLayout : MonoBehaviour
         rosterDirty = true;
     }
 
-    private void MarkRosterDirty() => rosterDirty = true;
+    private void MarkRosterDirty()
+    {
+        if (RosterSignature(observedProfiles) != drawnRoster)
+            rosterDirty = true;
+    }
     // Layout settings rebuild in Update; time-of-day changes only relight, so scrubbing stays cheap.
     private void OnValidate()
     {
@@ -2155,6 +2174,7 @@ public sealed class GameLayout : MonoBehaviour
 #endif
         var session = Application.isPlaying ? RoomSessionManager.Instance : null;
         var players = session != null ? session.Profiles.Roster.Players : null;
+        drawnRoster = session != null ? RosterSignature(session.Profiles) : null;
         int count = players != null ? players.Count : Mathf.Clamp(playerCount, 4, 8);
         renderedCount = count;
         if (count < 4 || count > 8)
