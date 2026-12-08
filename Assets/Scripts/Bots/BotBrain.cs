@@ -223,6 +223,11 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
         text.AppendLine($"NOW: night {ctx.Round}, choose what you do tonight ({ctx.SecondsLeft:0} s left). Call exactly one tool.");
         if (ctx.Fish <= 1)
             text.AppendLine($"Careful: you have {ctx.Fish} fish; with 0 fish and no catch you faint from hunger.");
+        // A light nudge: in tests a red traitor never knocked anyone out and a 4-player match ran 8 rounds.
+        if (ctx.RedTraitor)
+            text.AppendLine("Strategy: traitors win only once no innocent is left, so knock-outs are how your side gets there. Knock someone out on nights it helps you (a player who suspects you, one who may have found something); other nights use your role or fish, so you do not stand out and keep fish at home.");
+        else if (ctx.SeenRole == MatchRole.Hunter)
+            text.AppendLine("Strategy: you win only as one of the last two players still in, so you must knock players out; when your fish run low, fish instead of starving.");
         return text.ToString();
     }
 
