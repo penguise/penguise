@@ -198,6 +198,7 @@ public sealed class LobbyProfiles : MonoBehaviour
         var manager = RoomSessionManager.Instance;
         if (!network.IsServer || manager == null || !manager.IsReadyToStart || !Roster.TryLock())
             return false;
+        Roster.ShuffleSeats(new System.Random());
         BroadcastSnapshot();
         return true;
     }

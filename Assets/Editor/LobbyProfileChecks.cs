@@ -24,6 +24,20 @@ public static class LobbyProfileChecks
             Check(roster.Join(id, DefaultName), "Joining must reserve a free color.");
         Check(roster.Players[0].Name == "Player 1", "Joining must assign a default name.");
         Check(roster.TryLock(), "Four participants must be able to start.");
+        var seatRandom = new System.Random(1);
+        bool reordered = false;
+        for (int tries = 0; tries < 20 && !reordered; tries++)
+        {
+            roster.ShuffleSeats(seatRandom);
+            for (int i = 0; i < 4; i++)
+                reordered |= roster.Players[i].ClientId != (ulong)i;
+        }
+        Check(reordered && roster.Players.Count == 4, "A started match shuffles the seats.");
+        roster.Unlock(_ => true);
+        for (int i = 0; i < 4; i++)
+            Check(roster.Players[i].ClientId == (ulong)i, "Unlocking restores the lobby's join order.");
+        roster.ShuffleSeats(seatRandom);
+        Check(roster.Players[0].ClientId == 0 && roster.Players[3].ClientId == 3, "An open lobby keeps its join order.");
         roster.Clear();
         roster.Join(10, DefaultName);
         roster.Join(20, DefaultName);

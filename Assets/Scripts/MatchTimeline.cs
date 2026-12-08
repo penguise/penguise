@@ -100,6 +100,7 @@ public sealed class MatchTimeline : MonoBehaviour
 
     private DealtRole[] localDeal;
     private bool localDealPending;
+    private readonly Dictionary<int, DealtRole> previousByMock = new Dictionary<int, DealtRole>();
     private readonly HashSet<int> revealedSlots = new HashSet<int>();
     private readonly List<int> pendingVoteReveals = new List<int>();
     // Morning: a fainted player's role, shown once its penguin has come out and lies down (user requirement).
@@ -439,42 +440,25 @@ public sealed class MatchTimeline : MonoBehaviour
         }
     }
 
-    // No live match: deals every slot here, with the previous deal as each slot's previous match. Waits for
-    // the layout's penguins (they may be built after this clock starts); false until it could deal.
+    // No live match: deals every slot here, with each mock player's previous role as its memory (seats are
+    // shuffled per match, GameLayout.MockPlayerAt). Waits for the layout's penguins (they may be built after
+    // this clock starts); false until it could deal.
     private bool DealLocally()
     {
         int count = layout != null ? layout.Runners.Count : 0;
         if (count < RoomSessionManager.MinPlayers || count > RoomSessionManager.MaxPlayers)
             return false;
         var previous = new DealtRole?[count];
-        for (int i = 0; localDeal != null && i < count && i < localDeal.Length; i++)
-            previous[i] = localDeal[i];
+        for (int i = 0; i < count; i++)
+            if (previousByMock.TryGetValue(layout.MockPlayerAt(i), out DealtRole before))
+                previous[i] = before;
         localDeal = RoleDeck.DealMatch(count, previous, new System.Random());
-        // Test only: the role picked in GameLayout's Test Role replaces the local slot's dealt one.
-        dealtTestRole = layout.TestRole;
-        int self = layout.LocalSlot;
-        DealtRole? test = TestRole(dealtTestRole);
-        if (test.HasValue && self >= 0 && self < count)
-            localDeal[self] = test.Value;
+        previousByMock.Clear();
+        for (int i = 0; i < count; i++)
+            previousByMock[layout.MockPlayerAt(i)] = localDeal[i];
         match = new MatchState(localDeal);
         ShowLocalFish();
         return true;
-    }
-
-    private GameLayout.TestRoleChoice dealtTestRole;
-
-    // GameLayout's Test Role as a dealt role (a Fool draws the role it believes); null for Random.
-    private DealtRole? TestRole(GameLayout.TestRoleChoice choice)
-    {
-        if (choice == GameLayout.TestRoleChoice.Random)
-            return null;
-        string name = choice.ToString();
-        bool traitor = name.StartsWith("Traitor");
-        var role = (MatchRole)Enum.Parse(typeof(MatchRole), traitor ? name.Substring("Traitor".Length) : name);
-        if (role != MatchRole.Fool)
-            return new DealtRole(role, traitor);
-        DealtRole belief = RoleDeck.FoolBeliefs[random.Next(RoleDeck.FoolBeliefs.Length)];
-        return new DealtRole(MatchRole.Fool, false, belief.Role, belief.TraitorForm);
     }
 
     [ContextMenu("Restart")]
@@ -586,13 +570,6 @@ public sealed class MatchTimeline : MonoBehaviour
         }
         if (layout == null)
             return;
-        // Test Role changed in the Inspector: a new match with it.
-        if (match != null && flow == null && layout.TestRole != dealtTestRole)
-        {
-            layout.Rebuild();
-            Restart();
-            return;
-        }
         if (localDealPending && DealLocally())
         {
             localDealPending = false;

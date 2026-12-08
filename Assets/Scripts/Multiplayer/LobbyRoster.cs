@@ -33,6 +33,10 @@ public sealed class LobbyRoster
     public const int ColorCount = 8;
     private readonly List<LobbyPlayer> players = new List<LobbyPlayer>();
     private readonly Dictionary<ulong, int> defaultNameNumbers = new Dictionary<ulong, int>();
+    // Join order (host side): the lobby lists players in it; a match shuffles the seats (ShuffleSeats) and
+    // unlocking puts the join order back.
+    private readonly Dictionary<ulong, long> joinOrder = new Dictionary<ulong, long>();
+    private long joinCount;
     public IReadOnlyList<LobbyPlayer> Players { get; }
     public bool IsLocked { get; private set; }
 
@@ -73,6 +77,7 @@ public sealed class LobbyRoster
             {
                 players.Add(new LobbyPlayer(clientId, defaultName(number), (LobbyColor)color));
                 defaultNameNumbers.Add(clientId, number);
+                joinOrder[clientId] = joinCount++;
                 return true;
             }
         return false;
@@ -85,6 +90,7 @@ public sealed class LobbyRoster
         {
             players.RemoveAll(player => player.ClientId == clientId);
             defaultNameNumbers.Remove(clientId);
+            joinOrder.Remove(clientId);
         }
     }
 
@@ -112,6 +118,19 @@ public sealed class LobbyRoster
         return true;
     }
 
+    // Host, once locked for a match: a random seat order (user requirement: players, and so their colors,
+    // land on different igloos every match). The seat is the roster index the whole match uses.
+    public void ShuffleSeats(Random random)
+    {
+        if (!IsLocked)
+            return;
+        for (int i = players.Count - 1; i > 0; i--)
+        {
+            int j = random.Next(i + 1);
+            (players[i], players[j]) = (players[j], players[i]);
+        }
+    }
+
     // Reverts a match start that never reached gameplay. Players who left while the roster was
     // frozen are removed now, freeing their colors and name slots.
     public void Unlock(Func<ulong, bool> isConnected)
@@ -122,7 +141,10 @@ public sealed class LobbyRoster
         foreach (var player in players.ToArray())
             if (!isConnected(player.ClientId))
                 Leave(player.ClientId);
+        players.Sort((a, b) => JoinIndex(a.ClientId).CompareTo(JoinIndex(b.ClientId)));
     }
+
+    private long JoinIndex(ulong clientId) => joinOrder.TryGetValue(clientId, out long index) ? index : long.MaxValue;
 
     public static bool TryNormalizeName(string value, out string normalized)
     {
@@ -159,6 +181,7 @@ public sealed class LobbyRoster
     {
         players.Clear();
         defaultNameNumbers.Clear();
+        joinOrder.Clear();
         IsLocked = false;
     }
 }

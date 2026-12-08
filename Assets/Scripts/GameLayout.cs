@@ -113,9 +113,11 @@ public sealed class GameLayout : MonoBehaviour
     public const float DizzySpeed = 0.6f;
     // Belly slide on long ways (always on in the game; the layout checks turn it off to time plain runs).
     public bool SlideOnLongRuns { get; set; } = true;
-    // Preview: the slot (1-based, 0 off) played as "us" when there is no session (Game opened directly in
-    // the Editor); with a session the local player's roster slot is used.
-    [SerializeField, Range(0, 8)] private int playAs;
+    // Preview without a session (Game opened directly in the Editor): mockSeats[slot] is the mock player
+    // ("Player n+1" in LobbyColor n) on that igloo, shuffled on every Play-mode rebuild like a live match's
+    // seats (LobbyRoster.ShuffleSeats); mock player 0 is the local player. Edit mode keeps them in order.
+    private int[] mockSeats = new int[0];
+    public int MockPlayerAt(int slot) => slot >= 0 && slot < mockSeats.Length ? mockSeats[slot] : slot;
     // A night clip: the first four are igloo cues seen from outside while the visitor is inside; the others
     // are role clips at the target igloo; Shield plays over its own igloo.
     public enum NightAction
@@ -123,16 +125,6 @@ public sealed class GameLayout : MonoBehaviour
         KnockOut, Heal, Steal, Poison, Watchman, Trapper, TrapSlip, Detective, Lookout, Tracker, TrackerLost,
         Cleaner, Framer, Shield,
     }
-    // Test only (user requirement, temporary): the local player's role in the local preview instead of the
-    // random deal (MatchTimeline puts it on the local slot after RoleDeck dealt; the deal itself is
-    // untouched). Random keeps the dealt role. Changing it in Play mode restarts the match.
-    public enum TestRoleChoice
-    {
-        Random, Doctor, Fool, Watchman, TraitorWatchman, Trapper, TraitorTrapper, Detective, TraitorDetective,
-        Tracker, TraitorTracker, Lookout, TraitorLookout, Cleaner, Framer, Poisoner, Shieldbearer, Hunter, Thief,
-    }
-    [SerializeField] private TestRoleChoice testRole;
-    public TestRoleChoice TestRole => testRole;
     // Agreed fishing odds (FishRules, tuning value).
     public const float CatchChance = FishRules.CatchChance;
     private TrackerTrail trackerTrail;
@@ -508,7 +500,7 @@ public sealed class GameLayout : MonoBehaviour
             renderer.color = mark == IglooMark.Selected ? SelectedMarkColor : SelectableMarkColor;
     }
 
-    // The local player's slot: its place in the session roster, else the Play As preview slot; -1 if none.
+    // The local player's slot: its place in the session roster, else mock player 0's seat; -1 if none.
     public int LocalSlot
     {
         get
@@ -522,7 +514,8 @@ public sealed class GameLayout : MonoBehaviour
                         return i;
                 return -1;
             }
-            return playAs >= 1 && playAs <= runners.Count ? playAs - 1 : -1;
+            int seat = System.Array.IndexOf(mockSeats, 0);
+            return seat >= 0 && seat < runners.Count ? seat : -1;
         }
     }
 
@@ -1345,7 +1338,7 @@ public sealed class GameLayout : MonoBehaviour
     private readonly List<TextMesh> nameLabels = new List<TextMesh>();
     private readonly List<LobbyColor> slotColors = new List<LobbyColor>();
 
-    // A slot's player name and outfit color as drawn (roster, else the mock "Player n" in LobbyColor order).
+    // A slot's player name and outfit color as drawn (roster, else the mock player on that seat).
     public string SlotName(int slot) => slot >= 0 && slot < nameLabels.Count && nameLabels[slot] != null
         ? nameLabels[slot].text : "Player " + (slot + 1);
     public LobbyColor SlotColor(int slot) => slot >= 0 && slot < slotColors.Count ? slotColors[slot] : (LobbyColor)0;
@@ -2166,6 +2159,15 @@ public sealed class GameLayout : MonoBehaviour
         renderedCount = count;
         if (count < 4 || count > 8)
             return;
+        mockSeats = new int[count];
+        for (int i = 0; i < count; i++)
+            mockSeats[i] = i;
+        if (players == null && Application.isPlaying)
+            for (int i = count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (mockSeats[i], mockSeats[j]) = (mockSeats[j], mockSeats[i]);
+            }
         AlignWithBackground();
         iglooOutline = IglooOutline(igloo);
         float[] angles = SlotAngles(count, IglooGapUnits, iglooOutline);
@@ -2317,8 +2319,8 @@ public sealed class GameLayout : MonoBehaviour
             // The art faces right: penguins on the right half turn left, toward the middle.
             penguin.flipX = SlotDirection(angles[i]).x > 0.001f;
 
-            // Mock layouts use the lobby's default order (first free color per join).
-            LobbyColor color = players != null ? players[i].Color : (LobbyColor)i;
+            // Mock players keep the lobby's default pairing (Player n+1 in color n), on shuffled seats.
+            LobbyColor color = players != null ? players[i].Color : (LobbyColor)mockSeats[i];
             slotColors.Add(color);
             var clothes = new GameObject("Outfit").AddComponent<SpriteRenderer>();
             clothes.transform.SetParent(penguin.transform, false);
@@ -2338,7 +2340,7 @@ public sealed class GameLayout : MonoBehaviour
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
             text.richText = false;
-            text.text = players != null ? players[i].Name : "Player " + (i + 1);
+            text.text = players != null ? players[i].Name : "Player " + (mockSeats[i] + 1);
             nameLabels.Add(text);
             var renderer = label.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = nameFont.material;

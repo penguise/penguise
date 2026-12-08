@@ -3677,8 +3677,6 @@ MonoBehaviour:
   timeOfDay: 12
   globalLight: {fileID: 1200271767}
   runIntoIgloos: 0
-  playAs: 1
-  testRole: 11
 --- !u!4 &556460177
 Transform:
   m_ObjectHideFlags: 0
