@@ -4,7 +4,8 @@ using UnityEngine.UIElements;
 
 // Match chat panel: sends through MatchChat (host-validated, relayed to every participant) and shows
 // the shared history; authors' names and colors come from the match roster. Without a live
-// connection (e.g. Game opened directly in the Editor) the panel stays read-only.
+// connection (e.g. Game opened directly in the Editor) it uses the local preview match's PreviewChat (the
+// local player and LLM players, names and colors from the layout's slots), else it stays read-only.
 [RequireComponent(typeof(PanelRenderer))]
 public sealed class ChatPanelController : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public sealed class ChatPanelController : MonoBehaviour
     private Label status;
     private string placeholderText = string.Empty;
     private MatchChat chat;
+    private PreviewChat preview;
     // The panel follows the scene's day-night light (DayNightCycle.InterfaceTint); SurfaceTint darkens
     // its surfaces only, so text keeps its color and stays readable at night.
     private VisualElement chatPanel;
@@ -79,7 +81,32 @@ public sealed class ChatPanelController : MonoBehaviour
         UpdateSendButton();
     }
 
-    private void Update() => ApplyDayNight();
+    private void Update()
+    {
+        ApplyDayNight();
+        if (chat == null && preview != PreviewChat.Active)
+            BindPreview(PreviewChat.Active);
+        if (preview != null && send != null)
+            UpdateSendButton();
+    }
+
+    private void BindPreview(PreviewChat next)
+    {
+        if (preview != null)
+        {
+            preview.MessageAdded -= OnMessageAdded;
+            preview.Cleared -= RenderHistory;
+        }
+        preview = next;
+        if (preview != null)
+        {
+            preview.MessageAdded += OnMessageAdded;
+            preview.Cleared += RenderHistory;
+        }
+        RenderHistory();
+        if (send != null)
+            UpdateSendButton();
+    }
 
     // Dims the panel's surfaces with the time of day; nothing at all in full daylight.
     private void ApplyDayNight()
@@ -97,7 +124,7 @@ public sealed class ChatPanelController : MonoBehaviour
         UpdateSendButton();
     }
 
-    private void UpdateSendButton() => send.SetEnabled(chat != null && chat.IsAvailable
+    private void UpdateSendButton() => send.SetEnabled((chat != null ? chat.IsAvailable : preview != null && preview.IsAvailable)
         && !string.IsNullOrWhiteSpace(input.value));
 
     private void OnInputKeyDown(KeyDownEvent evt)
@@ -110,9 +137,9 @@ public sealed class ChatPanelController : MonoBehaviour
 
     private void Submit()
     {
-        if (chat == null || input == null || string.IsNullOrWhiteSpace(input.value))
+        if ((chat == null && preview == null) || input == null || string.IsNullOrWhiteSpace(input.value))
             return;
-        var result = chat.Send(input.value);
+        var result = chat != null ? chat.Send(input.value) : preview.Send(input.value);
         if (result != ChatResult.Accepted)
         {
             // Keep the text so the player can fix or resend it.
@@ -135,32 +162,45 @@ public sealed class ChatPanelController : MonoBehaviour
 
     private void RenderHistory()
     {
-        if (messages == null || chat == null)
+        if (messages == null || (chat == null && preview == null))
             return;
         while (messages.contentContainer.childCount > 1)
             messages.contentContainer.RemoveAt(1);
         empty.RemoveFromClassList(HiddenClass);
-        foreach (var message in chat.Messages)
+        foreach (var message in chat != null ? chat.Messages : preview.Messages)
             AddMessage(message);
     }
 
     private void AddMessage(ChatMessage message)
     {
-        var profiles = RoomSessionManager.Instance.Profiles;
-        if (!profiles.Roster.TryGet(message.SenderId, out var author))
-            return;
+        string authorName;
+        LobbyColor authorColor;
+        bool self;
+        if (chat != null)
+        {
+            var profiles = RoomSessionManager.Instance.Profiles;
+            if (!profiles.Roster.TryGet(message.SenderId, out var author))
+                return;
+            (authorName, authorColor, self) = (author.Name, author.Color, message.SenderId == profiles.LocalClientId);
+        }
+        else
+        {
+            int slot = (int)message.SenderId;
+            (authorName, authorColor, self) = (preview.Layout.SlotName(slot), preview.Layout.SlotColor(slot),
+                slot == preview.LocalSlot);
+        }
         empty.AddToClassList(HiddenClass);
-        string color = author.Color.ToString().ToLowerInvariant();
+        string color = authorColor.ToString().ToLowerInvariant();
 
         var row = new VisualElement();
         row.AddToClassList("chat-message");
-        row.EnableInClassList("chat-message-self", message.SenderId == profiles.LocalClientId);
-        var avatar = new PenguinBadge(GameLayout.PlayerColor(author.Color));
+        row.EnableInClassList("chat-message-self", self);
+        var avatar = new PenguinBadge(GameLayout.PlayerColor(authorColor));
         avatar.AddToClassList("chat-message-avatar");
         row.Add(avatar);
         var column = new VisualElement();
         column.AddToClassList("chat-message-body");
-        var name = new Label(author.Name) { enableRichText = false };
+        var name = new Label(authorName) { enableRichText = false };
         name.AddToClassList("chat-message-author");
         name.AddToClassList("chat-tag-" + color);
         column.Add(name);
@@ -230,6 +270,12 @@ public sealed class ChatPanelController : MonoBehaviour
             chat.Cleared -= RenderHistory;
             chat.SendRejected -= ShowStatus;
             chat = null;
+        }
+        if (preview != null)
+        {
+            preview.MessageAdded -= OnMessageAdded;
+            preview.Cleared -= RenderHistory;
+            preview = null;
         }
         UnregisterInputCallbacks();
         panel.UnregisterUIReloadCallback(OnUIReload);
