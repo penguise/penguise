@@ -69,7 +69,26 @@ public static class GeminiClient
     public static bool HasKey => !string.IsNullOrEmpty(ApiKey);
     public static bool HasSessionKey => !string.IsNullOrEmpty(sessionKey);
 
-    public static void SetSessionKey(string value) => sessionKey = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    public static void SetSessionKey(string value)
+    {
+        string key = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        // Limits are per Google project: another key may come with fresh ones.
+        if (key != sessionKey)
+            blockedUntil.Clear();
+        sessionKey = key;
+    }
+
+    // Requests sent to Google (every attempt that went out, hung ones included), per model since the page
+    // opened; LlmPlayers logs a match's share at its end.
+    public static int MainRequests { get; private set; }
+    public static int FallbackRequests { get; private set; }
+
+    // A model that answered 429 with a retry delay is skipped until then (Time.realtimeSinceStartup): after
+    // the daily limit (500 a day on the free tier, ~15 h until it resets) every call asked it first for nothing.
+    private static readonly Dictionary<string, float> blockedUntil = new Dictionary<string, float>();
+
+    private static bool Blocked(string model) =>
+        blockedUntil.TryGetValue(model, out float until) && Time.realtimeSinceStartup < until;
 
     // Editor only: the .env key (the lobby's dialog starts with it filled in, masked); null in builds.
     public static string EditorKey
@@ -211,6 +230,13 @@ public static class GeminiClient
         {
             if (model == MainModel && mainLimited)
                 continue;
+            if (Blocked(model))
+            {
+                reply.Error ??= "rate limited";
+                trail.Add(Short(model) + " limited");
+                mainLimited |= model == MainModel;
+                continue;
+            }
             float left = deadline - Time.realtimeSinceStartup;
             if (left < 1f)
             {
@@ -226,6 +252,10 @@ public static class GeminiClient
             }
             reply.Model = model;
             int timeout = model == MainModel ? mainTimeout : 8;
+            if (model == MainModel)
+                MainRequests++;
+            else
+                FallbackRequests++;
             var (status, text, error) = await Post(model, body, Mathf.Clamp(Mathf.FloorToInt(left), 1, timeout));
             if (status == 200 && text != null)
             {
@@ -235,18 +265,60 @@ public static class GeminiClient
                 break;
             }
             reply.Error = status > 0 ? $"HTTP {status}" : error;
-            trail.Add(Short(model) + " " + (status > 0 ? status.ToString() : "timeout"));
+            trail.Add(Short(model) + " " + (status > 0 ? status.ToString() : "timeout") + ErrorDetail(status, text, out float retry));
+            if (status == 429 && retry > 0f)
+                blockedUntil[model] = Time.realtimeSinceStartup + retry;
             mainLimited |= model == MainModel && status == 429;
             // Quotas are per model: the fallback adds capacity. Other errors (a bad request) would repeat.
             if (status != 429 && status != 503 && status != 0)
                 break;
         }
-        reply.Trail = string.Join(", ", trail);
+        // Rough input size (about 4 characters a token), to tell a token-per-minute limit from a request limit.
+        reply.Trail = string.Join(", ", trail) + $" (~{body.Length / 4000f:0.0}k tokens in)";
         reply.Seconds = Time.realtimeSinceStartup - start;
         return reply;
     }
 
     private static string Short(string model) => model == MainModel ? "3.5" : "3.1";
+
+    // Which limit a 429 hit (the quota ids and values of its QuotaFailure, and the retry delay), or a 503's
+    // message, as " [...]"; empty when the body says nothing useful. For the logs. `retry`: the delay Google
+    // asks for, in seconds (0 when none).
+    private static string ErrorDetail(long status, string text, out float retry)
+    {
+        retry = 0f;
+        if ((status != 429 && status != 503) || string.IsNullOrEmpty(text))
+            return "";
+        try
+        {
+            var error = JObject.Parse(text)["error"];
+            if (error == null)
+                return "";
+            var parts = new List<string>();
+            if (error["details"] is JArray details)
+                foreach (JToken detail in details)
+                {
+                    if (detail["violations"] is JArray violations)
+                        foreach (JToken violation in violations)
+                            parts.Add($"{violation["quotaId"]}={violation["quotaValue"]}");
+                    if (detail["retryDelay"] != null)
+                    {
+                        string delay = detail["retryDelay"].ToString();
+                        parts.Add("retry " + delay);
+                        if (float.TryParse(delay.TrimEnd('s'), System.Globalization.NumberStyles.Float,
+                                System.Globalization.CultureInfo.InvariantCulture, out float seconds))
+                            retry = Mathf.Max(0f, seconds);
+                    }
+                }
+            if (parts.Count == 0 && error["message"] != null)
+                parts.Add(error["message"].ToString());
+            return parts.Count > 0 ? " [" + string.Join("; ", parts) + "]" : "";
+        }
+        catch (Exception)
+        {
+            return "";
+        }
+    }
 
     private static string Body(string system, string prompt, JArray tools)
     {

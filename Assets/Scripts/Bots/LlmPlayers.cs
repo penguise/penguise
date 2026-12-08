@@ -203,6 +203,8 @@ public sealed class LlmPlayers : MonoBehaviour
                 return;
         }
         RunScheduled();
+        if (timeline.Winner != MatchWinner.None)
+            LogUsage("over");
         if (!timeline.Running)
             return;
         if (timeline.CurrentStep != lastStep || timeline.Round != lastRound)
@@ -215,8 +217,32 @@ public sealed class LlmPlayers : MonoBehaviour
             ScheduleDay();
     }
 
+    // Requests to Google at the match's start (GeminiClient counts since the page opened), and whether its
+    // share was logged: at the end, or when a new match starts before the end.
+    private int mainRequestsAtStart, fallbackRequestsAtStart;
+    private bool usageLogged = true;
+
+    private void LogUsage(string when)
+    {
+        if (usageLogged)
+            return;
+        usageLogged = true;
+        int main = GeminiClient.MainRequests - mainRequestsAtStart, fallback = GeminiClient.FallbackRequests - fallbackRequestsAtStart;
+        int seats = 0;
+        if (bots != null)
+            foreach (Bot bot in bots)
+                if (bot != null)
+                    seats++;
+        Debug.Log($"[Bots] Match {when}: {main + fallback} requests to Gemini for {seats} AI players over {timeline.Round} rounds "
+            + $"({GeminiClient.MainModel} {main}, {GeminiClient.FallbackModel} {fallback}; the free tier allows 500 a day per model).", this);
+    }
+
     private void ResetMatch()
     {
+        LogUsage("left unfinished");
+        mainRequestsAtStart = GeminiClient.MainRequests;
+        fallbackRequestsAtStart = GeminiClient.FallbackRequests;
+        usageLogged = false;
         matchNumber = timeline.MatchNumber;
         bots = null;
         publicLog.Clear();
