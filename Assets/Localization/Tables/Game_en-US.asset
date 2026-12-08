@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187619
-    m_Localized: "By day everyone comes out. You have 3 minutes to talk, listen and decide."
+    m_Localized: "By day everyone comes out. You have 2 minutes to talk, listen and decide."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187620
@@ -227,11 +227,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187622
-    m_Localized: "<b>Skip:</b> Don't want anyone out? Press Skip under the clock. Not voting counts as Skip too. If everyone still in presses Skip, night falls right away."
+    m_Localized: "<b>Skip:</b> Don't want anyone out? Press Skip under the clock. Not voting counts as Skip too. If more than half of the players still in press Skip, night falls a few seconds later."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187623
-    m_Localized: "<b>Voted out:</b> A player goes only with more votes than Skip and more than anyone else. They jump into the ice hole and their role is shown at once (as a traitor role if the Framer chose them)."
+    m_Localized: "<b>Voted out:</b> A player goes only with more votes than Skip and more than anyone else. Once more than half of the players still in vote for the same player, the day ends a few seconds later. They jump into the ice hole and their role is shown at once (as a traitor role if the Framer chose them)."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187624

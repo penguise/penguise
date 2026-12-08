@@ -47,7 +47,7 @@ public sealed class MatchTimeline : MonoBehaviour
     [SerializeField, Min(1f)] private float getReadySeconds = 15f;
     [SerializeField, Min(1f)] private float chooseTargetSeconds = 15f;
     [SerializeField, Min(1f)] private float useRoleSeconds = 20f;
-    [SerializeField, Min(1f)] private float daySeconds = 180f;
+    [SerializeField, Min(1f)] private float daySeconds = 120f;
     [SerializeField, Min(0.5f)] private float duskSeconds = 5f;
     [FormerlySerializedAs("pauseSeconds"), SerializeField, Min(0.5f)] private float dawnSeconds = 3f;
     [SerializeField, Min(0.5f)] private float voteResultSeconds = 9f;
@@ -76,6 +76,14 @@ public sealed class MatchTimeline : MonoBehaviour
     // After a day ended by Skip: that round's dusk starts from the hour the day had reached.
     private int skippedDuskRound = -1;
     private float skippedDuskFrom;
+    // After a day ended early by a majority: that round's vote result starts from the hour the day had reached.
+    private int shortDayRound = -1;
+    private float shortDayFrom;
+    // A settled vote (GameLayout.DecidedVote) ends the day once it has held this long, without any countdown
+    // on screen (user-approved): a last change of mind can still break it.
+    private const float DecidedHoldSeconds = 5f;
+    private int heldDecision = GameLayout.Undecided;
+    private float heldSince;
 
     public Step CurrentStep { get; private set; } = Step.GetReady;
     // Night/day number, from 1; 0 while getting ready.
@@ -267,6 +275,8 @@ public sealed class MatchTimeline : MonoBehaviour
         running = true;
         skippedDuskRound = clock.SkippedRound;
         skippedDuskFrom = clock.SkippedFrom;
+        shortDayRound = clock.ShortDayRound;
+        shortDayFrom = clock.ShortDayFrom;
     }
 
     private void OnNightReceived(NightResult view) => pendingView = view;
@@ -484,6 +494,8 @@ public sealed class MatchTimeline : MonoBehaviour
         loadWaitFrom = Time.realtimeSinceStartup;
         wasNight = false;
         skippedDuskRound = -1;
+        shortDayRound = -1;
+        heldDecision = GameLayout.Undecided;
         MatchNumber++;
         revealedSlots.Clear();
         pendingVoteReveals.Clear();
@@ -585,7 +597,7 @@ public sealed class MatchTimeline : MonoBehaviour
             {
                 t -= daySeconds;
                 Set(Step.VoteResult, round, voteResultSeconds, t);
-                hour = Mathf.Lerp(DayTo, ResultTo, t / voteResultSeconds);
+                hour = Mathf.Lerp(round == shortDayRound ? shortDayFrom : DayTo, ResultTo, t / voteResultSeconds);
             }
         }
         if (layout == null)
@@ -595,18 +607,38 @@ public sealed class MatchTimeline : MonoBehaviour
             localDealPending = false;
             LocalRoleChanged?.Invoke();
         }
-        if (CurrentStep == Step.TalkAndVote && layout.Voting && layout.EveryoneSkipped && !LiveClient)
+        int decided = CurrentStep == Step.TalkAndVote && layout.Voting && !LiveClient
+            ? layout.DecidedVote : GameLayout.Undecided;
+        if (decided != heldDecision)
         {
-            // Everyone skipped: the vote closes in this day's round (nobody out), then the clock jumps past
-            // the rest of the day and the vote result, straight into dusk (a live host tells every client).
-            // Closed after the jump, the result went out with the next round's number and a client held it
-            // (and the end behind it) for a whole day.
-            CloseVote();
-            skippedDuskRound = Round + 1;
-            skippedDuskFrom = hour - 24f;
-            started -= SecondsLeft + voteResultSeconds;
+            heldDecision = decided;
+            heldSince = Now;
+        }
+        if (decided != GameLayout.Undecided && Now - heldSince >= DecidedHoldSeconds)
+        {
+            heldDecision = GameLayout.Undecided;
+            if (decided < 0)
+            {
+                // More than half skipped: the vote closes in this day's round (nobody out), then the clock
+                // jumps past the rest of the day and the vote result, straight into dusk (a live host tells
+                // every client). Closed after the jump, the result went out with the next round's number and a
+                // client held it (and the end behind it) for a whole day.
+                CloseVote();
+                skippedDuskRound = Round + 1;
+                skippedDuskFrom = hour - 24f;
+                started -= SecondsLeft + voteResultSeconds;
+            }
+            else
+            {
+                // More than half voted for one player: the clock jumps to the vote result, which closes the
+                // vote as the day running out would (the jump plays from the hour the day had reached).
+                shortDayRound = Round;
+                shortDayFrom = hour;
+                started -= SecondsLeft;
+            }
             if (LiveHost)
-                flow.SetClock(new MatchFlowService.ClockState(started, skippedDuskRound, skippedDuskFrom));
+                flow.SetClock(new MatchFlowService.ClockState(started, skippedDuskRound, skippedDuskFrom,
+                    shortDayRound, shortDayFrom));
             Tick();
             return;
         }

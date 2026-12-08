@@ -142,7 +142,7 @@ public static class BotBrain
 - Night: every player still in does exactly ONE thing: use its role on a target, or go fishing at the ice hole, or stay home. A player only sees its own penguin. When someone visits your igloo you do not see who, but you see what touches you (a knock-out, a heal, poison, a stolen fish, a Watchman keeping you home, a bounce off your shield); roles used outside (Trapper, Detective, Tracker, Lookout, Cleaner, Framer) only look like someone came to your door and left.
 - Nobody dies: players are knocked out (fainted). Knocked-out and voted-out players are out for good: they cannot chat or vote.
 - Morning: players knocked out at night lie at their doors and their roles are shown to everyone, unless a Cleaner hid it or a Framer disguised it as a traitor role.
-- Day (180 s): chat, then each player still in votes for a player or presses Skip. Not voting counts as Skip. A player is voted out (jumps into the ice hole) only with strictly more votes than Skip and than every other player; a tie or Skip level or ahead means nobody goes. The voted-out player's role is shown (a Framer may disguise it). If everyone presses Skip the day ends at once.
+- Day (120 s): chat, then each player still in votes for a player or presses Skip. Not voting counts as Skip. A player is voted out (jumps into the ice hole) only with strictly more votes than Skip and than every other player; a tie or Skip level or ahead means nobody goes. The voted-out player's role is shown (a Framer may disguise it). Once more than half of the players still in vote for the same player, or press Skip, the result is settled and the day ends a few seconds later.
 - Fish: everyone starts with 3 fish (max 3). Every night you eat one: using your role (or staying home, or being blocked) eats 1 from home; fishing catches with 75% chance (+1 home, you eat the fresh one), a miss eats 1 from home. No fish left and no catch = knocked out by hunger (no Doctor can heal hunger). A poisoned fish knocks out whoever eats it.
 - Night order: Shieldbearer's shield first (nobody can enter), then the Hunter, then Watchman and Trapper, then red traitors' knock-outs, then Poisoner then Thief, fishing, eating, Doctor heals, info roles, then Cleaner/Framer reveals. A Watchman's hold or a Trapper's peel stops the target's action that night (the Hunter ignores both).
 ROLES:
@@ -379,8 +379,8 @@ WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win w
             text.AppendLine("Your vote: " + (ctx.Vote >= 0 ? Who(ctx, ctx.Vote) : ctx.Skipped ? "Skip" : "none yet (counts as Skip)"));
             int stillIn = ctx.Seats.FindAll(seat => seat.In).Count;
             text.AppendLine($"Skip pressed by {ctx.SkipCount} of the {stillIn} players still in" + (ctx.Skipped ? " (you included)." : "."));
-            if (!ctx.Skipped && ctx.SkipCount == stillIn - 1)
-                text.AppendLine("Everyone else pressed Skip: if you press it too, the day ends at once and night falls.");
+            if (!ctx.Skipped && 2 * ctx.SkipCount <= stillIn && 2 * (ctx.SkipCount + 1) > stillIn)
+                text.AppendLine("If you press Skip too, more than half have skipped: the day ends in a few seconds and night falls.");
             text.AppendLine("You may call send_chat and a vote tool together, or stay_silent. Vote when you are fairly sure, or near the end.");
             text.AppendLine("If your message says to skip, or to vote someone out, set my_vote in send_chat to match: people do what they say.");
         }

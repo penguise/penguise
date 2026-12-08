@@ -479,7 +479,8 @@ public sealed class LlmPlayers : MonoBehaviour
                 else
                     peopleSkipped = false;
             }
-            bool waiting = peopleSkipped && botsHolding;
+            // Already settled by a Skip majority: the day ends without them.
+            bool waiting = peopleSkipped && botsHolding && layout.DecidedVote == GameLayout.Undecided;
             if (waiting && !othersSkippedCalled)
                 foreach (Bot bot in bots)
                     if (bot != null && IsIn(bot.Slot) && !layout.HasSkipped(bot.Slot))

@@ -801,7 +801,7 @@ public static class GameLayoutChecks
                 layout.CastVote(voter, b);
                 voters++;
             }
-        Require(voters == playersIn / 2 && layout.VoteWinner() == -1,
+        Require(voters == playersIn / 2 && layout.VoteWinner() == -1 && layout.DecidedVote == GameLayout.Undecided,
             $"{voters} votes against Skip {playersIn - voters} send nobody");
         layout.SetSkip(a, true);
         Require(layout.SkipCount == 1 && layout.VoteCount(b) == voters - 1, "Skipping takes the vote back");
@@ -812,16 +812,20 @@ public static class GameLayoutChecks
         Require(layout.SkipCount == 0, "Skip pressed again is taken back");
         layout.EndVote();
 
-        // Everyone still in pressed Skip: the day can end at once, and nobody goes.
+        // More than half of the players still in pressed Skip: settled (the day may end early), nobody goes.
+        // Half or fewer is not settled; players who did not vote do not count toward it.
         layout.BeginVote();
+        int skipped = 0;
         for (int i = 0; i < count; i++)
             if (!layout.IsOut(i))
             {
-                Require(!layout.EveryoneSkipped, "The day goes on while someone has not skipped");
+                Require(layout.DecidedVote == GameLayout.Undecided, $"{skipped} skips of {playersIn} settle nothing");
                 layout.SetSkip(i, true);
+                skipped++;
+                if (2 * skipped > playersIn)
+                    break;
             }
-        Require(layout.EveryoneSkipped && layout.SkipCount == playersIn && layout.VoteWinner() == -1,
-            "Everyone skipped: the day ends, nobody goes");
+        Require(layout.DecidedVote == -1 && layout.VoteWinner() == -1, "A Skip majority settles the day: nobody goes");
         layout.EndVote();
 
         // A clear majority over Skip and everyone else: voted out.
@@ -833,8 +837,8 @@ public static class GameLayoutChecks
                 layout.CastVote(voter, b);
                 voters++;
             }
-        Require(2 * voters > playersIn && layout.VoteWinner() == b,
-            $"{voters} votes of {playersIn} beat Skip {playersIn - voters}");
+        Require(2 * voters > playersIn && layout.VoteWinner() == b && layout.DecidedVote == b,
+            $"{voters} votes of {playersIn} beat Skip {playersIn - voters} and settle the day");
         int winner = layout.VoteWinner();
         layout.EndVote();
         Require(!badge.gameObject.activeSelf, "Counters hide when the vote ends");

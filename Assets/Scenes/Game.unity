@@ -3832,7 +3832,7 @@ MonoBehaviour:
   getReadySeconds: 15
   chooseTargetSeconds: 15
   useRoleSeconds: 20
-  daySeconds: 180
+  daySeconds: 120
   duskSeconds: 5
   dawnSeconds: 3
   voteResultSeconds: 9

@@ -1003,9 +1003,10 @@ public sealed class GameLayout : MonoBehaviour
     // once the vote is networked; locally only the local player votes. Not its own igloo, not a knocked-out
     // player's, and a knocked-out player cannot vote.
     // Skip (user-approved): a player still in may press Skip instead of voting (the two exclude each other:
-    // skipping takes the vote back, a vote takes the skip back; pressing Skip again takes it back). When every
-    // player still in has skipped, the day ends at once (EveryoneSkipped; MatchTimeline). At the end of the
-    // day, skips and players who did not vote count together as Skip (VoteWinner).
+    // skipping takes the vote back, a vote takes the skip back; pressing Skip again takes it back). Once more
+    // than half of the players still in vote for one player, or press Skip, the result is settled and the day
+    // ends early (DecidedVote; MatchTimeline). At the end of the day, skips and players who did not vote count
+    // together as Skip (VoteWinner).
     private bool voting;
     private readonly Dictionary<int, int> votes = new Dictionary<int, int>();
     private readonly HashSet<int> skips = new HashSet<int>();
@@ -1086,8 +1087,25 @@ public sealed class GameLayout : MonoBehaviour
         }
     }
 
-    // Every player still in pressed Skip: the day ends at once and nobody is voted out.
-    public bool EveryoneSkipped => voting && SkipCount > 0 && SkipCount == PlayersIn;
+    // A settled vote (user-approved): more than half of the players still in voted for one player (it goes
+    // whatever the rest do) or pressed Skip (nobody can go); the day may end early. The player's slot, -1 for
+    // Skip, Undecided otherwise. Players who did not vote count as Skip only when the day runs out.
+    public const int Undecided = -2;
+    public int DecidedVote
+    {
+        get
+        {
+            if (!voting)
+                return Undecided;
+            int playersIn = PlayersIn;
+            if (2 * SkipCount > playersIn)
+                return -1;
+            for (int i = 0; i < runners.Count; i++)
+                if (!IsOut(i) && 2 * VoteCount(i) > playersIn)
+                    return i;
+            return Undecided;
+        }
+    }
 
     // The vote's result (agreed rule): skips and players still in who did not vote count together as Skip, a
     // candidate like the players. A player is voted out only with strictly more votes than Skip and than every

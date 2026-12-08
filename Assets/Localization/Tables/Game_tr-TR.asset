@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187619
-    m_Localized: "Gündüz herkes dışarı çıkar. Konuşmak, dinlemek ve karar vermek için 3 dakikan var."
+    m_Localized: "Gündüz herkes dışarı çıkar. Konuşmak, dinlemek ve karar vermek için 2 dakikan var."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187620
@@ -227,11 +227,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187622
-    m_Localized: "<b>Atla:</b> Kimsenin çıkmasını istemiyor musun? Saatin altındaki Atla'ya bas. Oy vermemek de Atla sayılır. Oyunda kalan herkes Atla'ya basarsa gece hemen çöker."
+    m_Localized: "<b>Atla:</b> Kimsenin çıkmasını istemiyor musun? Saatin altındaki Atla'ya bas. Oy vermemek de Atla sayılır. Oyunda kalanların yarısından fazlası Atla'ya basarsa birkaç saniye sonra gece çöker."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187623
-    m_Localized: "<b>Elenme:</b> Bir oyuncu ancak Atla'dan ve herkesten fazla oy alırsa elenir. Buz deliğine atlar ve rolü hemen açıklanır (Suçlayıcı onu seçtiyse hain rolü görünür)."
+    m_Localized: "<b>Elenme:</b> Bir oyuncu ancak Atla'dan ve herkesten fazla oy alırsa elenir. Oyunda kalanların yarısından fazlası aynı oyuncuya oy verirse gün birkaç saniye sonra biter. Buz deliğine atlar ve rolü hemen açıklanır (Suçlayıcı onu seçtiyse hain rolü görünür)."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187624

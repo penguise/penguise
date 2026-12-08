@@ -45,12 +45,17 @@ public sealed class MatchFlowService : MonoBehaviour
         public readonly double Started;       // NGO server time when getting ready started
         public readonly int SkippedRound;     // a day ended by Skip: that round's dusk starts from SkippedFrom
         public readonly float SkippedFrom;
+        public readonly int ShortDayRound;    // a day ended early by a majority: its vote result starts from
+        public readonly float ShortDayFrom;   // ShortDayFrom (the hour the day had reached)
 
-        public ClockState(double started, int skippedRound, float skippedFrom)
+        public ClockState(double started, int skippedRound, float skippedFrom, int shortDayRound = -1,
+            float shortDayFrom = 0f)
         {
             Started = started;
             SkippedRound = skippedRound;
             SkippedFrom = skippedFrom;
+            ShortDayRound = shortDayRound;
+            ShortDayFrom = shortDayFrom;
         }
     }
 
@@ -275,6 +280,8 @@ public sealed class MatchFlowService : MonoBehaviour
         writer.WriteValueSafe(clock.Started);
         writer.WriteValueSafe(clock.SkippedRound);
         writer.WriteValueSafe(clock.SkippedFrom);
+        writer.WriteValueSafe(clock.ShortDayRound);
+        writer.WriteValueSafe(clock.ShortDayFrom);
         return writer;
     }
 
@@ -287,7 +294,9 @@ public sealed class MatchFlowService : MonoBehaviour
                 reader.ReadValueSafe(out double started);
                 reader.ReadValueSafe(out int round);
                 reader.ReadValueSafe(out float from);
-                Clock = new ClockState(started, round, from);
+                reader.ReadValueSafe(out int shortRound);
+                reader.ReadValueSafe(out float shortFrom);
+                Clock = new ClockState(started, round, from, shortRound, shortFrom);
             }))
             return;
         ClockChanged?.Invoke();
