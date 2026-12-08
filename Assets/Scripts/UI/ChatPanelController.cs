@@ -76,6 +76,8 @@ public sealed class ChatPanelController : MonoBehaviour
         input.RegisterValueChangedCallback(OnInputChanged);
         input.RegisterCallback<KeyDownEvent>(OnInputKeyDown, TrickleDown.TrickleDown);
         send.clicked += Submit;
+        // The Send key never takes the focus: after a click the player keeps typing in the input.
+        send.focusable = false;
         HideStatus();
         RenderHistory();
         UpdateSendButton();
@@ -128,12 +130,16 @@ public sealed class ChatPanelController : MonoBehaviour
     private void UpdateSendButton() => send.SetEnabled((chat != null ? chat.IsAvailable : preview != null && preview.IsAvailable)
         && !string.IsNullOrWhiteSpace(input.value));
 
+    // Enter sends. The key comes as two KeyDown events (the key, then its newline character); both stop
+    // here, or the field's own Enter handling ends the edit and drops the focus.
     private void OnInputKeyDown(KeyDownEvent evt)
     {
-        if (evt.keyCode != KeyCode.Return && evt.keyCode != KeyCode.KeypadEnter)
+        bool key = evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter;
+        if (!key && evt.character != (char)10 && evt.character != (char)13)
             return;
-        Submit();
-        evt.StopPropagation();
+        if (key)
+            Submit();
+        evt.StopImmediatePropagation();
     }
 
     private void Submit()
@@ -148,7 +154,18 @@ public sealed class ChatPanelController : MonoBehaviour
             return;
         }
         input.value = string.Empty;
+        KeepTyping();
+    }
+
+    // Focus back on the input, also once the current event is over (a click or Enter may move it afterwards).
+    private void KeepTyping()
+    {
         input.Focus();
+        input.schedule.Execute(() =>
+        {
+            if (input.panel != null && input.enabledInHierarchy)
+                input.Focus();
+        });
     }
 
     private void OnMessageAdded(ChatMessage message)
