@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187653
-    m_Localized: "Your goal: get the innocents out. You win when there are as many traitors as innocents, or more, and the Hunter is out."
+    m_Localized: "Your goal: get the innocents out. You win once no innocent and no Hunter is left in the game."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187654
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187658
-    m_Localized: "<b>Traitors</b> win when there are as many traitors as innocents, or more, and the Hunter is out. They win together even though they never knew each other."
+    m_Localized: "<b>Traitors</b> win once no innocent and no Hunter is left in the game. They win together even though they never knew each other."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187659

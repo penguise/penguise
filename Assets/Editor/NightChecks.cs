@@ -551,9 +551,14 @@ public static class NightChecks
         s = With(new[] { Wt, De, Lo, Tr }, 1, 2);
         Check(MatchRules.Winner(s) == MatchWinner.None, "Traitors as many as innocents: on");
         s = With(new[] { Wt, R(MatchRole.Cleaner), De, Lo }, 2);
+        Check(MatchRules.Winner(s) == MatchWinner.None, "More traitors than innocents, one innocent still in: on");
+        s = With(new[] { Wt, R(MatchRole.Cleaner), De, Lo }, 2, 3);
         Check(MatchRules.Winner(s) == MatchWinner.Traitor && MatchRules.Wins(s, 0, MatchWinner.Traitor)
             && MatchRules.Wins(s, 1, MatchWinner.Traitor) && !MatchRules.Wins(s, 3, MatchWinner.Traitor),
-            "More traitors than innocents: traitors win");
+            "No innocent and no Hunter left: traitors win");
+        s = With(new[] { Wt, Sv, De, Lo }, 2, 3);
+        Check(MatchRules.Winner(s) == MatchWinner.Traitor && MatchRules.Wins(s, 1, MatchWinner.Traitor),
+            "A traitor and a Shieldbearer left: traitors win, the Shieldbearer with them");
         Check(MatchRules.Winner(With(new[] { Wt, R(MatchRole.Cleaner), De, Lo })) == MatchWinner.None,
             "Two traitors against two innocents at the start: on");
         Check(MatchRules.Winner(With(new[] { Wt, De, Lo, Tr }, 3)) == MatchWinner.None, "Fewer traitors: on");

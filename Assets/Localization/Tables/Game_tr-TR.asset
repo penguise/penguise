@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187653
-    m_Localized: "Amacın: masumları oyundan çıkarmak. Hainler masumlarla eşit ya da daha fazla olduğunda ve Avcı da oyunda kalmadığında kazanırsın."
+    m_Localized: "Amacın: masumları oyundan çıkarmak. Oyunda hiç masum ve Avcı kalmadığında kazanırsın."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187654
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187658
-    m_Localized: "<b>Hainler</b>, sayıları masumlarla eşit ya da daha fazla olduğunda ve Avcı da oyundan çıktığında kazanır. Birbirlerini hiç tanımasalar da hep birlikte kazanırlar."
+    m_Localized: "<b>Hainler</b>, oyunda hiç masum ve Avcı kalmadığında kazanır. Birbirlerini hiç tanımasalar da hep birlikte kazanırlar."
     m_Metadata:
       m_Items: []
   - m_Id: 15606573187659

@@ -150,7 +150,7 @@ ROLES:
 - Innocent or traitor form: Watchman (keeps the picked player home), Trapper (banana peel at the picked igloo's door: anyone who comes slips and goes home without acting), Detective (sees two roles for the picked player, one is real), Tracker (sees where the picked player went), Lookout (sees who came to the picked igloo). Their TRAITOR form may, each night, either use the role or knock out whoever is in the picked igloo.
 - Traitor: Cleaner (if someone in the picked igloo is knocked out that night, its role stays hidden), Framer (if the picked player is knocked out that night or loses the next vote, its role shows as a traitor role), Poisoner (poisons one fish in the picked igloo, whoever eats it is knocked out).
 - Neutral: Shieldbearer (shields its own igloo, 3 uses; wins with the winning side if still in), Hunter (knocks out one player a night, acts first, plays alone), Thief (steals a fish from the picked igloo; wins with the winning side if still in).
-WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win when more traitors than innocents are still in and no Hunter is. The Hunter wins when only it and at most one other player are still in. Out players win if their side wins.";
+WINNING: Innocents win when no traitor and no Hunter is still in. Traitors win when no innocent and no Hunter is still in (a traitor majority alone is not enough). The Hunter wins when only it and at most one other player are still in. Out players win if their side wins.";
 
     public static string SystemPrompt(BotContext ctx)
     {

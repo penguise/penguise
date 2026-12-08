@@ -89,8 +89,10 @@ public static class MatchRules
 
     // Checked after every night and every vote. Hunter: only the Hunter and at most one other player are
     // still in. Neutral: only Shieldbearers and Thieves are still in. Innocent: no traitor and no Hunter still
-    // in. Traitor (user-approved): more traitors still in than innocents, and no Hunter (2 against 2 goes on).
-    // Nobody: everyone is out. None: the game goes on.
+    // in. Traitor (user-approved): no innocent and no Hunter still in (Shieldbearer/Thief may be). Traitors do
+    // not know each other, so a traitor majority does not control the vote; the earlier majority rule ended
+    // 4-11% of 4, 6 and 8 player matches on the first morning (WinConditionSim). Nobody: everyone is out.
+    // None: the game goes on.
     public static MatchWinner Winner(MatchState state)
     {
         int playersIn = 0, hunters = 0, traitors = 0, innocents = 0;
@@ -112,7 +114,7 @@ public static class MatchRules
             return playersIn <= 2 ? MatchWinner.Hunter : MatchWinner.None;
         if (traitors == 0)
             return innocents == 0 ? MatchWinner.Neutral : MatchWinner.Innocent;
-        return traitors > innocents ? MatchWinner.Traitor : MatchWinner.None;
+        return innocents == 0 ? MatchWinner.Traitor : MatchWinner.None;
     }
 
     // Whether a player wins: its side wins (out players too). Shieldbearer and Thief win with any winning side
