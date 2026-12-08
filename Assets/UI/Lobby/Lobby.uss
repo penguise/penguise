@@ -5,14 +5,21 @@
     padding: 36px 24px 24px 24px;
 }
 
-/* One ice slab holding every section. */
+/* One wide ice slab: the room on top, the profile and the players side by side, the keys below. */
 .lobby-panel {
     width: 100%;
-    max-width: 720px;
-    max-height: 900px;
+    max-width: 1100px;
+    max-height: 660px;
     min-height: 0;
     flex-grow: 1;
     padding: 30px 14px 14px 14px;
+}
+
+.lobby-columns {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+    margin-top: 12px;
 }
 
 .lobby-card {
@@ -67,8 +74,10 @@
 }
 
 .profile-card {
-    flex-shrink: 0;
-    margin-top: 12px;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 12px;
 }
 
 .profile-name-row {
@@ -153,8 +162,9 @@
 
 .players-card {
     flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
     min-height: 0;
-    margin-top: 12px;
 }
 
 .players-title {
