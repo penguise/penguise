@@ -38,7 +38,8 @@ using UnityEngine.Serialization;
 // (NightPlayback); the night's results are logged to the Console. Morning knocks out the night's victims
 // (they come out dizzy and faint) and reveals their roles as resolved (hidden by a Cleaner, disguised by a
 // Framer); the vote's loser is out too, and the match stops when MatchRules finds a winner (logged; the end
-// screen follows). The live host runs the same logic with the players' picks instead of bots.
+// screen follows). The live host runs the same logic with the players' picks instead of bots. LLM players
+// (LlmPlayers) may replace the random bot picks through BotPick and follow the match through the events.
 public sealed class MatchTimeline : MonoBehaviour
 {
     public enum Step { GetReady, NightFalls, ChooseTarget, UseRole, MorningComes, TalkAndVote, VoteResult }
@@ -87,6 +88,15 @@ public sealed class MatchTimeline : MonoBehaviour
     // Raised when the local player's role is known (or changes); MatchNumber counts restarts.
     public event Action LocalRoleChanged;
     public int MatchNumber { get; private set; }
+
+    // Local preview: LLM players (LlmPlayers). A slot's night pick from an LLM player, or null to use the random
+    // bot pick (no answer in time, or LLM players off).
+    public Func<int, NightChoice?> BotPick;
+    // Local preview: the night was resolved (its picks), the morning came (that night's result, or null), and
+    // the day's vote closed (count over each igloo, Skip count, the voted-out slot or -1, its shown role).
+    public event Action<NightResult, NightChoice[]> NightResolved;
+    public event Action<NightResult> MorningCame;
+    public event Action<int[], int, int, RoleReveal?> VoteClosed;
 
     private DealtRole[] localDeal;
     private bool localDealPending;
@@ -615,6 +625,7 @@ public sealed class MatchTimeline : MonoBehaviour
                 if (LiveClient)
                     TakeMorning();
                 layout.ClearNightMarks();
+                MorningCame?.Invoke(lastNight);
                 Morning();
                 layout.RunAllOutOfIgloos();
                 RevealKnockedOut();
@@ -639,19 +650,31 @@ public sealed class MatchTimeline : MonoBehaviour
                 // Strictly more votes than Skip and than anyone else: voted out, it jumps into the ice hole;
                 // otherwise (a tie, Skip level or ahead, or everyone skipped) nobody.
                 int voted = layout.VoteWinner();
+                var counts = new int[layout.Runners.Count];
+                for (int i = 0; i < counts.Length; i++)
+                    counts[i] = layout.VoteCount(i);
+                int skips = layout.SkipCount;
                 layout.EndVote();
                 if (LiveHost)
                     flow.VotingRound = -1;
+                RoleReveal? shown = null;
                 if (voted >= 0 && !layout.IsOut(voted))
                 {
                     VotedOut(voted);
+                    RoleReveal reveal = voteReveals.TryGetValue(voted, out RoleReveal known)
+                        ? known : MatchRules.Reveal(match, voted, false, random);
+                    shown = reveal;
                     if (LiveHost)
-                        flow.SendVoteResult(Round, voted, voteReveals.TryGetValue(voted, out RoleReveal shown)
-                            ? shown : MatchRules.Reveal(match, voted, false, random));
+                        flow.SendVoteResult(Round, voted, reveal);
                     ShowVotedOut(voted);
                 }
-                else if (LiveHost)
-                    flow.SendVoteResult(Round, -1, default);
+                else
+                {
+                    voted = -1;
+                    if (LiveHost)
+                        flow.SendVoteResult(Round, -1, default);
+                }
+                VoteClosed?.Invoke(counts, skips, voted, shown);
                 SendEndIfOver();
             }
         }
@@ -758,13 +781,16 @@ public sealed class MatchTimeline : MonoBehaviour
         int local = layout.LocalSlot;
         var choices = new NightChoice[match.Count];
         for (int i = 0; i < choices.Length; i++)
-            choices[i] = i == local ? LocalChoice(local) : flow != null ? flow.ChoiceOf(i, Round) : BotChoice(i, local);
+            choices[i] = i == local ? LocalChoice(local)
+                : flow != null ? flow.ChoiceOf(i, Round)
+                : match[i].IsIn && BotPick?.Invoke(i) is NightChoice pick ? pick : BotChoice(i, local);
         lastNight = NightResolver.Resolve(match, choices, random);
         framedForVote.Clear();
         framedForVote.AddRange(lastNight.Framed);
         // A live host's log would show every role (a browser console too): Editor only.
         if (flow == null || Application.isEditor)
             LogNight(lastNight, choices);
+        NightResolved?.Invoke(lastNight, choices);
         // Every player sees only its own view (a live client gets it from here).
         if (flow != null)
             for (int i = 0; i < match.Count; i++)

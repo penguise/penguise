@@ -1026,6 +1026,8 @@ public sealed class GameLayout : MonoBehaviour
     // The igloo the local player voted for, or -1.
     public int LocalVote => votes.TryGetValue(LocalSlot, out int target) ? target : -1;
     public bool LocalSkipped => skips.Contains(LocalSlot);
+    // Whether any voter pressed Skip (LLM players in the local preview; VoteOf below gives the full choice).
+    public bool HasSkipped(int voter) => skips.Contains(voter);
 
     public bool CanVote(int voter, int target) =>
         CanSkip(voter) && target >= 0 && target < runners.Count && target != voter && !IsOut(target);
