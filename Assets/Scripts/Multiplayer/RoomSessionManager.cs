@@ -42,6 +42,18 @@ public class RoomSessionManager : MonoBehaviour
 
     private bool returningToMenu;
 
+    // MainMenu table key of a notice the menu shows once it opens (the player was sent back without asking).
+    public const string ConnectionLostNotice = "menu.connection_lost";
+    private string menuNotice;
+
+    // The pending menu notice, once: null when there is none.
+    public string TakeMenuNotice()
+    {
+        string notice = menuNotice;
+        menuNotice = null;
+        return notice;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -63,6 +75,7 @@ public class RoomSessionManager : MonoBehaviour
         var network = GetComponent<NetworkManager>();
         network.OnServerStarted += OnServerStarted;
         network.OnServerStopped += OnServerStopped;
+        network.OnClientStopped += OnClientStopped;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -253,15 +266,32 @@ public class RoomSessionManager : MonoBehaviour
         SessionChanged?.Invoke();
     }
 
-    private async void OnSessionEnded()
+    private void OnSessionEnded()
     {
         ClearSession();
-        var scene = SceneManager.GetActiveScene().name;
-        if (IsBusy || (scene != LobbyScene && scene != GameScene))
+        SendBackToMenu();
+    }
+
+    // The local connection dropped (a timeout, a hidden tab, the host gone) while in a room: without this the
+    // player stayed in a Game with an emptied roster (no igloos) or a dead Lobby. A shutdown of our own (leaving,
+    // a failed join) is already handled where it happens.
+    private void OnClientStopped(bool wasHost)
+    {
+        if (returningToMenu)
             return;
+        SendBackToMenu();
+    }
+
+    // Back to MainMenu from Lobby or Game when the player did not ask to leave, with a notice there.
+    private async void SendBackToMenu()
+    {
+        var scene = SceneManager.GetActiveScene().name;
+        if (IsBusy || returningToMenu || (scene != LobbyScene && scene != GameScene))
+            return;
+        menuNotice = ConnectionLostNotice;
         try
         {
-            await ReturnToMenuAsync();
+            await ReturnToMenuAsync(force: true);
         }
         catch (OperationCanceledException) { }
         catch (Exception exception)
@@ -270,14 +300,24 @@ public class RoomSessionManager : MonoBehaviour
         }
     }
 
-    public async Task ReturnToMenuAsync()
+    // `force`: the player was sent back (connection or session lost), so a failed leave request (no network)
+    // still goes on to the menu; a leave the player asked for throws instead and stays where it is.
+    public async Task ReturnToMenuAsync(bool force = false)
     {
         if (returningToMenu)
             return;
         returningToMenu = true;
         try
         {
-            await LeaveRoomAsync();
+            try
+            {
+                await LeaveRoomAsync();
+            }
+            catch (Exception exception) when (force && exception is not OperationCanceledException)
+            {
+                Debug.LogWarning($"Leaving the room failed; returning to the menu anyway: {exception.Message}", this);
+                ClearSession();
+            }
             var networkManager = GetComponent<NetworkManager>();
             if (networkManager.IsListening)
                 networkManager.Shutdown();
@@ -298,6 +338,7 @@ public class RoomSessionManager : MonoBehaviour
         {
             network.OnServerStarted -= OnServerStarted;
             network.OnServerStopped -= OnServerStopped;
+            network.OnClientStopped -= OnClientStopped;
         }
         ClearSession();
         if (Instance == this)

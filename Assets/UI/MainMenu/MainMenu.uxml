@@ -20,6 +20,7 @@
                     <UnityEngine.Localization.LocalizedString property="text" table="GUID:c9ae84aa9c15cc347b5ddc0e6b4fd3be" entry="Id(256674643968)"/>
                 </Bindings>
             </ui:Button>
+            <ui:Label name="menu-notice" class="pg-slab menu-notice menu-notice-hidden"/>
         </ui:VisualElement>
         <ui:VisualElement name="language-panel" class="language-panel">
             <ui:Label name="language-label" class="language-label">

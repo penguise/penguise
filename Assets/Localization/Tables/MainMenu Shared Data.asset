@@ -91,6 +91,10 @@ MonoBehaviour:
     m_Key: room_dialog.join_error
     m_Metadata:
       m_Items: []
+  - m_Id: 21684644478992384
+    m_Key: menu.connection_lost
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

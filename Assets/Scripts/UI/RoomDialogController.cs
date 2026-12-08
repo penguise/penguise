@@ -30,6 +30,10 @@ public class RoomDialogController : MonoBehaviour
     private Button cancelButton;
     private Button confirmButton;
     private Button opener;
+    private Label notice;
+    // The notice this menu shows (kept across UI reloads; taken from the session manager once).
+    private string noticeKey;
+    private const string NoticeHiddenClass = "menu-notice-hidden";
 
     private void OnEnable()
     {
@@ -60,6 +64,7 @@ public class RoomDialogController : MonoBehaviour
         joinButton = root.Q<Button>("join-room-button");
         cancelButton = root.Q<Button>("cancel-button");
         confirmButton = root.Q<Button>("confirm-button");
+        notice = root.Q<Label>("menu-notice");
 
         if (
             overlay == null
@@ -85,6 +90,24 @@ public class RoomDialogController : MonoBehaviour
         cancelButton.clicked += OnCancel;
         confirmButton.clicked += OnConfirm;
         input.RegisterValueChangedCallback(OnInputChanged);
+        noticeKey ??= sessionManager.TakeMenuNotice();
+        RenderNotice();
+    }
+
+    // Why the player was sent back here, until a room dialog opens.
+    private void RenderNotice()
+    {
+        if (notice == null)
+            return;
+        if (noticeKey == null)
+        {
+            notice.ClearBinding(nameof(Label.text));
+            notice.text = string.Empty;
+            notice.AddToClassList(NoticeHiddenClass);
+            return;
+        }
+        notice.SetBinding(nameof(Label.text), new LocalizedString(TableName, noticeKey));
+        notice.RemoveFromClassList(NoticeHiddenClass);
     }
 
     private void OpenCreate()
@@ -112,6 +135,8 @@ public class RoomDialogController : MonoBehaviour
     private void Open(string titleKey, string placeholderKey, string buttonKey, Button source)
     {
         opener = source;
+        noticeKey = null;
+        RenderNotice();
         title.text = string.Empty;
         input.textEdition.placeholder = string.Empty;
         confirmButton.text = string.Empty;
@@ -337,6 +362,7 @@ public class RoomDialogController : MonoBehaviour
         placeholder.StringChanged -= UpdatePlaceholder;
         status?.ClearBinding(nameof(Label.text));
         confirmButton?.ClearBinding(nameof(Button.text));
+        notice?.ClearBinding(nameof(Label.text));
     }
 
     private void OnDisable()

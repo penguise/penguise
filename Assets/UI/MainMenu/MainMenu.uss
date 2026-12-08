@@ -31,6 +31,22 @@
     font-size: 20px;
 }
 
+/* Why the player was sent back here (e.g. the connection dropped); shown once, until a room dialog opens. */
+.menu-notice {
+    width: 280px;
+    margin-top: 10px;
+    padding: 10px 14px 12px 14px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: rgb(170, 40, 40);
+}
+
+.menu-notice-hidden {
+    display: none;
+}
+
 .language-label {
     color: rgb(29, 59, 92);
     font-size: 15px;

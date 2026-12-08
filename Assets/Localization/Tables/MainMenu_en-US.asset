@@ -94,6 +94,10 @@ MonoBehaviour:
     m_Localized: Could not join the room. It may be full (8/8). Check the code or try again.
     m_Metadata:
       m_Items: []
+  - m_Id: 21684644478992384
+    m_Localized: The connection to the game was lost.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

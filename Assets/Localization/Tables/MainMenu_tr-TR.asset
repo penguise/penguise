@@ -94,6 +94,10 @@ MonoBehaviour:
     m_Localized: "Odaya kat\u0131l\u0131namad\u0131. Oda dolu olabilir (8/8). Kodu kontrol et veya tekrar dene."
     m_Metadata:
       m_Items: []
+  - m_Id: 21684644478992384
+    m_Localized: "Oyunla ba\u011Flant\u0131 koptu."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
